@@ -14,6 +14,6 @@ from tidytable and data.table so that they resolve through the namespace and
 not through the search path. Without these imports, a package attached in
 front of ComputationalValidity on the search path could mask them; SimDesign
 does this for `select()` and `group_by()`, which broke the analysis
-functions on SimDesign worker processes (2026-10-20).
+functions on SimDesign worker processes.
 }
 \keyword{internal}

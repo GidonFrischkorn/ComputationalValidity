@@ -25,6 +25,5 @@ a random split is the odd-even split of a randomly ordered trial sequence.
 An earlier version split on row order; because `dRiftDM::simulate_data()`
 lists correct trials before error trials, that split placed the same number
 of errors in both halves by construction and overestimated the accuracy
-reliabilities (fixed 2026-10-20; see the response to Psych Review R1,
-decision D10).
+reliabilities.
 }

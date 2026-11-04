@@ -5,7 +5,7 @@
 #      dmc_correlation_recCorrs.rda (aggregated by scripts/SaveData_DMC_*.R).
 # New: output/Simulation_DMC_Recovery_narrowA/, output/Simulation_DMC_Correlations_narrowA/
 #      (raw per-replication results), aggregated here with the same labels.
-# Writes output/narrowA_comparison/*.csv and local/R1_narrowA_comparison.md.
+# Writes output/<tag>_comparison/*.csv and output/<tag>_comparison.md.
 # The package datasets are NOT modified.
 #
 # Caveat on reliability: the old run used the row-order split that inflated
@@ -25,7 +25,7 @@ run_tag <- Sys.getenv("RUN_TAG", "narrowA")
 rec_dir <- file.path(root, "output", paste0("Simulation_DMC_Recovery_", run_tag))
 cor_dir <- file.path(root, "output", paste0("Simulation_DMC_Correlations_", run_tag))
 out_dir <- file.path(root, "output", paste0(run_tag, "_comparison"))
-report_file <- file.path(root, "local", paste0("R1_", run_tag, "_comparison.md"))
+report_file <- file.path(root, "output", paste0(run_tag, "_comparison.md"))
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 # ---- helpers ---------------------------------------------------------------

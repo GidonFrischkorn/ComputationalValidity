@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Re-runs all four simulations behind the package datasets with the corrected
 # split-half reliability (R/get_reliability.R), the ORIGINAL parameter ranges
-# (DMC amplitude .015-.400; decision D14, 2026-10-20), fixed seeds, and
+# (DMC amplitude .015-.400), fixed seeds, and
 # trial-level data stored for the recovery runs. Results go to the
 # "relfix"-tagged directories in output/; the original output is untouched.
 # Runs under R 4.5.2 (the only local R with dRiftDM); worker processes need

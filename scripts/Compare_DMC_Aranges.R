@@ -1,7 +1,7 @@
 # Key quantities side by side for every DMC amplitude-range run found:
 # the original run (package datasets, A in [.015, .400]) and each
 # output/Simulation_DMC_Recovery_<tag> / Simulation_DMC_Correlations_<tag>.
-# Writes local/R1_DMC_amplitude_ranges.md and output/amplitude_ranges_key.csv.
+# Writes output/amplitude_ranges.md and output/amplitude_ranges_key.csv.
 # Reliability caveat: the original run's accuracy reliabilities come from the
 # row-order split (artefact); the re-runs use the corrected split.
 
@@ -97,5 +97,5 @@ md <- c("# DMC amplitude ranges: key quantities side by side",
         paste0("| quantity | ", paste(names(wide)[-1], collapse = " | "), " |"),
         paste0("|---|", paste(rep("---", ncol(wide) - 1), collapse = "|"), "|"),
         apply(wide, 1, function(r) paste0("| ", r[1], " | ", paste(fmt(as.numeric(r[-1])), collapse = " | "), " |")))
-writeLines(md, file.path(root, "local", "R1_DMC_amplitude_ranges.md"))
+writeLines(md, file.path(root, "output", "amplitude_ranges.md"))
 cat(paste(md, collapse = "\n"), "\n")

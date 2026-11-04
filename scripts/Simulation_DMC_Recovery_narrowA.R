@@ -1,10 +1,10 @@
 # DMC recovery simulation, re-run with a narrower amplitude range
 #
 # Differences from scripts/Simulation_DMC_Recovery.R (the run behind the package
-# datasets), decided after the co-author meeting of 2026-10-20:
+# datasets):
 #   1. A is drawn from [.10, .32] instead of [.015, .400]. The narrow range
 #      matches White, Servant & Logan (2018, Table 2) after conversion to dRiftDM
-#      units (.119-.316); see local/R1_white2018_parameter_check.md.
+#      units (.119-.316).
 #   2. Split-half reliabilities use the corrected random balanced split in
 #      R/get_reliability.R (the earlier row-order split overestimated accuracy
 #      reliabilities because dRiftDM lists correct trials before errors).
@@ -33,7 +33,7 @@ Design <- createDesign(
 # dRiftDM default of 2). The amplitude range and the run tag come from the
 # environment so that further ranges can be run without copying the script:
 #   RUN_TAG=narrowA A_MIN=0.10 A_MAX=0.32   (default; White et al. 2018 range)
-#   RUN_TAG=A05-35  A_MIN=0.05 A_MAX=0.35   (slightly wider, 2026-10-20)
+#   RUN_TAG=A05-35  A_MIN=0.05 A_MAX=0.35   (slightly wider)
 a_min <- as.numeric(Sys.getenv("A_MIN", "0.10"))
 a_max <- as.numeric(Sys.getenv("A_MAX", "0.32"))
 run_tag <- Sys.getenv("RUN_TAG", "narrowA")

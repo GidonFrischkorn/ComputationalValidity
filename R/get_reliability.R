@@ -12,8 +12,7 @@
 #' An earlier version split on row order; because `dRiftDM::simulate_data()`
 #' lists correct trials before error trials, that split placed the same number
 #' of errors in both halves by construction and overestimated the accuracy
-#' reliabilities (fixed 2026-10-20; see the response to Psych Review R1,
-#' decision D10).
+#' reliabilities.
 #'
 #' @param data A data.frame of trial-level data with columns `ID`, `task`,
 #'   `Cond` (comp/incomp), `RT`, and `Error` (0/1).

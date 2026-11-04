@@ -2,7 +2,7 @@
 #
 # Same design as scripts/Simulation_DMC_Correlation.R (the run behind the
 # package datasets), with A drawn from [.10, .32] instead of [.015, .400]
-# (co-author meeting 2026-10-20; local/R1_white2018_parameter_check.md), the
+# (the range of White, Servant & Logan, 2018, Table 2, in dRiftDM units), the
 # corrected split-half reliability in R/get_reliability.R, and fixed seeds.
 # Trial-level data are not stored here (N = 200 x 2 tasks x 21 conditions would
 # run to several GB); genPars and reliabilities are stored as before.

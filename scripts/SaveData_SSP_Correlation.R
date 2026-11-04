@@ -9,8 +9,8 @@ library(data.table)
 library(usethis)
 library(ggplot2)
 
-# Results of the 2026-10-20 re-run ("relfix"; see local/R1_relfix_check.md).
-# Pre-revision results: output/Simulation_SSP_Correlations/, res_SSP_correlation.rds.
+# Results of the "relfix" re-run (corrected split-half reliability).
+# Earlier results: output/Simulation_SSP_Correlations/, res_SSP_correlation.rds.
 load(here("output","res_SSP_correlation_relfix.rds"))
 nReplications <- unique(res$REPLICATIONS)
 allResults <- SimDesign::SimResults(res, prefix = "SSP_Correlation_relfix_Cond", wd = here("output"))

@@ -8,10 +8,9 @@ library(tidytable)
 library(data.table)
 library(usethis)
 
-# Results of the 2026-10-20 re-run ("relfix": corrected split-half reliability,
-# original parameter ranges, fixed seeds, trial-level data stored; see
-# local/R1_relfix_check.md). The pre-revision results live in
-# output/Simulation_DMC_Recovery/ and output/res_DMC_recovery.rds.
+# Results of the "relfix" re-run (corrected split-half reliability, original
+# parameter ranges, fixed seeds, trial-level data stored). The earlier results
+# live in output/Simulation_DMC_Recovery/ and output/res_DMC_recovery.rds.
 load(here("output","res_DMC_recovery_relfix.rds"))
 nReplications <- unique(res$REPLICATIONS)
 allResults <- SimResults(res, prefix = "DMC_Recovery_relfix_Cond", wd = here("output"))
