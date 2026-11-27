@@ -198,7 +198,7 @@ reliability_recovery_data_ssp <- df_recovery_ssp %>%
       filter(measure == "RT", indicator %in% c("diff", "mean")) %>%
       mutate(
         SampleSize = factor(SampleSize, levels = c(25, 50, 100)),
-        nTrials = factor(nTrials, levels = c(25, 50, 100)),
+        nTrials = factor(nTrials, levels = c(50, 100, 200)),
         SampleSize = paste0("N = ", SampleSize)
       ) %>%
       select(nRep, SampleSize, nTrials, indicator, reliability) %>%

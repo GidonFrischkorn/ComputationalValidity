@@ -316,7 +316,7 @@ fig3 <- ggplot(correlation_transfer,
   ) +
   labs(
     x = "Generating Parameter Correlation",
-    y = "Observed Indicator Correlation"
+    y = "Reliability-Corrected Indicator Correlation"
   ) +
   coord_cartesian(xlim = c(0, 1), ylim = c(-0.5, 1)) +
   theme_manuscript +
