@@ -1,0 +1,1135 @@
+---
+title: "Validity is a Theoretical Problem"
+subtitle: "Linking Cognitive Processes to Performance Indicators Instead of Correlating Tasks to Tasks"
+author:
+  - name: "Gidon T. Frischkorn"
+    affiliations: "University of Zurich"
+  - name: "Ricardo Rebmann"
+    affiliations: "University of Zurich and Singular IT GmbH"
+  - name: "Klaus Oberauer"
+    affiliations: "University of Zurich"
+# The venue line is added to the title slide by the script below the title
+# notes: `institute` would be attached to the first author, and `date` is
+# reformatted by Quarto.
+# SNSF and UZH logos (white versions) bottom right of the title slide, one strip
+# drawn as the slide's background image (as in the Psychonomics 2026 deck).
+title-slide-attributes:
+  data-background-color: "#0028a5"
+  data-background-image: figures/logos/title_logos_white.png
+  data-background-size: "400px auto"
+  data-background-position: "bottom 46px right 56px"
+  data-background-repeat: "no-repeat"
+# DECK v2 (2026-11-19, Gidon's last tweaks: slide 4 redrawn as two readings of
+# one set of correlations; slides 7, 9, 10, 12 retitled or trimmed; Q&A points
+# moved to the notes and backups). DECK v1 (2026-11-14). SIDIC 2026, San Diego, 19 November 2026; 15 minutes of
+# speaking, questions separate. Rebuilt from the TMS 2026 talk (pptx, 20 min) in
+# the design of the Bern research talk and the Psychonomics 2026 deck. Plan with
+# the Say blocks, time table and builds: talk_plan.md (generated from the notes
+# below by tools/make_talk_plan.py; edit the deck, then regenerate).
+#
+# Layout: the title is the slide's one take-home sentence; the body carries
+# figures, diagrams and short labels; every full sentence lives in the notes;
+# every number carries an HTML comment naming its source. Blue anchor slides:
+# title, 2, 13. Every main slide builds in the order of its Say block, one click
+# per step, the ▸ in the notes marking each click. Backups are static.
+#
+# Budget (v2): 12:35 at reading pace (about 2.1 words per second), 2:25 of reserve.
+#   1 title 0:00-0:15 | 2 the sentence 0:15-1:05 | 3 the problem 1:05-2:10 |
+#   4 the circle 2:10-3:15 | 5 causal claim 3:15-4:10 | 6 procedure 4:10-5:25 |
+#   7 two models 5:25-6:15 | 8 several processes 6:15-7:25 | 9 RT difference
+#   7:25-8:05 | 10 reliability 8:05-9:20 | 11 transfer 9:20-10:30 | 12 the
+#   objection 10:30-11:30 | 13 take-home 11:30-12:20 | 14 thanks 12:20-12:35
+# Cut rules: if slide 10 starts after 8:35, skip its last four sentences (from
+# "Why?"). If slide 12 starts after 11:05, read the two cards without walking
+# the four steps and drop the last two sentences.
+#
+# Tone (binding for slide text and notes): no person or group is named as the
+# instance of circular validation; the loop is a property of the logic. The
+# work on reliable accuracy-based tasks is cited where the talk builds on it
+# (slide 3). Results are stated for the four scores that were simulated;
+# accuracy under a response deadline was not simulated and no claim is made
+# about it (backup bk-scope). The review process is not mentioned.
+#
+# Claims follow the revised manuscript (reports/ValidityComputationalModelling.qmd):
+# validity is bounded by the square root of reliability; the time to peak is a
+# model parameter, not attention control; graded validity is our proposal; the
+# conflict parameters are read as attention control only as a hypothesis;
+# transfer is stated for the amplitude under the simulated ranges.
+---
+
+```{r}
+#| include: false
+source("_common.R")        # wk_colors + theme_workshop()
+source("R/heatmap.R")      # validity heatmaps
+source("R/talk_figures.R") # schematics, reliability and transfer plots
+# All data files are written by R/extract_validity_data.R, which checks them
+# against output/R1_numbers_table.csv and output/R1_reliability_table.csv.
+dmc <- read_validity_matrix("DMC")
+ssp <- read_validity_matrix("SSP")
+v <- function(model, par, measure, indicator) fmt_r(validity_cell(model, par, measure, indicator))
+rel <- read.csv("data/reliability_summary.csv")
+rel_of <- function(model, measure, indicator, trials) {
+  x <- rel$reliability[rel$model == model & rel$measure == measure &
+                         rel$indicator == indicator & rel$nTrials == trials]
+  stopifnot(length(x) == 1)
+  fmt_r(x)
+}
+three <- c(rtmean = "mean RT", accmean = "mean accuracy", accdiff = "accuracy difference")
+one <- c(rtdiff = "RT difference")
+hm3 <- function(...) scores_heatmap(dmc, "DMC", scores = three, ...)
+bound_check <- read.csv("data/bound_check.csv")
+ranges <- read.csv("data/amplitude_ranges.csv", check.names = FALSE)
+# Numbers quoted in the notes, written to the render log.
+message("slide 9 within condition, DMC amplitude: congruent RT ", v("DMC", "A", "RT", "congruent"),
+        ", incongruent RT ", v("DMC", "A", "RT", "incongruent"))
+message("slide 10 reliability RT difference 50/100/200: ",
+        paste(sapply(c(50, 100, 200), function(k) rel_of("DMC", "RT", "difference", k)), collapse = " "),
+        "; mean RT: ", paste(sapply(c(50, 100, 200), function(k) rel_of("DMC", "RT", "mean", k)), collapse = " "))
+```
+
+::: {.notes}
+**0:00–0:15 (15 s).** Static.
+
+**Say.** Thank you. This is joint work with Ricardo Rebmann and Klaus Oberauer. I will argue that what a score measures is a question for theory, and I will show one way to answer it.
+:::
+
+```{=html}
+<script>
+// The YAML title slide cannot carry notes: Quarto wraps the block above in
+// an empty slide after it. Move the notes onto the title slide, add the venue
+// line, and drop the empty slide before reveal.js initialises.
+(function () {
+  var s = document.currentScript.closest('section');
+  var t = document.getElementById('title-slide');
+  var venue = document.createElement('p');
+  venue.className = 'date';
+  venue.textContent = 'Symposium for Individual Differences in Cognition · San Diego · 19 November 2026';
+  t.appendChild(venue);
+  t.appendChild(s.querySelector('aside.notes'));
+  s.remove();
+})();
+</script>
+```
+
+## "This task measures attention control" {.anchor .claim-slide background-color="#0028a5"}
+
+::: {.verbs}
+<div class="fragment" data-fragment-index="1"><strong>attention control</strong>Stroop, flanker, Simon</div>
+<div class="fragment" data-fragment-index="2"><strong>working memory</strong>complex span, n-back</div>
+<div class="fragment" data-fragment-index="3"><strong>processing speed</strong>simple speeded tasks</div>
+:::
+
+::: {.fragment fragment-index=4}
+<p class="thesis" style="margin-top:1.3em;">what would make this sentence true?</p>
+:::
+
+<!-- src: manuscript Introduction (reports/ValidityComputationalModelling.qmd, the paragraphs on attention control, working memory and processing speed). -->
+
+::: {.notes}
+**0:15–1:05 (50 s).** Cap 105 words. Four clicks: three fields, then the question.
+
+**Say.** "This task measures attention control." We write that in every method section. ▸ In attention control we say it of the Stroop and the flanker task. ▸ In working memory, of complex span and n-back. ▸ In processing speed, of any simple speeded task. In all three fields it is disputed what the scores have in common: in the first two because the tasks correlate weakly, in the third because they correlate so well that nobody can say which process is fast. ▸ So what would make such a sentence true, for one score from one task? That is a question for theory, and conflict tasks are my example.
+:::
+
+## Tasks that should agree do not
+
+:::: {.columns .vcenter}
+::: {.column width="46%"}
+::: {.r-stack}
+```{r}
+#| label: fig-corr-icon
+#| fig-cap: "Schematic, not data."
+#| fig-width: 6
+#| fig-height: 5.8
+#| fig-alt: "Empty schematic correlation matrix of four tasks (Stroop, flanker, antisaccade, stop-signal), labelled 'schematic, not data'. The cells appear in the next two steps."
+draw_layer(corr_icon("frame"), corr_icon())
+```
+
+::: {.fragment fragment-index=1}
+```{r}
+#| label: fig-corr-icon-diagonal
+#| fig-cap: "Schematic, not data."
+#| fig-width: 6
+#| fig-height: 5.8
+#| fig-alt: "Schematic correlation matrix, diagonal cells shaded unevenly: the antisaccade cell is deep blue, the flanker cell pale, Stroop and stop-signal in between. Reliability differs sharply across scores."
+draw_layer(corr_icon("diagonal"), corr_icon())
+```
+:::
+
+::: {.fragment fragment-index=2}
+```{r}
+#| label: fig-corr-icon-offdiag
+#| fig-cap: "Schematic, not data."
+#| fig-width: 6
+#| fig-height: 5.8
+#| fig-alt: "Schematic correlation matrix, off-diagonal cells shaded unevenly: two are orange (negative correlations), one medium blue, the rest near white. The correlations between tasks are inconsistent. The matrix is an icon, not data."
+draw_layer(corr_icon("offdiag"), corr_icon())
+```
+:::
+:::
+:::
+
+::: {.column width="54%"}
+::: {.labels}
+::: {.fragment fragment-index=1}
+- difference scores: often low reliability
+:::
+
+::: {.fragment fragment-index=2}
+- between tasks: weak, inconsistent correlations
+:::
+
+::: {.fragment fragment-index=3}
+<ul><li>two answers, both reasonable<ul class="sub">
+<li>the scores: build tasks with reliable scores</li>
+<li>the ability: there may be no common one</li>
+</ul></li></ul>
+:::
+:::
+
+::: {.punch .fragment fragment-index=4}
+Correlations between tasks cannot say which.
+:::
+:::
+::::
+
+::: {.src}
+Hedge et al., 2018, *Behav. Res. Methods* · Draheim et al., 2019, *Psychol. Bull.* · Draheim et al., 2021; Burgoyne et al., 2023, *JEP:General* · Rey-Mermet et al., 2018, *JEP:LMC* · Frischkorn & von Bastian, 2021, *J. Intelligence*
+:::
+
+<!-- src: the icon is schematic (R/talk_figures.R, corr_icon(), values inside the published ranges named there). Citations checked against reports/validity_computational_psychometrics.bib (HedgeEtAl2018, Draheim2019, DraheimEtAl2021, Burgoyne2023, ReyMermetEtAl2018, FrischkornBastian2021). -->
+
+::: {.notes}
+**1:05–2:10 (65 s).** Cap 135 words. Four clicks: reliability, correlations, the two answers, the punch line.
+
+**Say.** In attention control, the standard tasks are conflict tasks: Stroop, flanker, Simon. ▸ Hedge and colleagues, and Draheim and colleagues, showed that the classic score, the RT difference, is often not reliable. ▸ And across people, the scores of different tasks correlate weakly and inconsistently. Rey-Mermet and colleagues found that, and so did I in my own data. ▸ The field has given two answers, and both are reasonable. One: the scores are the problem. So Draheim, Burgoyne and colleagues built tasks with reliable accuracy scores, and those tasks correlate with each other. Two: the ability is the problem, and there may be no general attention control. ▸ Which is it? My point is that correlations between tasks cannot tell us, whichever answer we prefer.
+
+If asked whether the newer tasks are valid: they solved the reliability problem. Which process their scores follow is open; I did not simulate them (backup "What was simulated").
+:::
+
+## Correlations cannot establish both the construct and task validity
+
+<div style="text-align:center; margin-top:1.6em;">
+<svg width="1180" height="372" viewBox="0 0 1180 372" role="img" aria-label="Left, two readings of the same task correlations. Top: if a general ability is established, the correlations show that the tasks are valid. Bottom, running back: if the tasks are valid, the correlations show that a general ability exists. Orange arrows then link each conclusion to the other reading's premise: doing both at once, each conclusion is the other's premise, a closed circle. Right, an open chain of four boxes: theory of how the task is solved; the attribute is a model parameter; simulate the validity of each score; task correlations become a prediction.">
+  <defs>
+    <marker id="l4g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5a6472"/></marker>
+    <marker id="l4b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0028a5"/></marker>
+    <marker id="l4o" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#dc6800"/></marker>
+  </defs>
+  <text x="270" y="24" text-anchor="middle" font-size="17" font-weight="600" letter-spacing="2" fill="#5a6472">CORRELATIONS BETWEEN TASKS</text>
+  <g class="fragment" data-fragment-index="1">
+    <g font-size="20" fill="#1a2340" text-anchor="middle">
+      <rect x="20" y="48" width="200" height="80" rx="10" fill="#f3f4f7" stroke="#5a6472" stroke-width="2"/>
+      <text x="120" y="82">a general ability</text><text x="120" y="108">is established</text>
+      <rect x="320" y="48" width="200" height="80" rx="10" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+      <text x="420" y="82">so the tasks</text><text x="420" y="108">are valid</text>
+    </g>
+    <g font-size="16" font-style="italic" fill="#5a6472" text-anchor="middle"><text x="270" y="64">tasks</text><text x="270" y="81">correlate</text></g>
+    <line x1="222" y1="100" x2="314" y2="100" stroke="#5a6472" stroke-width="3" marker-end="url(#l4g)"/>
+  </g>
+  <g class="fragment" data-fragment-index="2">
+    <g font-size="20" fill="#1a2340" text-anchor="middle">
+      <rect x="320" y="250" width="200" height="80" rx="10" fill="#f3f4f7" stroke="#5a6472" stroke-width="2"/>
+      <text x="420" y="284">the tasks</text><text x="420" y="310">are valid</text>
+      <rect x="20" y="250" width="200" height="80" rx="10" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+      <text x="120" y="284">so a general</text><text x="120" y="310">ability exists</text>
+    </g>
+    <line x1="318" y1="278" x2="226" y2="278" stroke="#5a6472" stroke-width="3" marker-end="url(#l4g)"/>
+    <g font-size="16" font-style="italic" fill="#5a6472" text-anchor="middle"><text x="270" y="302">tasks</text><text x="270" y="319">correlate</text></g>
+  </g>
+  <g class="fragment" data-fragment-index="3">
+    <g stroke="#dc6800" stroke-width="4" fill="none">
+      <line x1="420" y1="130" x2="420" y2="242" marker-end="url(#l4o)"/>
+      <line x1="120" y1="248" x2="120" y2="136" marker-end="url(#l4o)"/>
+    </g>
+    <g font-size="20" font-weight="700" fill="#dc6800" text-anchor="middle">
+      <text x="270" y="170">both at once:</text><text x="270" y="196">each conclusion is</text><text x="270" y="222">the other's premise</text>
+    </g>
+  </g>
+  <g class="fragment" data-fragment-index="4">
+    <text x="890" y="24" text-anchor="middle" font-size="17" font-weight="600" letter-spacing="2" fill="#0028a5">GENERATIVE MODEL OF THE TASK</text>
+    <g font-size="21" fill="#1a2340" text-anchor="middle">
+      <rect x="650" y="48" width="220" height="80" rx="10" fill="#eef1f8" stroke="#0028a5" stroke-width="2"/>
+      <text x="760" y="82">theory: how the</text><text x="760" y="108">task is solved</text>
+      <rect x="910" y="48" width="220" height="80" rx="10" fill="#eef1f8" stroke="#0028a5" stroke-width="2"/>
+      <text x="1020" y="82">the attribute is</text><text x="1020" y="108">a model parameter</text>
+      <rect x="910" y="250" width="220" height="80" rx="10" fill="#eef1f8" stroke="#0028a5" stroke-width="2"/>
+      <text x="1020" y="284">simulate: validity</text><text x="1020" y="310">of each score</text>
+      <rect x="650" y="250" width="220" height="80" rx="10" fill="#ffffff" stroke="#0028a5" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="760" y="284">task correlations</text><text x="760" y="310">become a prediction</text>
+    </g>
+    <g stroke="#0028a5" stroke-width="3" fill="none">
+      <line x1="872" y1="88" x2="904" y2="88" marker-end="url(#l4b)"/>
+      <line x1="1020" y1="130" x2="1020" y2="244" marker-end="url(#l4b)"/>
+      <line x1="908" y1="290" x2="876" y2="290" marker-end="url(#l4b)"/>
+    </g>
+    <text x="800" y="196" text-anchor="middle" font-size="21" font-weight="700" fill="#0028a5">open: no way back to the start</text>
+  </g>
+</svg>
+</div>
+
+::: {.src}
+The demand for a construct theory is old: Cronbach's strong program of construct validation (Cronbach, 1988, in *Test Validity*)
+:::
+
+<!-- src: manuscript sections "The Circularity Problem in Correlation-Based Validation" and "Classical Validity Theory" (weak and strong program: Cronbach, 1988, bib key wainerFivePerspectivesValidity2013; Messick, 1987, p. 76). v2 (2026-11-19, Gidon): the loop is drawn as two readings of the same correlations, each valid only given the other's conclusion. -->
+
+::: {.notes}
+**2:10–3:15 (65 s).** Cap 135 words. Four clicks: the first reading, the second reading, both at once, the open chain.
+
+**Say.** How do we usually conclude that tasks measure attention control? From correlations between them. ▸ If a general ability is already established, tasks that correlate can be read as valid measures of it. ▸ If the tasks are already known to be valid, their correlations can be read as evidence for the ability. Each reading works on its own. ▸ But we usually do both at once. The tasks are valid because the ability exists, and the ability exists because the tasks are valid. The same correlations are used twice. That is a property of the logic, not of any one study. ▸ A generative model opens the circle. The theory says how the task is solved, the attribute is a parameter, simulation gives the validity of each score, and task correlations become a prediction.
+
+If asked whether correlations are the problem: no, my validities are correlations too. The question is what a correlation is referred to: another task, or a parameter of a theory.
+
+If asked about earlier answers: Cronbach asked for a strong program that starts from a construct theory; what was missing is a way to carry it out for the scores we use (backup "The demand is old").
+:::
+
+## Validity is a causal claim
+
+<div style="text-align:center; margin-top:0.9em;">
+
+<svg width="900" height="262" viewBox="0 0 900 262" role="img" aria-label="Diagram: an attribute causes a score with a bold arrow labelled causes. Other causes point to the score with a faint arrow. A fragment adds a two-line pill under the causal arrow: formal model; the process + other processes.">
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0028a5"/></marker>
+    <marker id="ahg" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a3adb7"/></marker>
+  </defs>
+  <g class="fragment" data-fragment-index="1">
+  <circle cx="130" cy="100" r="78" fill="#eef1f8" stroke="#0028a5" stroke-width="3"/>
+  <text x="130" y="96" text-anchor="middle" font-size="26" fill="#0028a5" font-weight="700">attribute</text>
+  <text x="130" y="126" text-anchor="middle" font-size="20" fill="#5a6472">in the person</text>
+  <rect x="610" y="40" width="160" height="120" rx="10" fill="#ffffff" stroke="#0028a5" stroke-width="3"/>
+  <text x="690" y="96" text-anchor="middle" font-size="26" fill="#0028a5" font-weight="700">score</text>
+  <text x="690" y="126" text-anchor="middle" font-size="20" fill="#5a6472">on the test</text>
+  <line x1="212" y1="100" x2="598" y2="100" stroke="#0028a5" stroke-width="6" marker-end="url(#ah)"/>
+  <text x="405" y="82" text-anchor="middle" font-size="24" fill="#1a2340" font-weight="600">causes</text>
+  </g>
+  <g class="fragment" data-fragment-index="2">
+  <text x="800" y="232" text-anchor="middle" font-size="20" fill="#a3adb7">other causes</text>
+  <line x1="790" y1="210" x2="748" y2="172" stroke="#a3adb7" stroke-width="3" marker-end="url(#ahg)"/>
+  </g>
+  <g class="fragment" data-fragment-index="3">
+    <rect x="250" y="174" width="330" height="72" rx="18" fill="#dc6800"/>
+    <text x="415" y="203" text-anchor="middle" font-size="21" fill="#ffffff" font-weight="700">formal model</text>
+    <text x="415" y="232" text-anchor="middle" font-size="20" fill="#ffffff" font-weight="600">the process + other processes</text>
+  </g>
+</svg>
+</div>
+
+::: {.excerpt}
+"… variations in the attribute causally produce variations in the outcomes of the measurement procedure."
+:::
+
+::: {.punch .fragment fragment-index=4 style="text-align:center;"}
+how strongly? validity as a matter of degree (our proposal)
+:::
+
+::: {.src}
+Borsboom, Mellenbergh & van Heerden, 2004, *Psychological Review*, p. 1061
+:::
+
+<!-- src: quote and page as in the manuscript (the paragraph that begins "We build on Borsboom"); graded validity as the authors' proposal: manuscript section "From Ability Constructs to Process Parameters". -->
+
+::: {.notes}
+**3:15–4:10 (55 s).** Cap 115 words. Four clicks: the causal arrow, other causes, the formal model, graded validity.
+
+**Say.** So what would make the sentence true? Borsboom and colleagues gave the definition: ▸ a test is valid for an attribute if the attribute exists and variation in it causes variation in the score. That is a claim about one score. It says nothing about other tests. ▸ Other things move the score too. ▸ A formal model writes down both: the process we care about, and the other processes. ▸ One addition is ours. The original definition is yes or no. With a model we can ask how strongly a score depends on the attribute, compared with everything else that moves it. So we treat validity as a matter of degree.
+:::
+
+## The score, and what could cause it
+
+:::: {.columns .vcenter}
+::: {.column width="40%"}
+<svg width="430" height="250" viewBox="0 0 430 250" role="img" aria-label="A flanker task, two rows of five arrows. Congruent: all five point left. Incongruent: the middle arrow points right and is highlighted in orange, the four flankers point left.">
+  <defs>
+    <polygon id="arrL" points="34,0 0,20 34,40"/>
+    <polygon id="arrR" points="0,0 34,20 0,40"/>
+  </defs>
+  <text x="215" y="22" text-anchor="middle" font-size="18" fill="#5a6472">respond to the middle arrow</text>
+  <text x="215" y="58" text-anchor="middle" font-size="21" fill="#1a2340" font-weight="600">congruent</text>
+  <g fill="#1a2340">
+    <use href="#arrL" x="60" y="70"/><use href="#arrL" x="120" y="70"/><use href="#arrL" x="180" y="70"/><use href="#arrL" x="240" y="70"/><use href="#arrL" x="300" y="70"/>
+  </g>
+  <text x="215" y="166" text-anchor="middle" font-size="21" fill="#1a2340" font-weight="600">incongruent</text>
+  <g fill="#1a2340">
+    <use href="#arrL" x="60" y="178"/><use href="#arrL" x="120" y="178"/><use href="#arrL" x="240" y="178"/><use href="#arrL" x="300" y="178"/>
+  </g>
+  <use href="#arrR" x="180" y="178" fill="#dc6800"/>
+</svg>
+
+::: {.fragment fragment-index=1}
+<p class="chip-label" style="margin-top:0.6em;">the usual scores</p>
+::: {.chips}
+<span>mean RT</span><span>mean accuracy</span>
+:::
+::: {.chips}
+<span>RT difference</span><span>accuracy difference</span>
+:::
+:::
+:::
+
+::: {.column width="60%"}
+<svg width="680" height="262" viewBox="0 0 680 262" role="img" aria-label="Four steps: write the model (two meshing gears) and simulate people who differ, compute the usual scores, correlate scores with parameters. A return arrow from correlate back to simulate people: the parameters that generated the data are known.">
+  <defs><marker id="a5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a8b8e0"/></marker></defs>
+  <g class="fragment" data-fragment-index="2">
+  <circle cx="75" cy="70" r="56" fill="#eef1f8"/>
+  <polygon points="80.0,60.0 85.8,63.4 84.7,67.8 78.0,68.2 74.7,72.7 76.4,79.2 72.6,81.6 67.6,77.1 62.0,78.0 58.6,83.8 54.2,82.7 53.8,76.0 49.3,72.7 42.8,74.4 40.4,70.6 44.9,65.6 44.0,60.0 38.2,56.6 39.3,52.2 46.0,51.8 49.3,47.3 47.6,40.8 51.4,38.4 56.4,42.9 62.0,42.0 65.4,36.2 69.8,37.3 70.2,44.0 74.7,47.3 81.2,45.6 83.6,49.4 79.1,54.4" fill="#0028a5"/><circle cx="62" cy="60" r="6" fill="#eef1f8"/>
+  <polygon points="102.8,90.2 104.9,95.1 101.7,98.0 97.1,95.4 92.0,96.5 88.8,100.7 84.8,99.4 84.7,94.1 81.2,90.2 75.9,89.6 75.1,85.4 79.6,82.7 81.2,77.8 79.1,72.9 82.3,70.0 86.9,72.6 92.0,71.5 95.2,67.3 99.2,68.6 99.3,73.9 102.8,77.8 108.1,78.4 108.9,82.6 104.4,85.3" fill="#5a6472"/><circle cx="92" cy="84" r="4.2" fill="#eef1f8"/>
+  <g font-size="21" fill="#1a2340" text-anchor="middle"><text x="75" y="160">write the</text><text x="75" y="185">model</text></g>
+  <circle cx="245" cy="70" r="56" fill="#eef1f8"/>
+  <circle cx="220" cy="62" r="11" fill="#0028a5"/><path d="M204,98 a16,16 0 0 1 32,0z" fill="#0028a5"/>
+  <circle cx="246" cy="58" r="13" fill="#3353b7"/><path d="M227,98 a19,19 0 0 1 38,0z" fill="#3353b7"/>
+  <circle cx="272" cy="64" r="10" fill="#a8b8e0"/><path d="M258,98 a14,14 0 0 1 28,0z" fill="#a8b8e0"/>
+  <line x1="135" y1="70" x2="182" y2="70" stroke="#a8b8e0" stroke-width="3" marker-end="url(#a5)"/>
+  <g font-size="21" fill="#1a2340" text-anchor="middle"><text x="245" y="160">simulate</text><text x="245" y="185">people</text></g>
+  </g>
+  <g class="fragment" data-fragment-index="3">
+  <circle cx="415" cy="70" r="56" fill="#eef1f8"/>
+  <rect x="385" y="70" width="14" height="30" fill="#0028a5"/><rect x="408" y="52" width="14" height="48" fill="#0028a5"/><rect x="431" y="78" width="14" height="22" fill="#0028a5"/>
+  <line x1="305" y1="70" x2="352" y2="70" stroke="#a8b8e0" stroke-width="3" marker-end="url(#a5)"/>
+  <g font-size="21" fill="#1a2340" text-anchor="middle"><text x="415" y="160">usual</text><text x="415" y="185">scores</text></g>
+  </g>
+  <g class="fragment" data-fragment-index="4">
+  <circle cx="585" cy="70" r="56" fill="#eef1f8"/>
+  <rect x="557" y="42" width="17" height="17" fill="#0028a5"/><rect x="577" y="42" width="17" height="17" fill="#a8b8e0"/><rect x="597" y="42" width="17" height="17" fill="#fff"/>
+  <rect x="557" y="62" width="17" height="17" fill="#fff"/><rect x="577" y="62" width="17" height="17" fill="#0028a5"/><rect x="597" y="62" width="17" height="17" fill="#f6c39a"/>
+  <rect x="557" y="82" width="17" height="17" fill="#a8b8e0"/><rect x="577" y="82" width="17" height="17" fill="#fff"/><rect x="597" y="82" width="17" height="17" fill="#0028a5"/>
+  <line x1="475" y1="70" x2="522" y2="70" stroke="#a8b8e0" stroke-width="3" marker-end="url(#a5)"/>
+  <g font-size="21" fill="#1a2340" text-anchor="middle"><text x="585" y="160">correlate</text></g>
+  <path d="M585,198 L585,232 L245,232 L245,200" fill="none" stroke="#a8b8e0" stroke-width="3" marker-end="url(#a5)"/>
+  <text x="415" y="257" text-anchor="middle" font-size="19" fill="#1a2340">the parameters that generated the data are known</text>
+  </g>
+</svg>
+
+::: {.punch .fragment fragment-index=5 style="text-align:center; margin-top:0.6em;"}
+that correlation =<br>the validity of this score for that parameter
+:::
+:::
+::::
+
+::: {.src}
+Simulations: 25, 50 or 100 people · 50, 100 or 200 trials per condition · 250 replications each · code and results: osf.io/6qnrv
+:::
+
+<!-- src: design from the manuscript section "Simulation Design"; OSF DOI 10.17605/OSF.IO/6QNRV from the manuscript's data-sharing statement. -->
+
+::: {.notes}
+**4:10–5:25 (75 s).** Cap 155 words. Five clicks: the four scores, write and simulate, the usual scores, correlate, the punch line.
+
+**Say.** Here is the procedure, with a flanker task. You respond to the middle arrow. When the flankers point the other way, people are slower and make more errors. ▸ From such a task we usually compute four scores: mean RT and mean accuracy over both conditions, and the two differences between the conditions. ▸ Step one: write down a model that generates trial-by-trial data for this task, and simulate people who differ in its parameters. ▸ Step two: compute the usual scores from the simulated data, exactly as we would from real data. ▸ Step three: correlate each score with each parameter. We can do that only because we set the parameters ourselves. ▸ That correlation is the validity of the score for that parameter. The criterion comes from the theory and not from another task, and the analysis needs no new data.
+:::
+
+## Two models implementing attention control
+
+::: {.model-pair}
+<div class="fragment" data-fragment-index="1">
+<p class="chip-label">diffusion model for conflict tasks (DMC)</p>
+
+```{r}
+#| label: fig-dmc
+#| fig-cap: "Schematic diffusion model for conflict tasks (DMC), not fitted."
+#| fig-width: 6.4
+#| fig-height: 5.0
+#| out-width: "520px"
+#| fig-alt: "Schematic diffusion model for conflict tasks. Top: evidence rises from the start line to the boundary; the congruent path (dark) arrives before the incongruent path (orange, dashed); a dashed grey line shows the controlled drift alone; the gap between the two arrivals is the RT difference. Bottom: the automatic activation rises and falls over time, mirrored for the two conditions; its height is labelled amplitude in blue, the time of its peak is labelled time to peak in grey."
+dmc_figure()
+```
+</div>
+
+<div class="ssp fragment" data-fragment-index="2">
+<p class="chip-label">shrinking spotlight model (SSP)</p>
+
+```{r}
+#| label: fig-ssp
+#| fig-cap: "Schematic shrinking spotlight model (SSP), not fitted."
+#| fig-width: 7.4
+#| fig-height: 3.4
+#| out-width: "600px"
+#| fig-alt: "Schematic shrinking spotlight model. Left, at stimulus onset: a wide bell curve over five arrows, four flankers pointing left and an orange target pointing right; the width of the curve is labelled spotlight width in blue. An arrow labelled shrinks leads to the right: later, a narrow bell curve over the target only."
+ssp_figure()
+```
+</div>
+:::
+
+::: {.src}
+Ulrich et al., 2015; White et al., 2011, both *Cognitive Psychology*
+:::
+
+<!-- src: models as in the manuscript section "An Application to the Measurement of Attention Control". v2 (2026-11-19, Gidon): the evidence pills on selective influence were dropped from the slide; they are answered in the Q&A from backup bk-adequacy (manuscript section "What Model Adequacy Requires": Kelber et al., 2026, amplitude moved by distractor strength and never by target strength; no experiment has yet moved the initial spotlight width selectively). Both schematics are illustrative (R/talk_figures.R). -->
+
+::: {.notes}
+**5:25–6:15 (50 s).** Cap 105 words. Two clicks: the DMC, the SSP.
+
+**Say.** We ran this with two models of conflict tasks. Each implements attention control in its own way. ▸ In the diffusion model for conflict tasks, by Ulrich and colleagues, the distractor triggers an automatic activation on top of the controlled drift. Its amplitude says how strongly the distractor pulls. ▸ In the shrinking spotlight model, by White and colleagues, attention starts wide and narrows onto the target. What matters is how wide the spotlight is at the start. These two are the parameters closest to attention control; I will call them the conflict parameters. Drift rate, boundary and non-decision time are not specific to conflict.
+
+If asked whether the conflict parameters really are attention control: that is a hypothesis. For the amplitude there is experimental support: Kelber and colleagues moved it with distractor strength and not with target strength. For the spotlight width that experiment is missing (backup "Neither model fits every conflict task").
+
+If asked about the time to peak: no manipulation has moved it selectively (Kelber et al.), so I treat it as a parameter of the model and not as control.
+:::
+
+## Most scores reflect several processes at once
+
+::: {.r-stack}
+```{r}
+#| label: fig-dmc-matrix
+#| fig-cap: "Simulated with the DMC: N = 100, 100 trials per condition, 250 replications (median)."
+#| fig-width: 9.5
+#| fig-height: !expr heatmap_height(3) - 0.7
+#| out-width: "900px"
+#| fig-alt: "Empty heatmap of validities: rows are three scores (mean RT, mean accuracy, accuracy difference), columns are the five parameters of the diffusion model for conflict tasks: drift rate, boundary, non-decision time and time to peak in grey, amplitude in blue. The cells appear row by row."
+draw_layer(hm3(rows = character(0)), hm3())
+```
+
+::: {.fragment fragment-index=1}
+```{r}
+#| label: fig-dmc-matrix-rtmean
+#| fig-cap: "Simulated with the DMC: N = 100, 100 trials per condition, 250 replications (median)."
+#| fig-width: 9.5
+#| fig-height: !expr heatmap_height(3) - 0.7
+#| out-width: "900px"
+#| fig-alt: "Heatmap row mean RT: .83 with non-decision time, .44 with boundary, minus .30 with drift rate, near zero with time to peak and amplitude."
+draw_layer(hm3(rows = "rtmean", header = FALSE, row_labels = "none"), hm3())
+```
+:::
+
+::: {.fragment fragment-index=2}
+```{r}
+#| label: fig-dmc-matrix-accmean
+#| fig-cap: "Simulated with the DMC: N = 100, 100 trials per condition, 250 replications (median)."
+#| fig-width: 9.5
+#| fig-height: !expr heatmap_height(3) - 0.7
+#| out-width: "900px"
+#| fig-alt: "Heatmap row mean accuracy: .61 with boundary, .58 with drift rate, minus .33 with amplitude, near zero otherwise."
+draw_layer(hm3(rows = "accmean", header = FALSE, row_labels = "none"), hm3())
+```
+:::
+
+::: {.fragment fragment-index=3}
+```{r}
+#| label: fig-dmc-matrix-accdiff
+#| fig-cap: "Simulated with the DMC: N = 100, 100 trials per condition, 250 replications (median)."
+#| fig-width: 9.5
+#| fig-height: !expr heatmap_height(3) - 0.7
+#| out-width: "900px"
+#| fig-alt: "Heatmap row accuracy difference: .57 with amplitude, minus .55 with boundary, minus .22 with drift rate, .11 with time to peak, zero with non-decision time."
+draw_layer(hm3(rows = "accdiff", header = FALSE, row_labels = "none"), hm3())
+```
+:::
+:::
+
+::: {.punch .fragment fragment-index=4 style="text-align:center;"}
+none of these three is mainly about conflict
+:::
+
+::: {.src}
+Simulated with the DMC: N = 100, 100 trials per condition, 250 replications (medians) · <span class="status">preprint, PsyArXiv</span>
+:::
+
+<!-- src: data/validity_matrix.csv (R/extract_validity_data.R; agrees with output/R1_numbers_table.csv to .0005). Manuscript: section "Selective Validity" and the DMC validity figure. -->
+
+::: {.notes}
+**6:15–7:25 (70 s).** Cap 145 words. Four clicks: mean RT, mean accuracy, accuracy difference, the punch line.
+
+**Say.** Here is the result for the first model. Rows are scores, columns are the parameters that generated the data, and each cell is the correlation between the two. ▸ Mean RT follows non-decision time, at .83, and the boundary, at .44. Of the amplitude it carries nothing. ▸ Mean accuracy follows the boundary, .61, and the drift rate, .58, about equally. The amplitude comes in at minus .33. ▸ The accuracy difference does follow the amplitude, at .57. But it follows the boundary just as much, at minus .55: people who are less cautious make more errors on incongruent trials. ▸ So each of these scores mixes several processes, and none of them is mainly about conflict. That does not make them bad scores. It says what they are scores of.
+:::
+
+## RT differences follow the conflict parameter in both models
+
+::: {.rows-2}
+::: {.fragment fragment-index=1}
+<p class="fig-head">diffusion model for conflict tasks</p>
+
+```{r}
+#| label: fig-dmc-rtdiff
+#| fig-cap: "Simulated with the DMC: N = 100, 100 trials per condition, 250 replications (median)."
+#| fig-width: 9.5
+#| fig-height: !expr heatmap_height(1)
+#| out-width: "840px"
+#| fig-alt: "Heatmap row RT difference under the diffusion model for conflict tasks: .77 with amplitude, .34 with time to peak, minus .10 with boundary, minus .08 with drift rate, zero with non-decision time."
+scores_heatmap(dmc, "DMC", scores = one)
+```
+:::
+
+::: {.fragment fragment-index=2}
+<p class="fig-head">shrinking spotlight model</p>
+
+```{r}
+#| label: fig-ssp-rtdiff
+#| fig-cap: "Simulated with the SSP: N = 100, 100 trials per condition, 250 replications (median)."
+#| fig-width: 9.5
+#| fig-height: !expr heatmap_height(1)
+#| out-width: "840px"
+#| fig-alt: "Heatmap row RT difference under the shrinking spotlight model: .71 with spotlight width, .26 with perceptual input, .22 with boundary, zero with non-decision time."
+scores_heatmap(ssp, "SSP", scores = one)
+```
+:::
+:::
+
+::: {.src}
+Simulated: N = 100, 100 trials per condition, 250 replications (medians) · <span class="status">preprint, PsyArXiv</span>
+:::
+
+::: {.faces}
+<div class="face"><img src="figures/collaborators/rebmann.jpeg" alt="Portrait of Ricardo Rebmann">Ricardo Rebmann</div>
+<div class="face"><img src="figures/collaborators/KlausOberauer.jpg" alt="Portrait of Klaus Oberauer">Klaus Oberauer</div>
+:::
+
+<!-- src: data/validity_matrix.csv. Manuscript: "The RT difference reflects the amplitude strongly (A: r = .77) and the time to peak moderately (tau: r = .34), with negligible influence of the other parameters (|r| <= .10)"; SSP: sd_0 .71, P .26, b .22; within conditions: medians -.2165 (congruent RT) and .0650 (incongruent RT), shown as -.22 and .06 in the notes and backup bk-within; the manuscript prints the second as +.07 (the paragraph "Is this result trivially true"), which is .065 rounded a second time. v2 (2026-11-19, Gidon): the within-condition line was dropped from the slide; it is a Q&A answer now. -->
+
+::: {.notes}
+**7:25–8:05 (40 s).** Cap 85 words. Two clicks: the DMC row, the SSP row.
+
+**Say.** Now the RT difference. ▸ In the first model it follows the amplitude at .77 and the time to peak at .34. The other three parameters stay at .10 or below. ▸ In the second model the picture is similar and less clean: .71 with the spotlight width, .26 with perceptual input, .22 with the boundary. So two different implementations of attention control agree: the RT difference follows the parameter closest to control.
+
+If asked whether this is built in, because the amplitude produces the congruency effect: it is not. The accuracy difference comes from the same parameter and is half caution. And within one condition the amplitude is hardly visible: minus .22 with congruent RT, .06 with incongruent RT (backup "Within one condition"). That the other parameters drop out of the RT difference is a result of the analysis.
+
+If asked how far the agreement of the two models goes: it holds for what the two models share. Two models can be wrong in the same way, so I read it as a coherence check.
+:::
+
+## High reliability does not guarantee validity
+
+:::: {.columns .vcenter}
+::: {.column width="64%"}
+::: {.r-stack}
+```{r}
+#| label: fig-rel-frame
+#| fig-cap: "Validity for the amplitude by split-half reliability; RT scores, DMC, N = 100."
+#| fig-width: 8.6
+#| fig-height: 5.6
+#| fig-alt: "Empty plot: x-axis split-half reliability from .2 to 1, y-axis validity for the amplitude from below 0 to 1. The points appear in the next steps."
+draw_layer(reliability_plot("frame"), reliability_plot())
+```
+
+::: {.fragment fragment-index=1}
+```{r}
+#| label: fig-rel-mean
+#| fig-cap: "Validity for the amplitude by split-half reliability; RT scores, DMC, N = 100."
+#| fig-width: 8.6
+#| fig-height: 5.6
+#| fig-alt: "Mean RT points (grey), one per simulated study: all at reliability near 1, validity for the amplitude scattered around zero."
+draw_layer(reliability_plot("mean"), reliability_plot())
+```
+:::
+
+::: {.fragment fragment-index=2}
+```{r}
+#| label: fig-rel-diff
+#| fig-cap: "Validity for the amplitude by split-half reliability; RT scores, DMC, N = 100."
+#| fig-width: 8.6
+#| fig-height: 5.6
+#| fig-alt: "RT difference points (blue): three clouds for 50, 100 and 200 trials per condition at reliability about .65, .78 and .89, validity for the amplitude about .70, .77 and .81."
+draw_layer(reliability_plot("diff"), reliability_plot())
+```
+:::
+
+::: {.fragment fragment-index=3}
+```{r}
+#| label: fig-rel-bound
+#| fig-cap: "Validity for the amplitude by split-half reliability; RT scores, DMC, N = 100."
+#| fig-width: 8.6
+#| fig-height: 5.6
+#| fig-alt: "A dashed curve, the square root of reliability, runs just above the RT difference points: the upper bound of validity."
+draw_layer(reliability_plot("bound"), reliability_plot())
+```
+:::
+:::
+:::
+
+::: {.column width="36%"}
+::: {.labels}
+::: {.fragment fragment-index=1}
+- mean RT: reliability `r rel_of("DMC", "RT", "mean", 100)`, validity ≈ 0
+:::
+
+::: {.fragment fragment-index=2}
+- RT difference: reliability `r rel_of("DMC", "RT", "difference", 50)` to `r rel_of("DMC", "RT", "difference", 200)`, validity .70 to .81
+:::
+
+::: {.fragment fragment-index=3}
+- close to the bound: the reliable variance is mostly amplitude
+:::
+:::
+
+::: {.punch .fragment fragment-index=4}
+Reliability is necessary, not sufficient.
+:::
+:::
+::::
+
+::: {.src}
+Simulated with the DMC: N = 100 per study, 50, 100 or 200 trials per condition, 250 studies each · reliability: odd–even split-half, Spearman–Brown corrected
+:::
+
+<!-- src: data/reliability_validity.csv and data/reliability_summary.csv (median reliability RT difference .65 / .78 / .89, mean RT .99; median validity of the RT difference for A .70 / .77 / .81 at 50 / 100 / 200 trials; extract.log). Manuscript section "Reliability-Validity Dissociations": the bound sqrt(true reliability) is respected (Lord & Novick, p. 72). Share of studies above the estimated bound at N = 100: 6 % with 50 trials, 0 % with 100 and 200 (data/bound_check.csv). v2 (2026-11-19): "close to the bound" = median of validity / sqrt(reliability) per study, RT difference, DMC, amplitude: .872 / .869 / .864 at 50 / 100 / 200 trials (computed from data/reliability_validity.csv), i.e. about three quarters of the reliable variance. -->
+
+::: {.notes}
+**8:05–9:20 (75 s).** Cap 155 words. Four clicks: mean RT, the RT difference, close to the bound, the punch line.
+
+**Say.** Now reliability. Each point is one simulated study with 100 people. On the x-axis the split-half reliability of a score, on the y-axis its validity for the amplitude. ▸ Mean RT: reliability .99, validity around zero. ▸ The RT difference: reliability .65, .78 and .89 with 50, 100 and 200 trials per condition, and validity between .70 and .81. The less reliable score is the valid one. ▸ The dashed curve is the square root of reliability, the most validity a score can reach. The RT difference sits close to it: most of its reliable variance is the amplitude. ▸ So reliability is necessary, and it is not sufficient. Why? The amplitude speeds congruent responses and slows incongruent ones. Averaging cancels that. What the mean keeps is what both conditions share, and that shared part is what makes it so reliable. More reliability helps only if the stable variance comes from the process we want.
+
+If asked about the points above the curve: the bound is about true reliability, and these are estimates. With 100 people and 50 trials, 6 % of the studies land above it; with 100 or 200 trials, none (backup "Points above the bound").
+
+If asked how close: corrected for reliability, the RT difference correlates about .87 with the amplitude at 50, 100 and 200 trials, so about three quarters of its reliable variance is the amplitude; most of the rest is the time to peak.
+:::
+
+## Task correlations pass on only what the score is valid for
+
+::: {.two-panels}
+<div class="fragment" data-fragment-index="1">
+<p class="fig-head">two tasks share the conflict parameter</p>
+
+```{r}
+#| label: fig-transfer-A
+#| fig-cap: "Simulated with the DMC: the amplitude is correlated across two tasks, all other parameters independent."
+#| fig-width: 6.6
+#| fig-height: 4.9
+#| fig-alt: "Scatter plot with fitted lines. x-axis: correlation of the amplitude across two tasks, 0 to .9. y-axis: correlation of a score across the two tasks. The RT difference (blue) rises with the parameter correlation and stays below the dashed line of full transfer; mean RT (grey) and mean accuracy (dark) stay near zero."
+transfer_plot("A")
+```
+</div>
+
+<div class="fragment" data-fragment-index="2">
+<p class="fig-head">two tasks share only the drift rate</p>
+
+```{r}
+#| label: fig-transfer-muc
+#| fig-cap: "Simulated with the DMC: the drift rate is correlated across two tasks, all other parameters independent."
+#| fig-width: 6.6
+#| fig-height: 4.9
+#| fig-alt: "Scatter plot with fitted lines. x-axis: correlation of the drift rate across two tasks. y-axis: correlation of a score across the two tasks. Mean accuracy (dark) rises to about .3; mean RT (grey) stays below .1; the RT difference (blue) stays at zero."
+transfer_plot("muc")
+```
+</div>
+:::
+
+::: {.conclusions .fragment fragment-index=3}
+<div>a weak correlation does not show<br>that nothing is shared</div>
+<div>a strong correlation does not show<br>that what is shared is control</div>
+:::
+
+::: {.src}
+Simulated with the DMC: N = 200, 100 trials per condition, 250 replications per panel; score correlations corrected for reliability · conditional on the simulated range of the amplitude; closest earlier work: Hedge et al., 2022, *JEP:LMC*
+:::
+
+<!-- src: data/transfer.csv (extract.log: at a realised parameter correlation of .6 to .8, median .69, the RT difference correlates .52 across tasks after correction for reliability and .41 uncorrected; mean RT .04; with the drift rate shared, mean accuracy .26 corrected, RT difference .01). Manuscript section "Parameter Overlap and Cross-Task Validity"; Hedge et al. (2022): an amplitude correlation of .7 gave RT-cost correlations of .34, .35 and .16. -->
+
+::: {.notes}
+**9:20–10:30 (70 s).** Cap 145 words. Three clicks: the amplitude shared, the drift rate shared, the two conclusions.
+
+**Say.** Last, correlations between tasks. We simulated two tasks and let one parameter correlate across them, with everything else independent. ▸ On the left, people share the amplitude. The RT difference picks that up: with a parameter correlation around .7, it correlates about .5 across the tasks after correction for reliability, and .4 before. The mean scores show almost nothing. ▸ On the right, people share only the drift rate. Now mean accuracy correlates across the tasks, and the RT difference stays at zero. ▸ So a weak correlation between two tasks does not show that nothing is shared, and a strong one does not show that what is shared is control. How much gets through depends on the validity of the score, and here also on how much people differ in the amplitude. Hedge and colleagues found less transfer with parameters fitted to real data.
+
+If asked about the range of the amplitude: ours is wider than in fitted data. With a narrower range the validity of the RT difference for the amplitude drops from .77 to .57 and the transfer roughly halves (backup "A narrower range").
+
+If asked what this says about a general attention control: weak correlations of RT differences are consistent with conflict parameters that are not shared across tasks (Molloy et al., 2026, found correlations of .01 and −.01 at the parameter level). The simulations cannot show it; they assume both tasks follow one model.
+:::
+
+## Has circularity just moved into assuming a model?
+
+::: {.cards .compare}
+<div class="old fragment" data-fragment-index="1">
+<span class="verb">correlations alone</span>
+<strong>The circle</strong>
+<p>the same correlations establish the ability and the validity of the tasks</p>
+<p>assumptions stay implicit</p>
+<p>competing accounts fit equally well</p>
+</div>
+<div class="fragment" data-fragment-index="2">
+<span class="verb">generative model</span>
+<strong>What the model has to earn</strong>
+<p>1 · reproduces the known effects of the task</p>
+<p>2 · fits the RT distributions against rival models</p>
+<p>3 · manipulations move the right parameter</p>
+<p>4 · captures how people differ</p>
+<p class="test">evidence from outside the scores · several models: run the analysis under each</p>
+</div>
+:::
+
+::: {.src}
+Record for conflict tasks: Servant et al., 2014, *Cognitive Psychology*; Evans & Servant, 2020, *Psychological Review*; Kelber et al., 2026, *Cognitive Psychology*
+:::
+
+<!-- src: manuscript sections "What Model Adequacy Requires" (four kinds of evidence; "The record for conflict tasks is mixed") and "Model-Relativity and Generalizability" ("The first half of this objection holds"). -->
+
+::: {.notes}
+**10:30–11:30 (60 s).** Cap 125 words. Two clicks: the circle, then what the model has to earn.
+
+**Say.** The obvious objection: has the circularity just moved into assuming a model? In part, yes. Every validity I showed is conditional on the model. What changes is what we can do about it. ▸ With correlations alone, the same correlations establish the ability and the validity of the tasks, the assumptions stay implicit, and competing accounts fit equally well. ▸ A generative model has to earn its place on evidence that never touches these scores. It reproduces the known effects. It fits full RT distributions against rival models. Manipulations move the right parameter. And it captures how people differ. Neither of our two models passes all of that, which is why we used two and report what they agree on. Where they disagree, the disagreement says which experiment to run.
+:::
+
+## Take-home {.anchor .takehome-slide background-color="#0028a5"}
+
+::: {.takehome}
+::: {.incremental}
+1. A score is valid for a process, not for a task.
+2. Reliability says how much of a score is stable, not what is stable.
+3. Simulate the scores before correlating the tasks.
+:::
+:::
+
+::: {.notes}
+**11:30–12:20 (50 s).** Cap 105 words. Three clicks, one per line.
+
+**Say.** ▸ A score is valid for a process, not for a task. Two scores from one task can follow different parameters. ▸ Reliability says how much of a score is stable. It does not say what is stable. ▸ Before we correlate tasks, we can simulate the scores. That takes a model of the task and no new data. For conflict tasks under these two models, the RT difference is the score that follows the conflict parameter. For other tasks and scores, including the accuracy-based tasks many of you use, this analysis has not been run. I would like to run it with the people who built them.
+:::
+
+## Thank you for your attention and to my co-authors
+
+:::: {.thanks-layout}
+::: {.people}
+<div class="group-label">Co-authors</div>
+<div class="faces row">
+<div class="face"><img src="figures/collaborators/rebmann.jpeg" alt="Portrait of Ricardo Rebmann">Ricardo Rebmann</div>
+<div class="face"><img src="figures/collaborators/KlausOberauer.jpg" alt="Portrait of Klaus Oberauer">Klaus Oberauer</div>
+</div>
+<div class="group-label">Preprint, code and simulation results</div>
+<div class="qr-row">
+<img src="figures/QRcode_preprint_pczua.png" alt="QR code linking to the preprint on PsyArXiv">
+<div>Frischkorn, Rebmann & Oberauer<br><em>Validity is a theoretical problem</em><br><span class="muted">preprint on PsyArXiv · code and results: osf.io/6qnrv</span></div>
+</div>
+<div class="group-label">Funding</div>
+<div class="funding"><img src="figures/logos/snsf_pos_e.png" alt="Swiss National Science Foundation logo"><span>Swiss National Science Foundation, grant 208828</span></div>
+:::
+::: {.self-photo}
+<img src="figures/collaborators/Frischkorn_Gidon_600.jpg" alt="Portrait of Gidon Frischkorn">
+<div class="questions">I look forward to your questions</div>
+<img class="uzh" src="figures/logos/uzh_black.png" alt="University of Zurich logo">
+:::
+::::
+
+
+::: {.notes}
+**12:20–12:35 (15 s).** Static.
+
+**Say.** This is joint work with Ricardo Rebmann and Klaus Oberauer. The preprint is behind the QR code, and all code and simulation results are on the OSF. Thank you.
+:::
+
+# Backup {#bk-index .section-divider background-color="#0028a5"}
+
+:::: {.backup-index}
+::: {}
+<p class="verb">the method</p>
+
+- [The design, and the ranges of the parameters](#bk-design)
+- [Neither model fits every conflict task; selective influence](#bk-adequacy)
+- [What was simulated, and what was not](#bk-scope)
+- [The demand is old; the procedure is what we add](#bk-lineage)
+- [Mutual information agrees with the correlations](#bk-mi)
+:::
+
+::: {}
+<p class="verb">the results</p>
+
+- [All four scores under the DMC](#bk-dmc)
+- [All four scores under the SSP](#bk-ssp)
+- [Within one condition the conflict parameters are hardly visible](#bk-within)
+- [Points above the bound are sampling error](#bk-bound)
+- [The SSP shows the same dissociation](#bk-ssprel)
+- [A simpler measurement model does not do better](#bk-ez)
+- [A narrower range of the amplitude lowers validity and transfer](#bk-range)
+:::
+::::
+
+::: {.notes}
+Pressing → after the thank-you slide lands here. Click a line; every backup links back with "↩ index". Backups are static: no builds.
+:::
+
+## The design, and the ranges of the parameters {#bk-design .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+| | DMC | SSP |
+|---|---|---|
+| drift rate / perceptual input | 1.5 – 4.0 | 1.0 – 4.0 |
+| boundary | .4 – .8 | .4 – .8 |
+| non-decision time (s) | .15 – .50 | .15 – .50 |
+| time to peak (s) | .02 – .12 | |
+| **amplitude** / **spotlight width** | **.015 – .400** | **.5 – 2.0** |
+
+::: {.table-note}
+Uniform, independent draws per person · 25, 50 or 100 people × 50, 100 or 200 trials per condition × 250 replications · cross-task runs: 200 people, two tasks, one parameter correlated · shape of the automatic activation (DMC) and shrink rate (SSP) fixed · fitted range of the amplitude in White et al. (2018, Table 2): .119 – .316
+:::
+
+::: {.src}
+Ranges follow White, Servant & Logan, 2018, *Psychonomic Bulletin & Review*, in the units of the dRiftDM package
+:::
+
+<!-- src: manuscript Appendix "Parameter Ranges" and section "Simulation Design". -->
+
+::: {.notes}
+**Say.** Parameters were drawn independently from uniform distributions. The ranges follow the recovery study of White and colleagues, with one difference that matters: our range for the amplitude is wider than theirs on both sides, so people differ more in the amplitude than in fitted data. Every number for the amplitude is conditional on that.
+:::
+
+## Neither model fits every conflict task {#bk-adequacy .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.cards}
+<div>
+<span class="verb">flanker</span>
+<strong>DMC behind SSP and DSTP</strong>
+<p>53 participants, three datasets</p>
+<p class="test">Evans & Servant, 2020</p>
+</div>
+<div>
+<span class="verb">Simon</span>
+<strong>No model fit the data</strong>
+<p>SSP numerically below the DSTP in flanker data</p>
+<p class="test">Servant et al., 2014</p>
+</div>
+<div>
+<span class="verb">selective influence</span>
+<strong>Amplitude: yes. Spotlight width: open</strong>
+<p>distractor strength moves the amplitude, target strength does not</p>
+<p class="test">Kelber et al., 2026</p>
+</div>
+:::
+
+::: {.table-note}
+What the talk shows holds for what the two models share, not for the particulars of either.
+:::
+
+<!-- src: manuscript section "What Model Adequacy Requires", second and third kind of evidence. -->
+
+::: {.notes}
+**Say.** The record is mixed. On flanker data the DMC did worse than the spotlight model and the dual-stage model. No model fit Simon data. And the standard DMC assumes that facilitation and interference are symmetric, which data from nine experiments reject. For the amplitude there is selective-influence evidence; for the spotlight width there is none yet. That is why I report what the two models agree on.
+:::
+
+## What was simulated, and what was not {#bk-scope .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.cards}
+<div>
+<span class="verb">in the simulations</span>
+<strong>Standard conflict tasks</strong>
+<p>congruent and incongruent trials, no deadline</p>
+<p>mean RT, mean accuracy, RT difference, accuracy difference</p>
+<p>EZ-diffusion estimates</p>
+</div>
+<div>
+<span class="verb">not in the simulations</span>
+<strong>Accuracy-based tasks</strong>
+<p>accuracy under a response deadline</p>
+<p>adaptive procedures</p>
+<p>paradigms other than conflict tasks</p>
+</div>
+<div>
+<span class="verb">what it would take</span>
+<strong>The same four steps</strong>
+<p>a generative model of the task, deadline included</p>
+<p>then simulate, score, correlate</p>
+<p class="test">no claim about these scores until then</p>
+</div>
+:::
+
+<!-- src: manuscript section "Simulation Design" (scores and design). The deck makes no validity claim about the scores in the middle card. -->
+
+::: {.notes}
+**Say.** I simulated standard conflict tasks without a deadline and the four usual scores. I did not simulate accuracy under a response deadline or adaptive procedures, so I make no claim about those scores. They solved the reliability problem. Which process they follow is an open question, and it can be answered the same way once there is a generative model of the task with the deadline in it. That is the analysis I would like to do next.
+:::
+
+## The demand is old; the procedure is what we add {#bk-lineage .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.cards}
+<div>
+<span class="verb">validity theory</span>
+<strong>The strong program</strong>
+<p>start from a construct theory and derive how the scores should behave</p>
+<p class="test">Cronbach, 1988</p>
+</div>
+<div>
+<span class="verb">explanatory measurement models</span>
+<strong>The model's parameters become the measures</strong>
+<p>explanatory item response models, cognitive psychometrics, diffusion-based item response models</p>
+<p class="test">De Boeck & Wilson, 2004; Batchelder, 1998</p>
+</div>
+<div>
+<span class="verb">what we add</span>
+<strong>Evaluate the scores in use</strong>
+<p>mean and difference scores, against the parameters of a generative theory of the task</p>
+<p class="test">for studies with many tasks and few trials</p>
+</div>
+:::
+
+<!-- src: manuscript section "Classical Validity Theory" (weak and strong program; explanatory psychometric models; "What none of them does, and what the present approach adds"). Bib keys wainerFivePerspectivesValidity2013, DeBoeckWilson2004, batchelderMultinomialProcessingTree1998. -->
+
+::: {.notes}
+**Say.** None of the demand is new. Cronbach asked for a strong program that starts from a construct theory. Explanatory measurement models build the theory into a model and use its parameters as the measures. We go the other way: we take the scores people already compute and ask what they reflect under the theory. That is the situation of most individual-differences studies, with many tasks and too few trials per task to fit the full model.
+:::
+
+## Mutual information agrees with the correlations {#bk-mi .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.stats}
+<div class="stat"><b>.95</b><span>DMC: rank correlation between median mutual information and median |r|</span></div>
+<div class="stat"><b>.96</b><span>SSP: the same</span></div>
+<div class="stat"><b>0</b><span>pairs with |r| below .10 and mutual information above chance in most replications</span></div>
+:::
+
+::: {.table-note}
+Every pair of a parameter and a score, N = 100, 100 trials per condition, 250 replications · k-nearest-neighbour estimator (k = 3) · chance: 95th percentile of 5,000 independent draws, .133 nats
+:::
+
+<!-- src: manuscript Appendix "Supplement S1: Mutual Information" (Spearman rank correlation .95 for the DMC and .96 for the SSP; no pair with a median |r| below .10 exceeded the threshold in more than half of the replications). -->
+
+::: {.notes}
+**Say.** A linear correlation can miss dependence that is not linear. So for every pair of a parameter and a score we also estimated mutual information. It orders the pairs as the correlations do, and no pair with a correlation near zero hides a dependence. The linear coefficients capture what is there.
+:::
+
+## All four scores under the DMC {#bk-dmc .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.bk-fig style="--w: 900px"}
+```{r}
+#| label: fig-dmc-all
+#| fig-cap: "Simulated with the DMC: N = 100, 100 trials per condition, 250 replications (median, 95 % range)."
+#| fig-width: 9.5
+#| fig-height: !expr heatmap_height(4) - 0.8
+#| fig-alt: "Heatmap of validities for four scores against the five parameters of the diffusion model for conflict tasks, with the 95 % range across replications in each cell. RT difference: .77 with amplitude, .34 with time to peak. Accuracy difference: .57 with amplitude, minus .55 with boundary. Mean RT: .83 with non-decision time, .44 with boundary. Mean accuracy: .61 with boundary, .58 with drift rate."
+scores_heatmap(dmc, "DMC", show_range = TRUE, highlight = "rtdiff")
+```
+:::
+
+::: {.src}
+Simulated with the DMC: N = 100, 100 trials per condition, 250 replications (median, 2.5 % to 97.5 % of replications)
+:::
+
+::: {.notes}
+**Say.** The full matrix for the first model, with the range over replications in each cell. The RT difference is the only row with one strong cell in the amplitude column and nothing strong elsewhere.
+:::
+
+## All four scores under the SSP {#bk-ssp .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.bk-fig style="--w: 900px"}
+```{r}
+#| label: fig-ssp-all
+#| fig-cap: "Simulated with the SSP: N = 100, 100 trials per condition, 250 replications (median, 95 % range)."
+#| fig-width: 9.5
+#| fig-height: !expr heatmap_height(4) - 0.8
+#| fig-alt: "Heatmap of validities for four scores against the four parameters of the shrinking spotlight model, with the 95 % range across replications in each cell. RT difference: .71 with spotlight width, .26 with perceptual input, .22 with boundary. Accuracy difference: .72 with spotlight width, minus .39 with boundary. Mean RT: .77 with non-decision time, .49 with boundary. Mean accuracy: .59 with perceptual input, .56 with boundary, minus .43 with spotlight width."
+scores_heatmap(ssp, "SSP", show_range = TRUE, highlight = "rtdiff")
+```
+:::
+
+::: {.src}
+Simulated with the SSP: N = 100, 100 trials per condition, 250 replications (median, 2.5 % to 97.5 % of replications)
+:::
+
+::: {.notes}
+**Say.** The same matrix for the spotlight model. Both difference scores follow the spotlight width, at .71 and .72. The accuracy difference again carries the boundary, at minus .39. The mean scores follow non-decision time, boundary and perceptual input.
+:::
+
+## Within one condition the conflict parameters are hardly visible {#bk-within .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.bk-fig style="--w: 630px"}
+![](figures/DMC_SSP_WithinCondition.png){fig-alt="Violin plots of validity over replications for the conflict parameter and the other parameters of both models, separately for congruent trials, incongruent trials and their difference, for RT and accuracy. Within each condition the conflict parameters carry little variance next to non-decision time, drift and boundary, and their effects have opposite signs in the two conditions; the difference score isolates them."}
+:::
+
+::: {.src}
+Manuscript, Appendix "Validity Within Conditions" · N = 100, 100 trials per condition, 250 replications
+:::
+
+<!-- src: figures/manuscript/DMC_SSP_WithinCondition.png (scripts/Generate_WithinCondition_Plots.R), copied 2026-11-14. -->
+
+::: {.notes}
+**Say.** This is why the result is not built in. Under the DMC, the amplitude correlates minus .22 with congruent RT and .06 with incongruent RT. Within the congruent or the incongruent condition alone, the conflict parameter carries little variance next to non-decision time, drift and boundary, and its effects have opposite signs in the two conditions. Subtracting removes what the conditions share and keeps what differs between them, at the cost of reliability.
+:::
+
+## Points above the bound are sampling error {#bk-bound .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+```{r}
+#| label: tbl-bound
+#| tbl-cap: "Share of replications in which the validity of the RT difference for the amplitude exceeds the square root of the estimated reliability (DMC)."
+bc <- bound_check[bound_check$model == "DMC" & bound_check$measure == "RT", ]
+stopifnot(nrow(bc) == 9, all(bc$n_rep == 250))
+bc$N <- as.numeric(sub("N = ", "", bc$SampleSize))
+bc <- bc[order(bc$N, bc$nTrials), ]
+knitr::kable(
+  data.frame(
+    `people` = bc$N, `trials per condition` = bc$nTrials,
+    `median reliability` = fmt_r(bc$median_rel),
+    `median validity` = fmt_r(bc$median_rec),
+    `replications above the bound` = sprintf("%.1f %%", 100 * bc$share_above_sqrtrel),
+    check.names = FALSE
+  ),
+  align = "rrrrr", row.names = FALSE
+)
+```
+
+::: {.table-note}
+Bound = √(true reliability). The reliability in the table is an estimate (odd–even split-half, Spearman–Brown corrected), so points above the curve are sampling error and vanish as people and trials grow.
+:::
+
+<!-- src: data/bound_check.csv = output/R1_exceedance.csv (scripts/Check_Reliability_Bound.R), RT difference, DMC, amplitude. Manuscript: 22 % at N = 25 with 50 trials; none at N = 100 with 100 or 200 trials. -->
+
+::: {.notes}
+**Say.** Validity cannot exceed the square root of true reliability. What we compute is an estimate of reliability, and that estimate is noisy. With 25 people and 50 trials, 22 % of the replications land above the curve. With 100 people and 100 or 200 trials, none do.
+:::
+
+## The SSP shows the same dissociation {#bk-ssprel .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.bk-fig style="--w: 760px"}
+```{r}
+#| label: fig-rel-ssp
+#| fig-cap: "Validity for the spotlight width by split-half reliability; RT scores, SSP, N = 100."
+#| fig-width: 8.6
+#| fig-height: 5.6
+#| fig-alt: "Scatter plot for the shrinking spotlight model. Mean RT points (grey) at reliability near 1 and validity for the spotlight width between about minus .1 and .35. RT difference points (blue) at reliability about .48, .64 and .79 for 50, 100 and 200 trials and validity about .60, .71 and .77. A dashed curve shows the square root of reliability."
+reliability_plot(model = "SSP")
+```
+:::
+
+::: {.src}
+Simulated with the SSP: N = 100 per study, 50, 100 or 200 trials per condition, 250 studies each
+:::
+
+<!-- src: data/reliability_validity.csv, data/reliability_summary.csv (SSP RT difference: reliability .48 / .64 / .79, validity for sd_0 .60 / .71 / .77; extract.log). -->
+
+::: {.notes}
+**Say.** The spotlight model shows the same pattern, with a less reliable RT difference: .48, .64 and .79 with 50, 100 and 200 trials, and validity for the spotlight width between .60 and .77. Mean RT is again close to perfectly reliable and carries little of the conflict parameter.
+:::
+
+## A simpler measurement model does not do better {#bk-ez .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.bk-fig style="--w: 920px"}
+![](figures/DMC_Intermediate_Modeling.png){fig-alt="Bar chart comparing the validity of behavioural scores and EZ-diffusion estimates for the parameters of the diffusion model for conflict tasks. EZ boundary, non-decision time and drift track their counterparts; for the amplitude the RT difference has higher validity than any EZ parameter or EZ parameter difference."}
+:::
+
+::: {.src}
+Manuscript, section "Parameter Estimation with Cognitive Measurement Models" · EZ-diffusion: Wagenmakers et al., 2007
+:::
+
+<!-- src: figures/manuscript/DMC_Intermediate_Modeling.png (scripts/Generate_DMC_Plots.R), copied 2026-11-14. Manuscript: "The RT difference has stronger validity for A than any EZ parameter and than the EZ parameter differences between conditions." -->
+
+::: {.notes}
+**Say.** We also fitted the EZ-diffusion model to the simulated data. Its boundary, non-decision time and drift track their counterparts in the full model. For the amplitude, the plain RT difference does better than any EZ parameter and better than the differences between EZ parameters. A measurement model helps for the processes it represents, and the simple diffusion model has no conflict process in it.
+:::
+
+## A narrower range of the amplitude lowers validity and transfer {#bk-range .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+```{r}
+#| label: tbl-range
+#| tbl-cap: "DMC results under three ranges of the amplitude (sensitivity runs, not in the manuscript)."
+pick <- c("validity RT difference for A" = "validity of the RT difference for the amplitude",
+          "validity RT difference for tau" = "validity of the RT difference for the time to peak",
+          "reliability RT difference" = "reliability of the RT difference",
+          "realised parameter correlation, A" = "amplitude correlated across two tasks at",
+          "transfer RT difference, A correlated" = "correlation of the RT difference across the tasks")
+rg <- ranges[match(names(pick), ranges$quantity), ]
+stopifnot(!anyNA(rg$quantity), ncol(rg) == 4)
+tab <- data.frame(unname(pick), fmt_r(rg[[2]]), fmt_r(rg[[3]]), fmt_r(rg[[4]]))
+names(tab) <- c("", ".015 – .400 (talk)", ".05 – .35", ".10 – .32")
+knitr::kable(tab, align = "lrrr", row.names = FALSE)
+```
+
+::: {.table-note}
+N = 100, 100 trials per condition (transfer: N = 200, not corrected for reliability). Fitted range of the amplitude in White et al. (2018): .119 – .316. With an amplitude correlation of .7, Hedge et al. (2022) found RT-cost correlations of .34, .35 and .16 in Simon, flanker and Stroop parameterizations.
+:::
+
+
+::: {.notes}
+**Say.** The numbers for the amplitude depend on how much people differ in it. Our range is wider than in fitted data. With a range close to the fitted one, the validity of the RT difference for the amplitude drops from .77 to .57, the time to peak gains weight, and the transfer of a parameter correlation of about .6 drops from .34 to .17. That agrees with Hedge and colleagues. The ordering of the scores does not change: the RT difference remains the score that follows the amplitude best.
+:::
