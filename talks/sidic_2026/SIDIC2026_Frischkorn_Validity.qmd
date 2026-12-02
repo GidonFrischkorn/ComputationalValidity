@@ -795,6 +795,7 @@ Record for conflict tasks: Servant et al., 2014, *Cognitive Psychology*; Evans &
 :::
 ::::
 
+<!-- src: QR image copied from local/QRcode_preprint_pczua.png (not decoded in this build: scan it once before the talk); OSF DOI and SNSF grant number from the manuscript's author note; photos and logos copied from the Bern and Psychonomics 2026 decks. -->
 
 ::: {.notes}
 **12:20–12:35 (15 s).** Static.
@@ -1129,6 +1130,7 @@ knitr::kable(tab, align = "lrrr", row.names = FALSE)
 N = 100, 100 trials per condition (transfer: N = 200, not corrected for reliability). Fitted range of the amplitude in White et al. (2018): .119 – .316. With an amplitude correlation of .7, Hedge et al. (2022) found RT-cost correlations of .34, .35 and .16 in Simon, flanker and Stroop parameterizations.
 :::
 
+<!-- src: data/amplitude_ranges.csv = output/amplitude_ranges_key.csv (sensitivity runs of 2026-10-20; column labels as in local/R1_narrowA_comparison.md: original [.015, .400], A05-35 = [.05, .35], narrowA = [.10, .32]). The statistic in this file is the one of the sensitivity script; the values of the first column agree with the medians of the talk to .01 except the time to peak (.35 here, median .34). Hedge et al. (2022) numbers as quoted in the manuscript section "Parameter Overlap and Cross-Task Validity". -->
 
 ::: {.notes}
 **Say.** The numbers for the amplitude depend on how much people differ in it. Our range is wider than in fitted data. With a range close to the fitted one, the validity of the RT difference for the amplitude drops from .77 to .57, the time to peak gains weight, and the transfer of a parameter correlation of about .6 drops from .34 to .17. That agrees with Hedge and colleagues. The ordering of the scores does not change: the RT difference remains the score that follows the amplitude best.
