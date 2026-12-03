@@ -308,7 +308,7 @@ correlation_transfer_ssp <- df_correlations_ssp %>%
   filter(!is.na(gen_param_cor))
 
 figS3 <- ggplot(correlation_transfer_ssp,
-               aes(x = gen_param_cor, y = correlation, color = measure_label)) +
+               aes(x = gen_param_cor, y = correlation_corrected, color = measure_label)) +
   facet_grid(score_type ~ param_label) +
   geom_abline(intercept = 0, slope = 1, linetype = "dashed",
               color = "gray30", linewidth = 0.8) +
@@ -320,7 +320,7 @@ figS3 <- ggplot(correlation_transfer_ssp,
   ) +
   labs(
     x = "Generating Parameter Correlation",
-    y = "Observed Indicator Correlation"
+    y = "Reliability-Corrected Indicator Correlation"
   ) +
   coord_cartesian(xlim = c(0, 1), ylim = c(-0.5, 1)) +
   theme_manuscript +
