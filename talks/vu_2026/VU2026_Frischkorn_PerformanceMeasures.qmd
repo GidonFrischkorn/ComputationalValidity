@@ -1,0 +1,1999 @@
+---
+title: "What changes behavioral performance measures?"
+subtitle: "How theory and analysis decisions determine what an experiment measures"
+author:
+  - name: "Gidon T. Frischkorn"
+    affiliations: "University of Zurich"
+# The venue line is added to the title slide by the script below the title
+# notes: `institute` would be attached to the author, and `date` is
+# reformatted by Quarto.
+# SNSF and UZH logos (white versions) bottom right of the title slide, one strip
+# drawn as the slide's background image (as in the SIDIC 2026 deck).
+title-slide-attributes:
+  data-background-color: "#0028a5"
+  data-background-image: figures/logos/title_logos_white.png
+  data-background-size: "400px auto"
+  data-background-position: "bottom 46px right 56px"
+  data-background-repeat: "no-repeat"
+# DECK v3.4 (2026-12-10). Colloquium of the cognitive psychology section, Vrije
+# Universiteit Amsterdam: 45 minutes of speaking, 15 minutes of discussion.
+# Built in the design of the Bern research talk and the SIDIC 2026 deck. Plan
+# with the Say blocks, time table and builds: talk_plan.md (generated from the
+# notes below by tools/make_talk_plan.py; edit the deck, then regenerate).
+#
+# v2 (2026-12-03) after Gidon's notes on v1: "performance measure" and "change"
+# replace "score" and "move" throughout, "variability" replaces "spread";
+# collaborators as portraits bottom right of the part dividers, the part label
+# above the title; slide 11 with the model predictions outside the lines; the
+# section on the relation with working memory capacity rebuilt; the
+# reliability click of the RT-difference slide moved to the notes and the backup.
+#
+# v3 (2026-12-10) after Gidon's notes on v2, towards a simpler talk:
+#   slide 13 shows correlations of the covariates with each process (implied
+#     by the analysis model, R/extract_covariate_correlations.R) with the
+#     paper's Bayes factors, in place of unstandardised regression weights;
+#   the simulation of partial correlations (v2 slide 17) is a backup, slide 16
+#     mentions it in one sentence;
+#   the slide with the change per +10 % of a parameter (v2 slide 24) is
+#     dropped, its transition is part of the notes of the range slide;
+#   the range slide (23) states that the amplitude and the time to peak
+#     determine the RT difference and the other parameters modulate it; slide
+#     24 shows that this separation is specific to the DMC (SSP, from the backups);
+#   "sensitivity times variability" and "validity in a population" (v2 slides
+#     26 and 27) are backups;
+#   the experiment slide (25) is reduced to three clicks, and slide 26 shows
+#     the same analysis under the SSP: which pattern across the measures
+#     indicates which process depends on the model.
+#   The v2 source is kept in _output/ (…_v2_2026-12-03.qmd.txt).
+#   Coherence and voice pass (2026-12-10): slide 4 without the labels
+#   "sensitivity" and "sensitivity × variability", which the main deck no
+#   longer develops; questions on slides 3, 10, 17, 23, 25 and 27 turned into
+#   statements (kept: slide 2, the title and cards of slide 4, the divider
+#   titles, the three questions of slide 29); the perceptual input of the
+#   SSP is introduced on slide 20.
+#
+# v3.2 (2026-12-10) after Gidon's further notes on v3.1:
+#   slide 2: both chips say "inhibition" (he reads inhibition and attention
+#     control as similar concepts at different levels of generality; the notes
+#     name the general term once); the chip "your measure / your process" is
+#     spoken only;
+#   slide 3: the punch line without "(our proposal)", and the sentence on the
+#     origin of graded validity removed from the notes;
+#   slide 10: the binomial model with a logit link in a formula box above the
+#     terms, as on slide 15;
+#   slide 17: the line "next: ..." removed, the transition is spoken;
+#   slides 23 to 27: shorter titles (23 and 24 "DMC: ..." and "SSP: ...");
+#   slide 28: the common logic as three boxes with arrows that appear one by
+#     one, each example one row below them;
+#   the slide "Three questions for any performance measure" is merged into the
+#     take-home (each question restated one take-home line): 30 main slides.
+#   The v3.1 source is kept in _output/ (…_v3.1_2026-12-10.qmd.txt).
+#
+# v3.3 (2026-12-10): the titles of slides 4, 6, 7, 9, 10, 12 to 17, 19, 21
+#   and 22 follow the form Gidon proposed for slides 23 to 27 (a label with a
+#   colon or an arrow in place of a full sentence), and the titles of slides
+#   23 to 25 drop the article before "RT difference" as in his wording. Titles
+#   that were already short stay (3, 8, 11, 20, 26 to 30), and so do the
+#   backups, which the notes cite by title. The v3.2 source is kept in
+#   _output/ (…_v3.2_2026-12-10.qmd.txt).
+#
+# v3.4 (2026-12-10) after Gidon's note on v3.3: the take-home (slide 29) is
+#   titled "Take-home" and shows the three lines only; the three questions
+#   that v3.2 had merged into it are dropped from the slide and from the
+#   notes. The v3.3 source is kept in _output/ (…_v3.3_2026-12-10.qmd.txt).
+#
+# Layout: the title is the slide's take-home in headline style (v3.3: label
+# with a colon or an arrow, no articles where the title stays clear); the body carries
+# figures, diagrams and short labels; every full sentence lives in the notes;
+# every number carries an HTML comment naming its source. Blue anchor slides:
+# title, 2, 5, 17, 18, 29. Every main slide builds in the order of its Say
+# block, one click per step, the ▸ in the notes marking each click. Backups are
+# static. Figure builds: each step is a complete figure on a white background,
+# stacked in an .r-stack.build, the latest covering the earlier ones.
+#
+# Budget: 39:15 at reading pace (about 2.1 words per second), 5:45 of reserve.
+#   Opening 0:00-3:30 | 1 title | 2 the sentence | 3 causal claim | 4 two questions
+#   Part 1 3:30-22:25 | 5 divider | 6 task | 7 why it matters | 8 conditions |
+#     9 time courses | 10 analysis model | 11 means | 12 individual differences |
+#     13 covariates | 14 earlier studies | 15 reanalysis | 16 logit link |
+#     17 interim
+#   Part 2 22:25-36:40 | 18 divider | 19 procedure | 20 two models | 21 several
+#     processes | 22 RT difference | 23 ranges, DMC | 24 ranges, SSP |
+#     25 experiment, DMC | 26 experiment, SSP | 27 the objection
+#   Close 36:40-39:15 | 28 same logic | 29 take-home | 30 thanks
+# Cut rules: if slide 18 starts after 24:30, show slide 26 with its click
+# already made and say only its two conclusions, and name the four criteria of
+# slide 27 without explaining them. If slide 28 starts after 41:30, show
+# slide 28 complete and say only its three steps.
+#
+# Tone (binding for slide text and notes): nobody is the example of a mistake.
+# Work from the audience's field is cited where the talk builds on it (slide
+# 9). No claim is made about any paradigm that was not analysed (slide 29
+# names the two examples of the talk only). The two reanalysed studies are reported with their own
+# numbers and without evaluation (slides 14 and 15). The review process of the
+# preprint is not mentioned.
+#
+# Claims in part 1 follow Frischkorn & Oberauer (2025, JEP: General,
+# doi 10.1037/xge0001808), Experiment 2 unless stated. Slide 13 expresses the
+# regression weights of the paper's Table 10 as correlations, slide 16 adds an
+# illustration, and the backup on the simulation at three levels reruns the
+# supplement's simulation (R/parcor_levels.R); none of the three is in the
+# paper. Claims in part 2 follow the revised manuscript
+# (reports/ValidityComputationalModelling.qmd): the time to peak is a model
+# parameter, not attention control; graded validity is our proposal; the
+# conflict parameters are read as attention control only as a hypothesis.
+# Slides 23 to 26 are new analyses for this talk (R/sensitivity_sweep.R,
+# sensitivity_sweep.log), not in the manuscript.
+---
+
+```{r}
+#| include: false
+source("_common.R")        # wk_colors + theme_workshop()
+source("R/heatmap.R")      # validity heatmaps
+source("R/talk_figures.R") # schematics, reliability and transfer plots
+source("R/vu_figures.R")   # figures new in this deck
+# Part 2, paper results: data files written by R/extract_validity_data.R, which
+# checks them against output/R1_numbers_table.csv and output/R1_reliability_table.csv.
+dmc <- read_validity_matrix("DMC")
+ssp <- read_validity_matrix("SSP")
+v <- function(model, par, measure, indicator) fmt_r(validity_cell(model, par, measure, indicator))
+rel <- read.csv("data/reliability_summary.csv")
+rel_of <- function(model, measure, indicator, trials) {
+  x <- rel$reliability[rel$model == model & rel$measure == measure &
+                         rel$indicator == indicator & rel$nTrials == trials]
+  stopifnot(length(x) == 1)
+  fmt_r(x)
+}
+three <- c(rtmean = "mean RT", accmean = "mean accuracy", accdiff = "accuracy difference")
+one <- c(rtdiff = "RT difference")
+hm3 <- function(...) scores_heatmap(dmc, "DMC", scores = three, ...)
+bound_check <- read.csv("data/bound_check.csv")
+ranges <- read.csv("data/amplitude_ranges.csv", check.names = FALSE)
+# Numbers quoted in the notes, written to the render log.
+message("notes of slide 22, reliability at 100 trials: RT difference ", rel_of("DMC", "RT", "difference", 100),
+        ", mean RT ", rel_of("DMC", "RT", "mean", 100),
+        "; validity of mean RT for the amplitude ", v("DMC", "A", "RT", "mean"))
+```
+
+::: {.notes}
+**0:00–0:20 (20 s).** Static.
+
+**Say.** Thank you for the invitation. I will talk about what behavioral performance measures from an experiment reflect, with two examples from my own work. The first is joint work with Klaus Oberauer, the second with Ricardo Rebmann and Klaus Oberauer.
+:::
+
+```{=html}
+<script>
+// The YAML title slide cannot carry notes: Quarto wraps the block above in
+// an empty slide after it. Move the notes onto the title slide, add the venue
+// line, and drop the empty slide before reveal.js initialises.
+(function () {
+  var s = document.currentScript.closest('section');
+  var t = document.getElementById('title-slide');
+  var venue = document.createElement('p');
+  venue.className = 'date';
+  venue.textContent = 'Cognitive Psychology · Vrije Universiteit Amsterdam';
+  t.appendChild(venue);
+  t.appendChild(s.querySelector('aside.notes'));
+  s.remove();
+})();
+</script>
+```
+
+## "This task measures inhibition" {.anchor .claim-slide background-color="#0028a5"}
+
+::: {.verbs}
+<div class="fragment" data-fragment-index="1"><strong>antisaccade accuracy</strong>inhibition</div>
+<div class="fragment" data-fragment-index="2"><strong>flanker RT difference</strong>inhibition</div>
+:::
+
+::: {.fragment fragment-index=3}
+<p class="thesis" style="margin-top:1.3em;">what would make such a sentence true?</p>
+:::
+
+<!-- src: the two measures are the two examples of the talk (Frischkorn & Oberauer, 2025; manuscript reports/ValidityComputationalModelling.qmd). v3.2: both chips say "inhibition" (Gidon: inhibition and attention control are similar concepts at different levels of generality; the notes name the general term once), and the chip "your measure / your process" is spoken only. -->
+
+::: {.notes}
+**0:20–1:20 (60 s).** Cap 126 words. Clicks: two measures, then the question.
+
+**Say.** "This task measures inhibition." We write sentences like this in every method section, ▸ for example about accuracy in the antisaccade task ▸ or about the RT difference in a flanker task. Both are interpreted as measures of inhibition or, more generally, of attention control. Each of you can insert a performance measure and a process from your own paradigm. Based on such a sentence, we interpret an effect of a condition or a correlation as an effect on that process. ▸ So what would make such a sentence true? My answer today is that we need a theory of the task and an analysis that follows from this theory. I will illustrate this for these two measures.
+:::
+
+## Validity is a causal claim about one performance measure
+
+<div style="text-align:center; margin-top:0.9em;">
+
+<svg width="900" height="262" viewBox="0 0 900 262" role="img" aria-label="Diagram: an attribute causes a performance measure with a bold arrow labelled causes. Other causes point to the measure with a faint arrow. A fragment adds a two-line pill under the causal arrow: theory of the task; the process + other processes.">
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0028a5"/></marker>
+    <marker id="ahg" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a3adb7"/></marker>
+  </defs>
+  <g class="fragment" data-fragment-index="1">
+  <circle cx="130" cy="100" r="78" fill="#eef1f8" stroke="#0028a5" stroke-width="3"/>
+  <text x="130" y="96" text-anchor="middle" font-size="26" fill="#0028a5" font-weight="700">process</text>
+  <text x="130" y="126" text-anchor="middle" font-size="20" fill="#5a6472">in the person</text>
+  <rect x="610" y="40" width="160" height="120" rx="10" fill="#ffffff" stroke="#0028a5" stroke-width="3"/>
+  <text x="690" y="84" text-anchor="middle" font-size="23" fill="#0028a5" font-weight="700">performance</text>
+  <text x="690" y="111" text-anchor="middle" font-size="23" fill="#0028a5" font-weight="700">measure</text>
+  <text x="690" y="140" text-anchor="middle" font-size="19" fill="#5a6472">from the task</text>
+  <line x1="212" y1="100" x2="598" y2="100" stroke="#0028a5" stroke-width="6" marker-end="url(#ah)"/>
+  <text x="405" y="82" text-anchor="middle" font-size="24" fill="#1a2340" font-weight="600">causes</text>
+  </g>
+  <g class="fragment" data-fragment-index="2">
+  <text x="800" y="232" text-anchor="middle" font-size="20" fill="#a3adb7">other processes</text>
+  <line x1="790" y1="210" x2="748" y2="172" stroke="#a3adb7" stroke-width="3" marker-end="url(#ahg)"/>
+  </g>
+  <g class="fragment" data-fragment-index="3">
+    <rect x="250" y="174" width="330" height="72" rx="18" fill="#dc6800"/>
+    <text x="415" y="203" text-anchor="middle" font-size="21" fill="#ffffff" font-weight="700">theory of the task</text>
+    <text x="415" y="232" text-anchor="middle" font-size="20" fill="#ffffff" font-weight="600">this process + the other processes</text>
+  </g>
+</svg>
+</div>
+
+::: {.excerpt}
+"… variations in the attribute causally produce variations in the outcomes of the measurement procedure."
+:::
+
+::: {.punch .fragment fragment-index=4 style="text-align:center;"}
+validity as a matter of degree
+:::
+
+::: {.src}
+Borsboom, Mellenbergh & van Heerden, 2004, *Psychological Review*, p. 1061
+:::
+
+<!-- src: quote and page as in the manuscript (the paragraph that begins "We build on Borsboom"); graded validity as the authors' proposal: manuscript section "From Ability Constructs to Process Parameters". Frischkorn & Oberauer (2025, p. 2) use the same definition for the antisaccade task. The diagram says "process" where the quote says "attribute". -->
+
+::: {.notes}
+**1:20–2:20 (60 s).** Cap 126 words. Clicks: the causal arrow, other processes, the theory of the task, graded validity.
+
+**Say.** Borsboom and colleagues proposed a definition of validity that I find useful. ▸ A measure is valid for an attribute if the attribute exists and variation in the attribute causes variation in the measure. This is a claim about how one measure is generated. ▸ However, other processes cause variation in the measure as well, because no task is solved by a single process. ▸ Therefore, the claim requires a theory of the task that specifies both the process of interest and the other processes. ▸ With such a theory, validity becomes the question how strongly the measure depends on the process of interest, relative to all other processes that affect it.
+:::
+
+## One performance measure, two questions
+
+::: {.cards .compare .questions-pair}
+<div class="fragment" data-fragment-index="1">
+<span class="verb">the experimental question</span>
+<strong>Which processes can change the measure?</strong>
+<p>change one process, hold the others constant</p>
+<p>an effect of a condition on mean performance</p>
+</div>
+<div class="fragment" data-fragment-index="2">
+<span class="verb">the individual-differences question</span>
+<strong>Which processes explain differences in it?</strong>
+<p>how much each process varies in the sample</p>
+<p>a correlation, a proportion of variance</p>
+</div>
+:::
+
+::: {.roadmap .fragment fragment-index=3}
+<div><b>Part 1 · antisaccade accuracy</b>conditions and an analysis model derived from a theory of the task</div>
+<div><b>Part 2 · the RT difference in conflict tasks</b>simulations from two formal models</div>
+:::
+
+<!-- src: the distinction is the talk's own through-line. Part 1: Frischkorn & Oberauer (2025, p. 18): the task requires inhibition, and individual differences in it are mostly not differences in inhibition. Part 2: R/sensitivity_sweep.R against the manuscript's validity matrix. -->
+
+::: {.notes}
+**2:20–3:30 (70 s).** Cap 147 words. Clicks: the first question, the second question, the roadmap.
+
+**Say.** Asking which processes a performance measure reflects can mean two things, and the talk depends on separating them. ▸ The first question is which processes can change the measure. It asks whether and by how much the measure changes if we change one process and hold the others constant. This is the question of an experiment: the effect of a condition on mean performance. ▸ The second question is which processes explain differences in the measure in a given data set. This depends on how much each process varies between the people in a sample, and it is the question behind a correlation. A process can be required for a task and still explain very little of the differences between people. ▸ I will address both questions in two examples: the first with experimental conditions and an analysis model, the second with simulations from formal models.
+:::
+
+## What does antisaccade accuracy measure? {.anchor .claim-slide background-color="#0028a5"}
+
+<p class="part-label">Part 1</p>
+
+<p class="thesis-sub">Frischkorn & Oberauer, 2025, <em>Journal of Experimental Psychology: General</em></p>
+
+::: {.faces}
+<div class="face"><img src="figures/collaborators/KlausOberauer.jpg" alt="Portrait of Klaus Oberauer">Klaus Oberauer</div>
+:::
+
+<!-- src: Frischkorn & Oberauer (2025), doi 10.1037/xge0001808 (title page of the PDF read 2026-12-03). -->
+
+::: {.notes}
+**3:30–3:45 (15 s).** Static.
+
+**Say.** The first example is the antisaccade task. This is joint work with Klaus Oberauer, published in JEP: General in 2025.
+:::
+
+## Manual antisaccade task: accuracy of a key press as performance measure
+
+:::: {.columns .vcenter}
+::: {.column width="50%"}
+![](figures/Figure_SaccadeTask2.png){fig-alt="Trial sequence of the manual antisaccade task as a staircase of six screens: fixation cross for 200 to 1400 ms; a cue (an equals sign) flashes on one side for 100 ms; an interval of 50 to 400 ms; the target letter P appears on the other side for 100 ms; a mask H for 50 ms; a second mask 8 until the response, up to 5000 ms. Question: Which letter did you see, P, B or R?" width="560px"}
+:::
+
+::: {.column width="50%"}
+::: {.labels}
+- a cue flashes on one side
+
+::: {.fragment fragment-index=1}
+- a letter on the other side: 100 ms, then masked
+:::
+
+::: {.fragment fragment-index=2}
+- the performance measure: proportion of letters reported correctly
+:::
+
+::: {.fragment fragment-index=3}
+<ul><li>no eye tracker, run online<ul class="sub">
+<li>eye movements are inferred from accuracy</li>
+<li>no claims about saccade latencies or direction errors</li>
+</ul></li></ul>
+:::
+:::
+:::
+::::
+
+::: {.src}
+Frischkorn & Oberauer, 2025, Figure 2 · cue–target interval 50 or 400 ms · targets P, B, R · run online with lab.js and JATOS
+:::
+
+<!-- src: Frischkorn & Oberauer (2025), p. 5 (trial procedure: cue "=", target P/B/R for 100 ms, mask H for 50 ms then 8; lab.js and JATOS) and p. 11 (Experiment 2: recruited via Prolific, intervals of 50 and 400 ms). Figure copied from the AntiSaccade repository (Figure_SaccadeTask2.png = paper Figure 2 in the Experiment 2 timing). -->
+
+::: {.notes}
+**3:45–5:10 (85 s).** Cap 178 words. Clicks: the target, the performance measure, the limitation.
+
+**Say.** Many of you know this task better than I do. Therefore, I will specify which version I mean. This is the manual antisaccade task as it is used in individual-differences research. After a fixation interval, a cue flashes on one side of the screen. ▸ Then a letter appears briefly on the opposite side, a P, a B or an R, for 100 milliseconds, and is then masked. Participants report the letter with a key press. To identify the letter, the eyes have to be at the target location in time, which requires that participants avoid looking at the cue. ▸ The performance measure is the proportion of correctly reported letters. ▸ One limitation should be clear from the start: we ran these experiments online and without an eye tracker. Whether the eyes first moved to the cue is inferred from accuracy, and from how accuracy changes with the interval between cue and target. Everything I report concerns accuracy in this task. I make no claims about saccade latencies or direction errors.
+
+If asked what eye tracking would add: direct measures of the first saccade, which the inhibition and saccade terms of the model only infer (backup "What the key-press version can and cannot show").
+:::
+
+## Antisaccade accuracy: central to measuring attention control, rarely compared with a baseline
+
+::: {.labels style="margin-top:1.1em;"}
+::: {.fragment fragment-index=1}
+- highest loading on the factor interpreted as executive functions or attention control, "often by a large margin"
+:::
+
+::: {.fragment fragment-index=2}
+- conclusions about a general ability depend on what this one measure reflects
+:::
+
+::: {.fragment fragment-index=3}
+<ul><li>antisaccade accuracy is usually analysed on its own<ul class="sub">
+<li>a prosaccade baseline is rarely analysed: accuracy is close to ceiling</li>
+</ul></li></ul>
+:::
+:::
+
+::: {.conclusions .fragment fragment-index=4 style="margin-top:1.4em;"}
+<div>assumption 1<br>the task requires inhibition</div>
+<div>assumption 2<br>people differ in the task because they differ in inhibition</div>
+:::
+
+::: {.src}
+Frischkorn & Oberauer, 2025, p. 2 · loadings: Rey-Mermet et al., 2018; Meier et al., 2018
+:::
+
+<!-- src: Frischkorn & Oberauer (2025), p. 2: the manual antisaccade task "had the highest loading on the factor reflecting executive functions, or attention control, often by a large margin" (citing Rey-Mermet et al., 2018; Meier et al., 2018); the pro-saccade contrast is "hardly ever done, probably because performance in a pro-saccade condition tends to be close to the ceiling". The two assumptions: p. 18. Rey-Mermet and Meier are cited through the paper; neither was read this session. -->
+
+::: {.notes}
+**5:10–6:10 (60 s).** Cap 126 words. Clicks: the loading, what depends on it, the missing baseline, the two assumptions.
+
+**Say.** This measure is important for research on executive functions and attention control. ▸ In latent-variable studies of these constructs, the manual antisaccade task often has the highest loading on the common factor, sometimes by a large margin. ▸ This factor is then interpreted as inhibition or attention control. Conclusions about a general ability therefore depend on what this one measure reflects. ▸ At the same time, antisaccade accuracy is usually analysed on its own. It is rarely compared with a prosaccade condition, probably because prosaccade accuracy is close to ceiling. ▸ This interpretation assumes that the task requires inhibition, and that people differ in the task because they differ in inhibition. We tested both assumptions.
+:::
+
+## Each added condition removes one process from the task
+
+::: {.r-stack .build style="--w: 990px"}
+```{r}
+#| label: fig-design-anti
+#| fig-cap: "The antisaccade display: cue on one side, target on the other."
+#| fig-width: 11.5
+#| fig-height: 6.2
+#| fig-alt: "One column, antisaccade. Top: a cue display with a fixation cross and a dot on the right. Below it the target display: the left of four possible locations is highlighted. The rest of the slide is empty."
+as_design("anti", matrix = FALSE)
+```
+
+::: {.fragment fragment-index=1}
+```{r}
+#| label: fig-design-anti-matrix
+#| fig-cap: "Processes the antisaccade condition requires (Frischkorn & Oberauer, 2025, Table 5)."
+#| fig-width: 11.5
+#| fig-height: 6.2
+#| fig-alt: "Under the antisaccade display, a column of five cells, one per process. Filled: inhibit the reflexive saccade (orange), translate cue into target location (blue), program and execute a saccade (grey), identify the target before the mask (dark). Empty: bottom-up guidance by the cue."
+as_design("anti")
+```
+:::
+
+::: {.fragment fragment-index=2}
+```{r}
+#| label: fig-design-pro
+#| fig-cap: "Prosaccade and antisaccade conditions and the processes they require."
+#| fig-width: 11.5
+#| fig-height: 6.2
+#| fig-alt: "A prosaccade column is added: the target appears at the cued location. Filled cells: translate cue, bottom-up guidance (green), saccade, identify the target. Empty: inhibit."
+as_design(c("pro", "anti"))
+```
+:::
+
+::: {.fragment fragment-index=3}
+```{r}
+#| label: fig-design-random
+#| fig-cap: "Pro-, anti- and random-saccade conditions and the processes they require."
+#| fig-width: 11.5
+#| fig-height: 6.2
+#| fig-alt: "A random-saccade column is added: the cue is on the right, the target can appear at any of the three other locations. Filled cells: inhibit, saccade, identify the target. Empty: translate cue, bottom-up guidance."
+as_design(c("pro", "anti", "random"))
+```
+:::
+
+::: {.fragment fragment-index=4}
+```{r}
+#| label: fig-design-central
+#| fig-cap: "Four conditions and the processes they require."
+#| fig-width: 11.5
+#| fig-height: 6.2
+#| fig-alt: "A central-cue column is added: the cue is at fixation, the target can appear at any of the four locations. Filled cells: saccade, identify the target. All others empty."
+as_design(c("pro", "anti", "random", "central"))
+```
+:::
+
+::: {.fragment fragment-index=5}
+```{r}
+#| label: fig-design-colour
+#| fig-cap: "Five conditions and the processes they require."
+#| fig-width: 11.5
+#| fig-height: 6.2
+#| fig-alt: "A colour-cue column is added: a coloured cue at fixation, the colour says at which location the target appears. Filled cells: translate cue, saccade, identify the target. Empty: inhibit, bottom-up guidance."
+as_design(c("pro", "anti", "random", "central", "colour"))
+```
+:::
+
+::: {.fragment fragment-index=6}
+```{r}
+#| label: fig-design-all
+#| fig-cap: "The six conditions of Experiment 2 and the processes each requires (Frischkorn & Oberauer, 2025, Table 5)."
+#| fig-width: 11.5
+#| fig-height: 6.2
+#| fig-alt: "All six conditions. The last, no saccade: the target appears at fixation, where the cue was. Filled cells: bottom-up guidance, identify the target. The matrix as a whole: every process row has a different pattern of filled cells across the six conditions."
+as_design()
+```
+:::
+:::
+
+::: {.src}
+Frischkorn & Oberauer, 2025, Table 5 · Experiment 2: six conditions in blocks, 120 trials each · displays are schematic
+:::
+
+<!-- src: Frischkorn & Oberauer (2025), Table 5, p. 12 (conditions x processes; R/vu_figures.R, as_required), and p. 11 (colour-cue condition, 120 trials per condition). Translating the cue as a binding in procedural working memory: p. 3 (Oberauer, 2009). Note for Gidon: the archived model code codes the saccade term for Pro, Anti, Random and Central only; the slide follows Table 5, which includes the colour cue. -->
+
+::: {.notes}
+**6:10–8:40 (150 s).** Cap 315 words. Clicks: the processes, then one condition per click.
+
+**Say.** We started from a theory of the task. In an antisaccade trial the cue appears on one side and the target on the other. ▸ To report the letter correctly, the reflexive saccade to the cue first has to be inhibited. Second, the cue has to be translated into the target location: a cue on the right means look left. In our theory this requires a binding between the cue and a location in procedural working memory. Third, a saccade has to be programmed and executed, and finally the letter has to be identified before the mask appears. The third row is bottom-up guidance by the cue. This row is empty for the antisaccade condition, in which the cue draws attention to the wrong side. ▸ The standard comparison is the prosaccade condition. It removes inhibition, but it also adds a process: the cue now draws attention to the location of the target. Therefore, the difference between the prosaccade and the antisaccade condition reflects more than inhibition. ▸ For this reason we added conditions that each remove one process. In the random condition the target appears at one of the three other locations. Participants still have to avoid looking at the cue, but the cue contains no information that could be translated. ▸ With a central cue there is nothing to inhibit and nothing to translate, but a saccade is still required. ▸ With a colour cue at fixation, the colour indicates the target location. This requires translating the cue but no inhibition. ▸ Finally, when the target appears at fixation, no saccade is required. This condition measures how well a person identifies a masked letter. Each condition thus requires a different combination of processes, and this allows us to separate them.
+:::
+
+## Cue–target interval: two processes change in opposite directions
+
+::: {.r-stack .build style="--w: 840px"}
+```{r}
+#| label: fig-time-inhibition
+#| fig-cap: "Cost of inhibition over the cue-target interval, from the population estimates of Experiment 2."
+#| fig-width: 9.5
+#| fig-height: 5.4
+#| fig-alt: "Line plot. x-axis: cue-target interval from 0 to 400 ms, with vertical lines at 50 and 400 ms. y-axis: change in log odds of a correct response relative to a central-cue baseline at zero. An orange curve starts at about minus 0.34 and returns towards zero within 400 ms, labelled activation of the cue location decays."
+as_time_course(1)
+```
+
+::: {.fragment fragment-index=1}
+```{r}
+#| label: fig-time-binding
+#| fig-cap: "Cost of inhibition and gain from translating the cue over the cue-target interval, from the population estimates of Experiment 2."
+#| fig-width: 9.5
+#| fig-height: 5.4
+#| fig-alt: "The same plot with two rising blue lines. Solid: cue translated into target location, reaching about 1.7 at 400 ms. Dashed: the same for the arbitrary colour mapping, reaching about 0.5 at 400 ms. The orange inhibition curve is small next to them."
+as_time_course(2)
+```
+:::
+:::
+
+::: {.punch .fragment fragment-index=2 style="text-align:center;"}
+two intervals, 50 and 400 ms, separate the two processes
+:::
+
+::: {.src}
+Curves: population estimates, Experiment 2 · inhibition in the priority map: Awh, Belopolsky & Theeuwes, 2012; Fecteau & Munoz, 2006
+:::
+
+<!-- src: data/as_e2_parameters.csv (R/extract_antisaccade_data.R; population means agree with Table 7, p. 17: inhibition .34, rate 5.00, binding 2.76, delta B 1.58). Theory: Frischkorn & Oberauer (2025), p. 3 (proactive inhibition in the priority map, citing Awh, Belopolsky & Theeuwes, 2012, and Fecteau & Munoz, 2006) and Figure 3. Both references are cited through the paper; neither was read this session. -->
+
+::: {.notes}
+**8:40–10:00 (80 s).** Cap 168 words. Clicks: translating the cue, the conclusion.
+
+**Say.** In addition, we varied the interval between cue and target, with either 50 or 400 milliseconds. According to the theory, two of the processes depend on this interval, in opposite directions. The first is inhibition. The cue activates its own location in the priority map, and this activation has to be overcome. The cost of a cue at the wrong location should therefore be largest immediately after the cue and decrease with time. ▸ The second is translating the cue, a process that takes time. The longer the interval, the further the translation has progressed and the more it benefits accuracy. In addition, it is slower for an arbitrary mapping from colour to location than for a spatial cue. The other processes do not depend on the interval. ▸ Thus, a short and a long interval together with the conditions separate the two processes. The curves show the estimates from our second experiment on the scale of the analysis model that I introduce next.
+
+If asked about two intervals only: Experiment 1 had three intervals, 50, 200 and 400 milliseconds, and showed the same pattern (backup "Experiment 1 showed the same pattern").
+:::
+
+## Analysis model: one term per process in the theory
+
+::: {.formula-box .eq-model}
+<span class="tag">binomial model with a logit link</span>
+
+$$\text{correct trials} \;\sim\; \text{Binomial}(\text{trials},\; p) \qquad\quad \text{logit}(p) \;=\; \text{sum of the terms below}$$
+:::
+
+<div class="eq-build">
+<div class="eq-head"><span><span class="sym">logit(<i>p</i>)</span>, the log odds of a correct response =</span><span>switched on in</span></div>
+<div class="eq-row" style="--c:#1a2340"><span class="op"></span><span class="term">perceptual speed</span><span class="on">every condition</span></div>
+<div class="eq-row fragment" data-fragment-index="1" style="--c:#dc6800"><span class="op">−</span><span class="term">inhibition × e<sup>− rate × interval</sup> <small>decreases with the interval</small></span><span class="on">antisaccade, random saccade</span></div>
+<div class="eq-row fragment" data-fragment-index="2" style="--c:#0028a5"><span class="op">+</span><span class="term">translation × interval <small>increases with the interval</small></span><span class="on">prosaccade, antisaccade, colour cue</span></div>
+<div class="eq-row fragment" data-fragment-index="3" style="--c:#009E73"><span class="op">+</span><span class="term">bottom-up guidance</span><span class="on">prosaccade, no saccade</span></div>
+<div class="eq-row fragment" data-fragment-index="4" style="--c:#7d8794"><span class="op">+</span><span class="term">saccade</span><span class="on">every condition with a peripheral target</span></div>
+<div class="eq-row fragment" data-fragment-index="5" style="--c:#5a6472"><span class="op">+</span><span class="term">goal activation × preparation time</span><span class="on">every condition</span></div>
+</div>
+
+::: {.eq-levels .fragment fragment-index=6}
+<div><b>mean across people</b>the process is required for the task: it can change accuracy</div>
+<div><b>variability between people</b>people differ in the process: it can explain differences in accuracy</div>
+:::
+
+::: {.src}
+Frischkorn & Oberauer, 2025, Equation 1 · hierarchical Bayesian binomial regression on single trials, fitted with brms
+:::
+
+<!-- src: Frischkorn & Oberauer (2025), Equation 1, p. 7, and the model formula of the archived Experiment 2 analysis (PercSpeed - inhibition * InhibPro * exp(-rate * CTI) + binding * (B +/- dB) * CTI + bottomup * capture + saccade * saccReq + goalMain * FixDur). The saccade weight is estimated as negative (-.17, Table 7): a cost. The word equation drops the split of the translation term into B and delta B. -->
+
+::: {.notes}
+**10:00–11:50 (110 s).** Cap 231 words. Clicks: five terms, then the two levels.
+
+**Say.** This brings me to the analysis decision. Instead of computing difference scores between conditions, we implemented the theory as the analysis model. Because every trial is correct or incorrect, we modelled the number of correct trials with a binomial distribution and a logit link. This is a logistic regression, and I will introduce it term by term. Accuracy starts from perceptual speed, that is, how well a person identifies the masked letter. This term is part of every condition. ▸ In the antisaccade and the random condition we subtract the cost of inhibition, which decreases with the interval. ▸ In conditions in which the cue can be translated, we add a benefit that increases with the interval. ▸ In conditions in which the cue marks the target location, we add bottom-up guidance. ▸ In conditions that require an eye movement, we add a term for the saccade. ▸ Finally, preparation time before the cue contributes in every condition. Each term is switched on by the design, and therefore the conditions identify the terms. ▸ The model is hierarchical: every term has a mean across people and a standard deviation between people. The mean indicates whether a process is required for the task, and the standard deviation whether people differ in it. These are the two questions from the beginning of the talk.
+
+If asked why not difference scores: a difference of two proportions ignores the number of trials each proportion is based on and its position on the scale. With one condition close to ceiling this matters (slides 15 and 16).
+:::
+
+## On average, every process affects accuracy
+
+::: {.r-stack .build style="--w: 880px"}
+```{r}
+#| label: fig-acc-baselines
+#| fig-cap: "Observed proportion correct in the no-saccade and central-cue conditions, Experiment 2."
+#| fig-width: 9.5
+#| fig-height: 5.6
+#| fig-alt: "Line plot. x-axis: cue-target interval, 50 and 400 ms. y-axis: proportion correct, chance at one third. No saccade: flat at .94. Central cue: flat at .61."
+as_accuracy(c("No", "Central"))
+```
+
+::: {.fragment fragment-index=1}
+```{r}
+#| label: fig-acc-random
+#| fig-cap: "Observed proportion correct with the random-saccade condition added, Experiment 2."
+#| fig-width: 9.5
+#| fig-height: 5.6
+#| fig-alt: "The random-saccade condition is added: .55 at 50 ms, below the central cue, and .60 at 400 ms, where it meets the central cue."
+as_accuracy(c("No", "Central", "Random"))
+```
+:::
+
+::: {.fragment fragment-index=2}
+```{r}
+#| label: fig-acc-binding
+#| fig-cap: "Observed proportion correct with the colour-cue and prosaccade conditions added, Experiment 2."
+#| fig-width: 9.5
+#| fig-height: 5.6
+#| fig-alt: "Colour cue and prosaccade are added. Colour cue rises from .62 to .73. Prosaccade rises from .91 to .96."
+as_accuracy(c("No", "Central", "Random", "Colour", "Pro"))
+```
+:::
+
+::: {.fragment fragment-index=3}
+```{r}
+#| label: fig-acc-anti
+#| fig-cap: "Observed proportion correct in all six conditions, Experiment 2."
+#| fig-width: 9.5
+#| fig-height: 5.6
+#| fig-alt: "The antisaccade condition is added as a bold orange line: .63 at 50 ms and .85 at 400 ms, the steepest rise of all conditions."
+as_accuracy()
+```
+:::
+
+::: {.fragment fragment-index=4}
+```{r}
+#| label: fig-acc-pred
+#| fig-cap: "Observed proportion correct and posterior predictive means of the theoretical model, Experiment 2."
+#| fig-width: 9.5
+#| fig-height: 5.6
+#| fig-alt: "Open diamonds outside the lines, left of the observed means at 50 ms and right of them at 400 ms, show the model's posterior predictive means. A key marks filled circles as observed and diamonds as model prediction. They lie close to the data in all twelve cells; the largest gap is .035, for the colour cue at 50 ms."
+as_accuracy(pred = TRUE)
+```
+:::
+:::
+
+::: {.src}
+Experiment 2, N = 165, means ± SE · diamonds: posterior predictive means of the model · every population effect credibly different from zero (BF₁₀ > 300)
+:::
+
+<!-- src: data/as_e2_descriptives.csv (means agree with Table 6, p. 14, to .006: Anti .63/.85, Central .61/.61, Colour .62/.73, No .94/.94, Pro .91/.96, Random .55/.60) and data/as_e2_predictions.csv (posterior predictive means from the archived fit, 1000 draws; largest absolute gap .035, Colour at 50 ms; extract_antisaccade.log). N: p. 11 (174 recruited, 9 excluded, 165 analysed). "All parameters were credibly different from zero (BF10 > 300)": p. 14. -->
+
+::: {.notes}
+**11:50–13:50 (120 s).** Cap 252 words. Clicks: random, the two conditions with a cue to translate, antisaccade, the model.
+
+**Say.** These are the data from the second experiment with 165 participants: proportion correct at the short and the long interval. In the two baseline conditions, accuracy is .94 when the target appears at fixation and .61 at both intervals with a central cue and a target in the periphery. ▸ In the random condition, accuracy at the short interval is .55 and thus below the central-cue condition. At 400 milliseconds it is .60, and the difference has disappeared. This is the pattern expected for inhibition: a cue at the wrong location reduces accuracy, and this cost decreases with time. ▸ In the colour-cue and the prosaccade condition accuracy increases with the interval, for the colour cue from .62 to .73. This is the pattern expected for translating the cue. ▸ In the antisaccade condition accuracy increases from .63 to .85. This condition combines both effects, the cost at the short interval and the benefit at the long interval. ▸ The diamonds show the predictions of the model. The largest deviation from the data is .035, and every term of the model was credibly different from zero. The first assumption is therefore supported: the task requires inhibition, and on average inhibition affects accuracy.
+:::
+
+## Individual differences in accuracy: inhibition explains about 10 %
+
+::: {.r-stack .build style="--w: 860px"}
+```{r}
+#| label: fig-validity-frame
+#| fig-cap: "Frame: correlation of each process with observed antisaccade accuracy at the 50 ms interval, Experiment 2."
+#| fig-width: 9.5
+#| fig-height: 5.6
+#| fig-alt: "Empty dot plot. Rows: translating cue into target location, the part specific to location cues, identifying the target (perceptual speed), inhibition, saccade, bottom-up guidance. x-axis: correlation with antisaccade accuracy from 0 to .8. A column on the right is headed share of variance, r squared."
+as_validity(character(0))
+```
+
+::: {.fragment fragment-index=1}
+```{r}
+#| label: fig-validity-binding
+#| fig-cap: "Translating the cue: correlation with observed antisaccade accuracy at the 50 ms interval, Experiment 2."
+#| fig-width: 9.5
+#| fig-height: 5.6
+#| fig-alt: "Two blue points with intervals. Translating cue into target location: r = .58, 34 percent. The part specific to location cues: r = .56, 32 percent."
+as_validity(c("bindingAct", "arbBind"))
+```
+:::
+
+::: {.fragment fragment-index=2}
+```{r}
+#| label: fig-validity-speed
+#| fig-cap: "Translating the cue and perceptual speed: correlation with observed antisaccade accuracy at the 50 ms interval, Experiment 2."
+#| fig-width: 9.5
+#| fig-height: 5.6
+#| fig-alt: "A dark point is added. Identifying the target, perceptual speed: r = .50, 25 percent."
+as_validity(c("bindingAct", "arbBind", "PercSpeed"))
+```
+:::
+
+::: {.fragment fragment-index=3}
+```{r}
+#| label: fig-validity-inhibition
+#| fig-cap: "Translating the cue, perceptual speed and inhibition: correlation with observed antisaccade accuracy at the 50 ms interval, Experiment 2."
+#| fig-width: 9.5
+#| fig-height: 5.6
+#| fig-alt: "An orange point is added. Inhibition: r = .31, interval from .18 to .43, 10 percent (9.5 before rounding)."
+as_validity(c("bindingAct", "arbBind", "PercSpeed", "InhibReac"))
+```
+:::
+
+::: {.fragment fragment-index=4}
+```{r}
+#| label: fig-validity-all
+#| fig-cap: "Correlation of each process with observed antisaccade accuracy at the 50 ms interval, Experiment 2."
+#| fig-width: 9.5
+#| fig-height: 5.6
+#| fig-alt: "All six rows. Saccade: r = .16, 2 percent. Bottom-up guidance, faded because it is not part of the model for the antisaccade condition: r = .16."
+as_validity()
+```
+:::
+:::
+
+::: {.src}
+Experiment 2, N = 165 · each person's process estimate × observed antisaccade accuracy at 50 ms, 95 % interval · shares (r²) do not sum to 100 %
+:::
+
+<!-- src: data/as_e2_validity.csv (R/extract_antisaccade_data.R from the archived final model; antisaccade, 50 ms: binding .584 [.532, .634], delta B .563 [.469, .644], perceptual speed .504 [.437, .571], inhibition .309 [.176, .433], saccade .155 [.002, .296]; r squared of the mean 34.2, 31.7, 25.4, 9.5, 2.4 %). Paper, p. 15: "Inhibition accounted for about 10% of the variance in antisaccade performance", binding "approximately 30%", perceptual speed "approx. 25%"; p. 21: "the glass is 10% full". The paper's Figure 10 uses 100 draws, this recomputation 1000 with a fixed seed. Experiment 1: "less than 4%" (p. 11). -->
+
+::: {.notes}
+**13:50–15:55 (125 s).** Cap 262 words. Clicks: translating the cue, perceptual speed, inhibition, the other processes.
+
+**Say.** The second assumption was that people differ in antisaccade accuracy because they differ in inhibition. For each participant the model provides an estimate of each process. We correlated these estimates with the observed antisaccade accuracy, here at the short interval, at which inhibition contributes most. ▸ Translating the cue correlates .58 with antisaccade accuracy and accounts for about a third of the variance. The part of it that is specific to location cues correlates .56. ▸ Perceptual speed, that is, how well a person identifies a masked letter, correlates .50, which corresponds to a quarter of the variance. ▸ Inhibition correlates .31. This corresponds to about a tenth of the variance. ▸ The saccade term contributes very little, and bottom-up guidance is not part of the model for this condition. The proportions do not sum to one hundred percent, because the processes are correlated and the estimates are uncertain. However, the order is clear. Individual differences in antisaccade accuracy mostly reflect how fast people translate the cue into a location and how well they identify the letter. Inhibition is required for the task, but it explains only about a tenth of the individual differences. In the paper we wrote that the glass is ten percent full.
+
+If asked about the long interval: at 400 milliseconds translating the cue correlates .72 and inhibition .31 (backup "All conditions: which processes accuracy in each condition reflects").
+
+If asked about Experiment 1: inhibition accounted for less than 4 % of the variance (backup "Experiment 1 showed the same pattern").
+:::
+
+## Working memory capacity and processing speed: related to translating the cue, no credible relation to inhibition
+
+::: {.bk-fig style="--w: 980px"}
+```{r}
+#| label: fig-covariates
+#| fig-cap: "Correlations of working memory capacity and processing speed with each process as implied by the analysis model, with 95 % CrI, and the Bayes factors of Frischkorn & Oberauer (2025, Table 10)."
+#| fig-width: 11.5
+#| fig-height: 5.2
+#| fig-alt: "Two panels of correlations with 95 percent credible intervals, one row per process, with the Bayes factor for each relation. Working memory capacity: translating the cue .29, interval .13 to .43, Bayes factor 67.4; the part specific to location cues .15, Bayes factor 0.46; perceptual speed .19, Bayes factor 0.54; bottom-up guidance .16, Bayes factor 0.48; saccade .10, Bayes factor 0.06; inhibition .07 with an interval from minus .13 to .27 and a Bayes factor of 0.36. Processing speed: translating the cue .42, interval .27 to .55, Bayes factor 36,890; the part specific to location cues .21, Bayes factor 1.70; perceptual speed .25, Bayes factor 2.80; bottom-up guidance .08, Bayes factor 0.14; saccade .07, Bayes factor 0.05; inhibition minus .10 with an interval from minus .32 to .12 and a Bayes factor of 0.50."
+as_covariates()
+```
+:::
+
+::: {.punch .fragment fragment-index=1 style="text-align:center;"}
+the relation with working memory capacity is attributed to translating the cue
+:::
+
+::: {.src}
+Experiment 2, N = 148 and 149 · correlation implied by the model with the covariate, 95 % CrI · BF₁₀: Frischkorn & Oberauer, 2025, Table 10
+:::
+
+<!-- src: data/as_e2_covariates.csv (R/extract_covariate_correlations.R, extract_covariates.log, run 2026-12-10 on the archived fits fit_E2_WMC_all and fit_E2_PS_all, 40,000 draws each, max Rhat 1.0004, no divergent transitions). Per draw r = b x SD(covariate) / sqrt(b^2 x Var(covariate) + SD(process)^2); 148 people with a working memory score, 149 with a processing speed score. WMC: binding .289 [.130, .433], delta B .146 [-.042, .328], perceptual speed .191 [.012, .357], bottom-up .164 [-.009, .326], saccade .101 [-.129, .323], inhibition .072 [-.133, .269]. PS: binding .417 [.268, .547], delta B .215 [.022, .394], perceptual speed .250 [.074, .412], bottom-up .085 [-.094, .257], saccade .070 [-.161, .297], inhibition -.103 [-.315, .117]. Bayes factors as printed in Frischkorn & Oberauer (2025), Table 10, p. 19, for the regression weights; the script reproduces the weights (to .006) and the Bayes factors (67.4, 0.465, 0.540, 0.478, 0.063, 0.367; 36,400, 1.75, 2.75, 0.143, 0.054, 0.493) from the fits. A Savage-Dickey Bayes factor computed on the correlation itself was numerically unstable (infinite or zero in 6 of 12 cells) and is not used. Alternative from the extracted random effects of the model without covariates (the paper's preliminary estimate): WMC binding .28, inhibition .07; PS binding .36, inhibition .03. P. 21: "inhibition contributes nothing to the correlation of the antisaccade task with WMC and with PS". -->
+
+::: {.notes}
+**15:55–17:15 (80 s).** Cap 168 words. Click: the conclusion.
+
+**Say.** The same model can include covariates. We measured working memory capacity and processing speed and entered each of them as a predictor of every process. The figure shows these relations as correlations between the covariate and each process, together with the Bayes factor for each relation. Working memory capacity correlates .29 with how fast people translate the cue, with a Bayes factor of 67. For processing speed this correlation is .42, with a Bayes factor above 36,000. For inhibition the correlations are .07 and minus .10. Both intervals include zero, and the Bayes factors of .36 and .50 provide no evidence for a relation and only weak evidence against one. ▸ Thus, where antisaccade accuracy correlates with working memory capacity, the model attributes this correlation to translating the cue. In our data, inhibition does not contribute to it.
+
+If asked how the correlations were obtained: they follow from the regression weight of the covariate and the variability of the process between people, computed for every posterior draw. The Bayes factors are those of Table 10 in the paper and test the same relation.
+:::
+
+## Earlier studies: working memory capacity more strongly related to antisaccade than to prosaccade accuracy
+
+::: {.r-stack .build style="--w: 900px"}
+```{r}
+#| label: fig-prior-zero
+#| fig-cap: "Correlations of antisaccade and prosaccade accuracy with working memory capacity as reported by Unsworth et al. (2023, Exp. 2) and Hood et al. (2022)."
+#| fig-width: 11
+#| fig-height: 5.2
+#| fig-alt: "Two panels. Unsworth et al. (2023), Experiment 2: working memory capacity correlates .23 with antisaccade accuracy and .17 with prosaccade accuracy. Hood et al. (2022): .32 with antisaccade accuracy and .17, not significant, with prosaccade accuracy."
+prior_findings_plot(1)
+```
+
+::: {.fragment fragment-index=1}
+```{r}
+#| label: fig-prior-partial
+#| fig-cap: "Correlations and partial correlations of antisaccade and prosaccade accuracy with working memory capacity as reported by Unsworth et al. (2023, Exp. 2) and Hood et al. (2022)."
+#| fig-width: 11
+#| fig-height: 5.2
+#| fig-alt: "The same panels with the analyses that control for the other task. Unsworth et al.: antisaccade accuracy controlling for prosaccade accuracy correlates .22 with working memory capacity; prosaccade accuracy controlling for antisaccade accuracy correlates .09, not significant. Hood et al.: the interaction of task and working memory capacity is significant, F(1, 127) = 4.27, p = .041."
+prior_findings_plot(2)
+```
+:::
+:::
+
+::: {.punch .fragment fragment-index=2 style="text-align:center;"}
+interpretation: a relation with a process that only the antisaccade task requires
+:::
+
+::: {.src}
+Unsworth, Miller & Robison, 2023, *JEP: HPP*, Exp. 2: 42 trials per task, accuracy .61 and .91 · Hood et al., 2022, *AP&P*: accuracy .65 and .92
+:::
+
+<!-- src: both articles read as PDF from the Zotero library on 2026-12-03. Unsworth, Miller & Robison (2023), doi 10.1037/xhp0001070, Exp. 2: Table 4, p. 168 (antisaccade M = .61, prosaccade M = .91), Table 5, p. 169 (WMC with antisaccade r = .23, with prosaccade r = .17, both p < .05), text, p. 168: "controlling for prosaccade accuracy the correlations were WMC (r = .22)"; "the converse was generally not the case as prosaccade accuracy no longer correlated with the measures after controlling for antisaccade accuracy ... WMC (r = .09) ... all ps > .15"; 42 trials per condition (p. 167). Hood, Hart, Marchak & Hutchison (2022), doi 10.3758/s13414-022-02482-7, p. 1292: prosaccade M = .916, antisaccade M = .650; "the Trial Type x WMC interaction was significant, F(1, 127) = 4.269, p = .041 ... AOSPAN scores correlated more strongly with antisaccade performance (r = .323, p < .001) than with prosaccade performance (r = .170, p = .054)". Bridge sentence: Frischkorn & Oberauer (2025, p. 21): "At first glance, this result differs from two previous studies". The interpretation line paraphrases p. 21 ("a specific relation between WMC and antisaccade performance that is not shared with pro-saccade performance"). -->
+
+::: {.notes}
+**17:15–18:30 (75 s).** Cap 158 words. Clicks: the analyses that control for the other task, the interpretation.
+
+**Say.** At first glance, this result differs from two earlier studies. Both included a prosaccade and an antisaccade task and a measure of working memory capacity, and both analysed proportion correct. In the second experiment of Unsworth and colleagues, working memory capacity correlated .23 with antisaccade accuracy and .17 with prosaccade accuracy. Hood and colleagues reported .32 and .17. ▸ The critical analysis controls for the other task. In the study by Unsworth and colleagues, antisaccade accuracy still correlated .22 with working memory capacity when prosaccade accuracy was controlled. In contrast, the correlation of prosaccade accuracy was only .09 and not significant when antisaccade accuracy was controlled. Hood and colleagues tested the interaction of task and working memory capacity, and it was significant. ▸ Both results suggest that working memory capacity is related to a process that only the antisaccade task requires, and this would be inhibition or attention control. Prosaccade accuracy was above .90 in both studies.
+:::
+
+## Binomial model with logit link: relation does not differ between the tasks
+
+::: {.formula-box style="width: 1010px; margin: 0.9em auto 0.5em auto; font-size: 0.7em;"}
+<span class="tag">the model of the reanalysis</span>
+
+$$\text{correct trials} \;\sim\; \text{Binomial}(\text{trials},\; p) \qquad\quad \text{logit}(p) \;=\; a_{\text{task}} + b_{\text{task}} \times \text{working memory capacity}$$
+:::
+
+::: {.r-stack .build style="--w: 920px"}
+```{r}
+#| label: fig-reanalysis-slopes
+#| fig-cap: "Reanalysis with a binomial model: effect of working memory capacity on the log odds of a correct response in the antisaccade and the prosaccade task."
+#| fig-width: 11
+#| fig-height: 4.6
+#| fig-alt: "Two panels of posterior means with 95 percent credible intervals. Unsworth et al. (2023), Experiment 2: antisaccade 0.24, interval 0.08 to 0.40; prosaccade 0.26, interval 0.00 to 0.53. Hood et al. (2022): antisaccade 0.19, interval 0.10 to 0.28; prosaccade 0.19, interval 0.01 to 0.36."
+reanalysis_plot(1)
+```
+
+::: {.fragment fragment-index=1}
+```{r}
+#| label: fig-reanalysis-diff
+#| fig-cap: "Reanalysis with a binomial model: effect of working memory capacity in both tasks and its difference between the tasks, with the Bayes factor against the interaction of task and working memory capacity."
+#| fig-width: 11
+#| fig-height: 4.6
+#| fig-alt: "A third row is added: the difference between the tasks. Unsworth et al.: minus 0.02, interval minus 0.28 to 0.23, Bayes factor 6.46 against the interaction. Hood et al.: 0.00, interval minus 0.16 to 0.16, Bayes factor 14.55 against the interaction."
+reanalysis_plot(2)
+```
+:::
+:::
+
+::: {.src}
+Open data of both studies, reanalysed: Frischkorn & Oberauer, 2025, p. 21 and supplement · posterior means, 95 % CrI · BF₀₁ against the interaction
+:::
+
+<!-- src: rendered reanalysis reports of the AntiSaccade repository (docs/Reanalysis_Unsworth.html, docs/Reanalysis_Hood.html, read 2026-12-03), model with one slope per task: Unsworth et al. antisaccade 0.24 [0.08, 0.40], prosaccade 0.26 [0.00, 0.53], difference -0.02 [-0.28, 0.23]; Hood et al. 0.19 [0.10, 0.28], 0.19 [0.01, 0.36], difference 0.00 [-0.16, 0.16]. Bayes factors against the task x WMC interaction as printed in the paper, p. 21: "BF01 = 6.46 to 14.55". The rendered reports give 6.46 for Unsworth et al. and 14.41 for Hood et al.; the slide assigns the paper's upper value to Hood et al. Open for Gidon: 14.41 or 14.55. -->
+
+::: {.notes}
+**18:30–19:50 (80 s).** Cap 168 words. Click: the difference between the tasks.
+
+**Say.** We reanalysed the open data of both studies and changed only the analysis model. We modelled the number of correct trials with a binomial distribution and a logit link, as in the analysis of our own experiments. In this model, working memory capacity predicts performance in both tasks. In the data of Unsworth and colleagues, the log odds of a correct response increase by .24 per standard deviation of working memory capacity in the antisaccade task and by .26 in the prosaccade task. In the data of Hood and colleagues, both estimates are .19. ▸ The difference between the tasks is close to zero in both data sets, and the Bayes factors of 6.5 and 14.6 favour a model without the interaction of task and working memory capacity. Thus, the same data provide evidence against a relation that is specific to the antisaccade task. This is no criticism of these two studies. A partial correlation on proportion correct is the standard analysis.
+:::
+
+## Close to ceiling: same difference in ability → small and noisy difference in proportion correct
+
+::: {.r-stack .build style="--w: 800px"}
+```{r}
+#| label: fig-link-anti
+#| fig-cap: "Logistic function: a gain of 1 on the logit scale at the antisaccade level of the reanalysed data."
+#| fig-width: 9.5
+#| fig-height: 5.2
+#| fig-alt: "A logistic curve of proportion correct against ability on the logit scale. From the antisaccade level, .62, a gain of 1 on the logit scale raises proportion correct to .82, a gain of 20 points."
+link_plot(1)
+```
+
+::: {.fragment fragment-index=1}
+```{r}
+#| label: fig-link-pro
+#| fig-cap: "Logistic function: the same gain of 1 on the logit scale at the antisaccade and at the prosaccade level of the reanalysed data."
+#| fig-width: 9.5
+#| fig-height: 5.2
+#| fig-alt: "The same gain is added at the prosaccade level, .95: proportion correct rises to .98, a gain of 3 points."
+link_plot(2)
+```
+:::
+
+::: {.fragment fragment-index=2}
+```{r}
+#| label: fig-link-se
+#| fig-cap: "Logistic function with the binomial standard error of one person's proportion correct with 42 trials at both levels."
+#| fig-width: 9.5
+#| fig-height: 5.2
+#| fig-alt: "Error bars show the standard error of one person's proportion correct with 42 trials: plus or minus 7.5 points at the antisaccade level and plus or minus 3.5 points at the prosaccade level."
+link_plot(3)
+```
+:::
+:::
+
+::: {.punch .fragment fragment-index=3 style="text-align:center;"}
+the binomial model accounts for both: the bounded scale and the number of trials
+:::
+
+::: {.src}
+Illustration: levels of the median participant in the reanalysis of Unsworth et al. (2023), antisaccade .62 and prosaccade .95 · binomial standard errors, 42 trials
+:::
+
+<!-- src: illustration computed in R/vu_figures.R (link_plot) from the logistic function. Levels: intercepts of the reanalysis of Unsworth et al. (2023), 0.50 and 2.88 on the logit scale (Reanalysis_Unsworth.html), plogis = .622 and .947. Gain of 1: .622 to .818 (+19.5 points), .947 to .980 (+3.3 points). Binomial standard error with 42 trials: sqrt(.622 x .378 / 42) = .075, sqrt(.947 x .053 / 42) = .035; 19.5 / 7.5 = 2.6 and 3.3 / 3.5 = 0.95 standard errors. The slopes of the reanalysis are about 0.25 per SD of working memory capacity; the gain of 1 is chosen for visibility. Paper, p. 21: the binomial approach "incorporates how many trials the approximation of the proportion correct is based on. In addition, it accounts for the bounds between 0 and 1 using a logistic link function." Note for Gidon: Unsworth et al. (2023, Table 4) report a split-half reliability of .90 for prosaccade accuracy, so in their data the compression near ceiling may matter more than the trial noise. -->
+
+::: {.notes}
+**19:50–21:40 (110 s).** Cap 231 words. Clicks: the prosaccade level, the standard errors, the conclusion.
+
+**Say.** The different conclusions of the two analyses result from the scale of the performance measure. Proportion correct is bounded at one, and the curve shows how ability on the logit scale translates into proportion correct. For a person at the antisaccade level of the Unsworth data, .62, a gain of one unit in ability increases proportion correct to .82, by 20 points. ▸ The same gain at the prosaccade level of .95 increases proportion correct to .98, by 3 points. A linear model on proportion correct treats these as a large and a small effect, although the gain in ability is identical. Close to ceiling, differences between people are compressed. ▸ In addition, every proportion is based on a limited number of trials. With 42 trials, the standard error of one person's proportion is 7.5 points at the antisaccade level and 3.5 points at the prosaccade level. The same gain in ability thus corresponds to more than two standard errors in one task and to less than one in the other. ▸ Therefore, proportion correct in a task close to ceiling is a weak predictor and a weak control variable. The binomial model with a logit link accounts for both, the bounded scale and the number of trials. A simulation in which working memory capacity is related to both tasks equally produces the same asymmetry on proportion correct.
+
+If asked about the simulation: backup "A simulation without a task-specific relation produces the same asymmetry on proportion correct". The partial correlation is .22 in both directions for the simulated abilities and .24 against .17 for observed proportions with 42 trials, and the binomial model favours no difference between the tasks with Bayes factors of about 4.
+:::
+
+## Antisaccade task: inhibition required, but individual differences in accuracy mostly reflect other processes {.anchor .claim-slide background-color="#0028a5"}
+
+::: {.fragment fragment-index=1}
+<p class="thesis">the conditions and the analysis model separate what accuracy in one condition combines</p>
+:::
+
+<!-- src: summary of slides 11 to 16 (Frischkorn & Oberauer, 2025, p. 18: the first assumption is correct, the second probably wrong). -->
+
+::: {.notes}
+**21:40–22:25 (45 s).** Cap 94 words. Click: what showed it.
+
+**Say.** To summarise the first example: the task requires inhibition, but inhibition explains only about a tenth of the individual differences in antisaccade accuracy. ▸ Antisaccade accuracy alone could not show this. It required the conditions and an analysis model derived from a theory of the task. In this example the theory was verbal, and we translated it into a statistical model ourselves. If the theory already is a formal model that generates data, we can determine by simulation what a performance measure reflects. This is the second example.
+:::
+
+## What does the RT difference in a conflict task measure? {.anchor .claim-slide background-color="#0028a5"}
+
+<p class="part-label">Part 2</p>
+
+<p class="thesis-sub">Frischkorn, Rebmann & Oberauer, <em>Validity is a theoretical problem</em>, preprint on PsyArXiv</p>
+
+::: {.faces}
+<div class="face"><img src="figures/collaborators/rebmann.jpeg" alt="Portrait of Ricardo Rebmann">Ricardo Rebmann</div>
+<div class="face"><img src="figures/collaborators/KlausOberauer.jpg" alt="Portrait of Klaus Oberauer">Klaus Oberauer</div>
+:::
+
+<!-- src: title and authors as in the manuscript (reports/ValidityComputationalModelling.qmd) and the SIDIC 2026 deck. -->
+
+::: {.notes}
+**22:25–22:40 (15 s).** Static.
+
+**Say.** The second example concerns conflict tasks. This is joint work with Ricardo Rebmann and Klaus Oberauer, and it is available as a preprint.
+:::
+
+## Formal model of the task → validity can be simulated
+
+:::: {.columns .vcenter}
+::: {.column width="40%"}
+<svg width="430" height="250" viewBox="0 0 430 250" role="img" aria-label="A flanker task, two rows of five arrows. Congruent: all five point left. Incongruent: the middle arrow points right and is highlighted in orange, the four flankers point left.">
+  <defs>
+    <polygon id="arrL" points="34,0 0,20 34,40"/>
+    <polygon id="arrR" points="0,0 34,20 0,40"/>
+  </defs>
+  <text x="215" y="22" text-anchor="middle" font-size="18" fill="#5a6472">respond to the middle arrow</text>
+  <text x="215" y="58" text-anchor="middle" font-size="21" fill="#1a2340" font-weight="600">congruent</text>
+  <g fill="#1a2340">
+    <use href="#arrL" x="60" y="70"/><use href="#arrL" x="120" y="70"/><use href="#arrL" x="180" y="70"/><use href="#arrL" x="240" y="70"/><use href="#arrL" x="300" y="70"/>
+  </g>
+  <text x="215" y="166" text-anchor="middle" font-size="21" fill="#1a2340" font-weight="600">incongruent</text>
+  <g fill="#1a2340">
+    <use href="#arrL" x="60" y="178"/><use href="#arrL" x="120" y="178"/><use href="#arrL" x="240" y="178"/><use href="#arrL" x="300" y="178"/>
+  </g>
+  <use href="#arrR" x="180" y="178" fill="#dc6800"/>
+</svg>
+
+::: {.fragment fragment-index=1}
+<p class="chip-label" style="margin-top:0.6em;">the usual performance measures</p>
+::: {.chips}
+<span>mean RT</span><span>mean accuracy</span>
+:::
+::: {.chips}
+<span>RT difference</span><span>accuracy difference</span>
+:::
+:::
+:::
+
+::: {.column width="60%"}
+<svg width="680" height="262" viewBox="0 0 680 262" role="img" aria-label="The steps: write the model (two meshing gears) and simulate people who differ, compute the usual performance measures, correlate the measures with the parameters. A return arrow from correlate back to simulate people: the parameters that generated the data are known.">
+  <defs><marker id="a5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a8b8e0"/></marker></defs>
+  <g class="fragment" data-fragment-index="2">
+  <circle cx="75" cy="70" r="56" fill="#eef1f8"/>
+  <polygon points="80.0,60.0 85.8,63.4 84.7,67.8 78.0,68.2 74.7,72.7 76.4,79.2 72.6,81.6 67.6,77.1 62.0,78.0 58.6,83.8 54.2,82.7 53.8,76.0 49.3,72.7 42.8,74.4 40.4,70.6 44.9,65.6 44.0,60.0 38.2,56.6 39.3,52.2 46.0,51.8 49.3,47.3 47.6,40.8 51.4,38.4 56.4,42.9 62.0,42.0 65.4,36.2 69.8,37.3 70.2,44.0 74.7,47.3 81.2,45.6 83.6,49.4 79.1,54.4" fill="#0028a5"/><circle cx="62" cy="60" r="6" fill="#eef1f8"/>
+  <polygon points="102.8,90.2 104.9,95.1 101.7,98.0 97.1,95.4 92.0,96.5 88.8,100.7 84.8,99.4 84.7,94.1 81.2,90.2 75.9,89.6 75.1,85.4 79.6,82.7 81.2,77.8 79.1,72.9 82.3,70.0 86.9,72.6 92.0,71.5 95.2,67.3 99.2,68.6 99.3,73.9 102.8,77.8 108.1,78.4 108.9,82.6 104.4,85.3" fill="#5a6472"/><circle cx="92" cy="84" r="4.2" fill="#eef1f8"/>
+  <g font-size="21" fill="#1a2340" text-anchor="middle"><text x="75" y="160">write the</text><text x="75" y="185">model</text></g>
+  <circle cx="245" cy="70" r="56" fill="#eef1f8"/>
+  <circle cx="220" cy="62" r="11" fill="#0028a5"/><path d="M204,98 a16,16 0 0 1 32,0z" fill="#0028a5"/>
+  <circle cx="246" cy="58" r="13" fill="#3353b7"/><path d="M227,98 a19,19 0 0 1 38,0z" fill="#3353b7"/>
+  <circle cx="272" cy="64" r="10" fill="#a8b8e0"/><path d="M258,98 a14,14 0 0 1 28,0z" fill="#a8b8e0"/>
+  <line x1="135" y1="70" x2="182" y2="70" stroke="#a8b8e0" stroke-width="3" marker-end="url(#a5)"/>
+  <g font-size="21" fill="#1a2340" text-anchor="middle"><text x="245" y="160">simulate</text><text x="245" y="185">people</text></g>
+  </g>
+  <g class="fragment" data-fragment-index="3">
+  <circle cx="415" cy="70" r="56" fill="#eef1f8"/>
+  <rect x="385" y="70" width="14" height="30" fill="#0028a5"/><rect x="408" y="52" width="14" height="48" fill="#0028a5"/><rect x="431" y="78" width="14" height="22" fill="#0028a5"/>
+  <line x1="305" y1="70" x2="352" y2="70" stroke="#a8b8e0" stroke-width="3" marker-end="url(#a5)"/>
+  <g font-size="21" fill="#1a2340" text-anchor="middle"><text x="415" y="160">performance</text><text x="415" y="185">measures</text></g>
+  </g>
+  <g class="fragment" data-fragment-index="4">
+  <circle cx="585" cy="70" r="56" fill="#eef1f8"/>
+  <rect x="557" y="42" width="17" height="17" fill="#0028a5"/><rect x="577" y="42" width="17" height="17" fill="#a8b8e0"/><rect x="597" y="42" width="17" height="17" fill="#fff"/>
+  <rect x="557" y="62" width="17" height="17" fill="#fff"/><rect x="577" y="62" width="17" height="17" fill="#0028a5"/><rect x="597" y="62" width="17" height="17" fill="#f6c39a"/>
+  <rect x="557" y="82" width="17" height="17" fill="#a8b8e0"/><rect x="577" y="82" width="17" height="17" fill="#fff"/><rect x="597" y="82" width="17" height="17" fill="#0028a5"/>
+  <line x1="475" y1="70" x2="522" y2="70" stroke="#a8b8e0" stroke-width="3" marker-end="url(#a5)"/>
+  <g font-size="21" fill="#1a2340" text-anchor="middle"><text x="585" y="160">correlate</text></g>
+  <path d="M585,198 L585,232 L245,232 L245,200" fill="none" stroke="#a8b8e0" stroke-width="3" marker-end="url(#a5)"/>
+  <text x="415" y="257" text-anchor="middle" font-size="19" fill="#1a2340">the parameters that generated the data are known</text>
+  </g>
+</svg>
+
+::: {.punch .fragment fragment-index=5 style="text-align:center; margin-top:0.6em;"}
+that correlation =<br>the validity of this measure for that parameter
+:::
+:::
+::::
+
+::: {.src}
+Simulations: 25, 50 or 100 people · 50, 100 or 200 trials per condition · 250 replications each · code and results: osf.io/6qnrv
+:::
+
+<!-- src: design from the manuscript section "Simulation Design"; OSF DOI 10.17605/OSF.IO/6QNRV from the manuscript's data-sharing statement. Slide taken from the SIDIC 2026 deck (slide 6). -->
+
+::: {.notes}
+**22:40–24:00 (80 s).** Cap 168 words. Clicks: the four measures, simulate from the model, compute the measures, correlate, the conclusion.
+
+**Say.** I will explain the procedure with a flanker task, in which participants respond to the central arrow. When the flankers point in the opposite direction, responses are slower and less accurate. ▸ From such a task we usually compute four performance measures: mean RT and mean accuracy across both conditions, and the differences between the conditions in RT and in accuracy. ▸ In the first step, we take a model that generates trial-by-trial data for this task and simulate people who differ in its parameters. ▸ In the second step, we compute the usual performance measures from the simulated data in the same way as from real data. ▸ In the third step, we correlate each measure with each of the parameters that generated the data. ▸ This correlation is the validity of the measure for that parameter. It answers the second question, which processes explain differences in the measure between people.
+:::
+
+## Two models of how a distractor affects the decision
+
+::: {.model-pair}
+<div class="fragment" data-fragment-index="1">
+<p class="chip-label">diffusion model for conflict tasks (DMC)</p>
+
+::: {.r-stack .build style="--w: 520px"}
+```{r}
+#| label: fig-dmc
+#| fig-cap: "Schematic diffusion model for conflict tasks (DMC), not fitted."
+#| fig-width: 6.4
+#| fig-height: 5.0
+#| fig-alt: "Schematic diffusion model for conflict tasks. Top: evidence rises from the start line to the boundary; the congruent path (dark) arrives before the incongruent path (orange, dashed); a dashed grey line shows the controlled drift alone; the gap between the two arrivals is the RT difference. Bottom: the automatic activation rises and falls over time, mirrored for the two conditions; its height is labelled amplitude in blue, the time of its peak is labelled time to peak in grey."
+dmc_figure() + opaque
+```
+
+::: {.fragment fragment-index=2}
+```{r}
+#| label: fig-dmc-noise
+#| fig-cap: "Schematic diffusion model for conflict tasks with one noisy sample path per condition, not fitted."
+#| fig-width: 6.4
+#| fig-height: 5.0
+#| fig-alt: "The same schematic with one thin jagged path per condition around the smooth expected paths, labelled noise: single trials. The jagged paths reach the boundary at other times than the smooth ones."
+dmc_figure_noise()
+```
+:::
+:::
+</div>
+
+<div class="ssp fragment" data-fragment-index="3">
+<p class="chip-label">shrinking spotlight model (SSP)</p>
+
+```{r}
+#| label: fig-ssp
+#| fig-cap: "Schematic shrinking spotlight model (SSP), not fitted."
+#| fig-width: 7.4
+#| fig-height: 3.4
+#| out-width: "600px"
+#| fig-alt: "Schematic shrinking spotlight model. Left, at stimulus onset: a wide bell curve over five arrows, four flankers pointing left and an orange target pointing right; the width of the curve is labelled spotlight width in blue. An arrow labelled shrinks leads to the right: later, a narrow bell curve over the target only."
+ssp_figure()
+```
+</div>
+:::
+
+::: {.src}
+Ulrich et al., 2015; White et al., 2011, both *Cognitive Psychology* · both schematics are illustrative
+:::
+
+<!-- src: models as in the manuscript section "An Application to the Measurement of Attention Control"; citations as in the SIDIC 2026 deck (checked there against reports/validity_computational_psychometrics.bib). Selective influence: manuscript section "What Model Adequacy Requires" (Kelber et al., 2026: the amplitude changed by distractor strength and never by target strength; no experiment has yet changed the initial spotlight width selectively). The noisy paths are one seeded draw (R/vu_figures.R, dmc_figure_noise). -->
+
+::: {.notes}
+**24:00–26:05 (125 s).** Cap 262 words. Clicks: the DMC, the noise, the SSP.
+
+**Say.** We need a model that generates trial-by-trial data for a conflict task. I will introduce one model in some detail and a second one briefly. ▸ The first is the diffusion model for conflict tasks by Ulrich and colleagues. Evidence for the correct response accumulates over time until it reaches a boundary, and then the person responds. The target is processed by a controlled process with a constant rate, the drift rate. The distractor triggers an automatic activation, shown at the bottom, which rises quickly and then decays. On congruent trials it supports the correct response, and on incongruent trials the incorrect response. Its height is the amplitude, and the time of its maximum is the time to peak. The boundary determines how much evidence a person requires, and non-decision time covers encoding and the motor response. ▸ On a single trial the accumulation is noisy. This noise is the reason why responses vary from trial to trial and why errors occur. I will return to it later. ▸ The second model is the shrinking spotlight model by White and colleagues. Attention initially covers the flankers and then narrows onto the target, and the critical parameter is the width of the spotlight at the beginning. The strength of the evidence from each arrow is the perceptual input, and the model also has a boundary and a non-decision time. The amplitude and the spotlight width are the parameters closest to what we call attention control, and I will refer to them as the conflict parameters. Interpreting them as attention control is a hypothesis.
+
+If asked whether the conflict parameters really are attention control: for the amplitude there is experimental support. Kelber and colleagues changed it by manipulating distractor strength and did not change it by manipulating target strength. For the spotlight width this experiment is missing (backup "Neither model fits every conflict task").
+
+If asked about the time to peak: no manipulation has changed it selectively (Kelber et al.). I therefore treat it as a parameter of the model and make no claim that it reflects control.
+:::
+
+## Across people: most performance measures reflect several processes
+
+::: {.r-stack}
+```{r}
+#| label: fig-dmc-matrix
+#| fig-cap: "Simulated with the DMC: N = 100, 100 trials per condition, 250 replications (median)."
+#| fig-width: 9.5
+#| fig-height: !expr heatmap_height(3) - 0.7
+#| out-width: "900px"
+#| fig-alt: "Empty heatmap of validities: rows are three performance measures (mean RT, mean accuracy, accuracy difference), columns are the five parameters of the diffusion model for conflict tasks: drift rate, boundary, non-decision time and time to peak in grey, amplitude in blue. The cells appear row by row."
+draw_layer(hm3(rows = character(0)), hm3())
+```
+
+::: {.fragment fragment-index=1}
+```{r}
+#| label: fig-dmc-matrix-rtmean
+#| fig-cap: "Simulated with the DMC: N = 100, 100 trials per condition, 250 replications (median)."
+#| fig-width: 9.5
+#| fig-height: !expr heatmap_height(3) - 0.7
+#| out-width: "900px"
+#| fig-alt: "Heatmap row mean RT: .83 with non-decision time, .44 with boundary, minus .30 with drift rate, near zero with time to peak and amplitude."
+draw_layer(hm3(rows = "rtmean", header = FALSE, row_labels = "none"), hm3())
+```
+:::
+
+::: {.fragment fragment-index=2}
+```{r}
+#| label: fig-dmc-matrix-accmean
+#| fig-cap: "Simulated with the DMC: N = 100, 100 trials per condition, 250 replications (median)."
+#| fig-width: 9.5
+#| fig-height: !expr heatmap_height(3) - 0.7
+#| out-width: "900px"
+#| fig-alt: "Heatmap row mean accuracy: .61 with boundary, .58 with drift rate, minus .33 with amplitude, near zero otherwise."
+draw_layer(hm3(rows = "accmean", header = FALSE, row_labels = "none"), hm3())
+```
+:::
+
+::: {.fragment fragment-index=3}
+```{r}
+#| label: fig-dmc-matrix-accdiff
+#| fig-cap: "Simulated with the DMC: N = 100, 100 trials per condition, 250 replications (median)."
+#| fig-width: 9.5
+#| fig-height: !expr heatmap_height(3) - 0.7
+#| out-width: "900px"
+#| fig-alt: "Heatmap row accuracy difference: .57 with amplitude, minus .55 with boundary, minus .22 with drift rate, .11 with time to peak, zero with non-decision time."
+draw_layer(hm3(rows = "accdiff", header = FALSE, row_labels = "none"), hm3())
+```
+:::
+:::
+
+::: {.punch .fragment fragment-index=4 style="text-align:center;"}
+none of these three measures mainly reflects the conflict parameter
+:::
+
+::: {.src}
+Simulated with the DMC: N = 100, 100 trials per condition, 250 replications (medians) · <span class="status">preprint, PsyArXiv</span>
+:::
+
+<!-- src: data/validity_matrix.csv (R/extract_validity_data.R; agrees with output/R1_numbers_table.csv to .0005). Manuscript: section "Selective Validity" and the DMC validity figure. Slide taken from the SIDIC 2026 deck (slide 8). -->
+
+::: {.notes}
+**26:05–27:20 (75 s).** Cap 158 words. Clicks: mean RT, mean accuracy, accuracy difference, the conclusion.
+
+**Say.** This is the result for the first model. Rows are performance measures, columns are the parameters that generated the data, and each cell is the correlation between the two across simulated people. ▸ Mean RT mainly reflects non-decision time, with .83, and the boundary, with .44. It is unrelated to the amplitude. ▸ Mean accuracy reflects the boundary, with .61, and the drift rate, with .58, to a similar degree. The amplitude correlates minus .33 with it. ▸ The accuracy difference reflects the amplitude, with .57. However, it reflects the boundary to the same degree, with minus .55: people who are less cautious make more errors on incongruent trials. ▸ Thus, each of these measures reflects several processes, and none of them mainly reflects the conflict parameter. This does not make them poor measures. The simulation specifies what each of them measures.
+:::
+
+## Across people: RT difference reflects conflict parameter in both models
+
+::: {.rows-2}
+::: {.fragment fragment-index=1}
+<p class="fig-head">diffusion model for conflict tasks</p>
+
+```{r}
+#| label: fig-dmc-rtdiff
+#| fig-cap: "Simulated with the DMC: N = 100, 100 trials per condition, 250 replications (median)."
+#| fig-width: 9.5
+#| fig-height: !expr heatmap_height(1)
+#| out-width: "730px"
+#| fig-alt: "Heatmap row RT difference under the diffusion model for conflict tasks: .77 with amplitude, .34 with time to peak, minus .10 with boundary, minus .08 with drift rate, zero with non-decision time."
+scores_heatmap(dmc, "DMC", scores = one)
+```
+:::
+
+::: {.fragment fragment-index=2}
+<p class="fig-head">shrinking spotlight model</p>
+
+```{r}
+#| label: fig-ssp-rtdiff
+#| fig-cap: "Simulated with the SSP: N = 100, 100 trials per condition, 250 replications (median)."
+#| fig-width: 9.5
+#| fig-height: !expr heatmap_height(1)
+#| out-width: "730px"
+#| fig-alt: "Heatmap row RT difference under the shrinking spotlight model: .71 with spotlight width, .26 with perceptual input, .22 with boundary, zero with non-decision time."
+scores_heatmap(ssp, "SSP", scores = one)
+```
+:::
+:::
+
+::: {.src}
+Simulated: N = 100, 100 trials per condition, 250 replications (medians) · <span class="status">preprint, PsyArXiv</span>
+:::
+
+<!-- src: data/validity_matrix.csv and data/reliability_summary.csv (values printed inline and in the render log). Manuscript: "The RT difference reflects the amplitude strongly (A: r = .77) and the time to peak moderately (tau: r = .34), with negligible influence of the other parameters (|r| <= .10)"; SSP: sd_0 .71, P .26, b .22; section "Reliability-Validity Dissociations". Slide taken from the SIDIC 2026 deck (slides 9 and 10). -->
+
+::: {.notes}
+**27:20–28:25 (65 s).** Cap 136 words. Clicks: the DMC, the SSP.
+
+**Say.** Now the RT difference. ▸ In the first model it correlates .77 with the amplitude and .34 with the time to peak, and at most .10 with the other three parameters. ▸ In the second model the pattern is similar but less selective: .71 with the spotlight width, .26 with perceptual input and .22 with the boundary. Thus, two different implementations of selective attention agree that, across people, the RT difference mainly reflects the conflict parameter. Taken alone, this result suggests that the RT difference is a valid measure of the conflict process.
+
+If asked whether this is a necessary consequence, because the amplitude produces the congruency effect: within one condition the amplitude explains little variance, with correlations of minus .22 with congruent RT and .06 with incongruent RT (backup "Within one condition, the conflict parameters explain little variance"). That the other parameters cancel in the RT difference is a result of the analysis.
+
+If asked about reliability: with 100 trials per condition, mean RT has a reliability of .99 and a validity for the amplitude of minus .08, and the RT difference has a reliability of .78 and a validity of .77 (backup "Reliability does not guarantee validity").
+:::
+
+## DMC: amplitude and time to peak determine RT difference, other parameters modulate it
+
+::: {.r-stack .build style="--w: 800px"}
+```{r}
+#| label: fig-sweep-A
+#| fig-cap: "DMC: predicted RT difference as the amplitude varies across its simulated range."
+#| fig-width: 10.5
+#| fig-height: 5.6
+#| fig-alt: "Line plot. x-axis: value of the parameter within its simulated range, from lowest over midpoint to highest. y-axis: predicted RT difference from 0 to 140 ms. A bold blue line for the amplitude rises almost linearly from 5 ms to 138 ms."
+sweep_plot("A")
+```
+
+::: {.fragment fragment-index=1}
+```{r}
+#| label: fig-sweep-tau
+#| fig-cap: "DMC: predicted RT difference as the amplitude or the time to peak varies across its simulated range."
+#| fig-width: 10.5
+#| fig-height: 5.6
+#| fig-alt: "A lighter blue line for the time to peak is added: it rises from 22 ms and flattens towards 94 ms."
+sweep_plot(c("A", "tau"))
+```
+:::
+
+::: {.fragment fragment-index=2}
+```{r}
+#| label: fig-sweep-all
+#| fig-cap: "DMC: predicted RT difference as each parameter varies across its simulated range; noise, fixed in the paper, varied by 30 % in both directions."
+#| fig-width: 10.5
+#| fig-height: 5.6
+#| fig-alt: "Four more lines are added, all inside a grey band from 57 to 83 ms that is labelled other parameters. Boundary: from 74 ms to 57 ms. Drift rate: from 83 ms to 68 ms. Noise, dashed: from 78 ms to 64 ms. Non-decision time: flat at 74 ms."
+sweep_plot()
+```
+:::
+:::
+
+::: {.punch .fragment fragment-index=3 style="text-align:center;"}
+this is why the RT difference mainly reflects the amplitude across people
+:::
+
+::: {.src}
+DMC predictions (dRiftDM), one parameter across the range sampled in the paper, the others at the midpoint (RT difference there: 74 ms) · noise: fixed at 1 in the paper, here 0.7 to 1.3 (an assumption)
+:::
+
+<!-- src: data/sens_sweep.csv (sensitivity_sweep.log: reference RT difference at the midpoint 73.79 ms; A 5.3 to 137.8 ms, a span of 132.5; tau 22.1 to 94.3; b 74.4 to 57.1, maximum 77.1; muc 82.7 to 68.2, a span of 14.5; non_dec 73.8 constant; sigma .7 to 1.3: 78.0 to 64.1). Band: range of the RT difference along b, muc, non_dec and sigma, 57.1 to 82.7 ms (sweep_band in R/vu_figures.R). Ranges re-read from scripts/Simulation_DMC_Recovery.R and asserted in R/sensitivity_sweep.R. Validity .77: data/validity_matrix.csv (slide 22). New analysis for this talk, not in the manuscript. -->
+
+::: {.notes}
+**28:25–30:25 (120 s).** Cap 252 words. Clicks: time to peak, the other parameters, the conclusion.
+
+**Say.** These correlations answer the second question from the beginning of the talk. The first question was which processes can change the measure, and it is the question of an experiment. To answer it, each parameter now varies across the whole range that we used in the simulations, with the others at the midpoint. The y-axis shows the RT difference, and at the midpoint of all ranges it is 74 milliseconds. With the lowest amplitude it is 5 milliseconds, and with the highest it is 138. ▸ The time to peak changes it from 22 to 94 milliseconds. These two parameters describe the automatic activation, and they determine whether the RT difference is small or large. ▸ For all other parameters the RT difference remains within the grey band, between 57 and 83 milliseconds. A higher boundary, a higher drift rate and more noise each reduce it by 14 to 17 milliseconds across their ranges, and non-decision time has no effect. Response caution, the speed of controlled processing and noise can thus change the RT difference, although none of them is a conflict process. In this model, they modulate the size of an RT difference that the automatic activation produces. ▸ This also explains the correlations on the previous slide. People who differ in the amplitude differ in the RT difference by up to 133 milliseconds, and people who differ in the drift rate by at most 15. This is why the RT difference mainly reflects the amplitude across people.
+
+If asked about the noise: in the simulations of the paper the noise was fixed at one to set the scale of the model. Here I assumed that it varies by thirty percent in both directions.
+
+If asked whether this can be stated formally: the validity of a measure for a parameter is approximately its sensitivity to the parameter times the variability of the parameter, relative to the variability of the measure (backup "Validity is approximately sensitivity times variability").
+:::
+
+## SSP: other parameters change RT difference substantially
+
+::: {.r-stack .build style="--w: 800px"}
+```{r}
+#| label: fig-sweep-ssp-width
+#| fig-cap: "SSP: predicted RT difference as the spotlight width varies across its simulated range."
+#| fig-width: 10.5
+#| fig-height: 5.6
+#| fig-alt: "Line plot with the same axes as on the previous slide. A bold blue line for the spotlight width rises from 7 ms to 122 ms."
+sweep_plot("sd_0", model = "SSP")
+```
+
+::: {.fragment fragment-index=1}
+```{r}
+#| label: fig-sweep-ssp
+#| fig-cap: "SSP: predicted RT difference as each parameter varies across its simulated range; noise varied by 30 % in both directions."
+#| fig-width: 10.5
+#| fig-height: 5.6
+#| fig-alt: "Four more lines are added inside a grey band from 32 to 86 ms that is labelled other parameters and is twice as wide as in the first model. Perceptual input rises from 32 to 76 ms. Boundary rises from 42 to 76 ms. Noise, dashed, falls from 86 ms to 41 ms. Non-decision time: flat at 62 ms."
+sweep_plot(model = "SSP")
+```
+:::
+:::
+
+::: {.punch .fragment fragment-index=2 style="text-align:center;"}
+a higher boundary reduces the RT difference in the DMC and increases it in the SSP
+:::
+
+::: {.src}
+SSP predictions, procedure and axes as on the previous slide · noise: fixed at 1 in the paper, here 0.7 to 1.3 (an assumption)
+:::
+
+<!-- src: data/sens_sweep.csv (sensitivity_sweep.log: sd_0 7.2 to 122.4 ms, a span of 115.2; p 31.9 to 76.0, a span of 44.1; b 41.5 to 75.6, a span of 34.1; sigma .7 to 1.3: 85.8 to 40.6; non_dec 62.4 constant). Band: 31.9 to 85.8 ms, 53.9 ms wide against 25.6 ms in the DMC (ratio 2.1). Direction: DMC b 74.4 to 57.1 and muc 82.7 to 68.2 (falling); SSP b 41.5 to 75.6 and p 31.9 to 76.0 (rising). Validities of slide 22: data/validity_matrix.csv (SSP: sd_0 .71, p .26, b .22). Structure of the models: Ulrich et al. (2015), the automatic activation is superimposed on the controlled process; White et al. (2011), the drift rate is the perceptual input times the attention allocated to target and flankers. New analysis for this talk, not in the manuscript. The same finding in a separate check of 2026-12-10 (noise-free measures of 5,000 simulated people: SSP RT difference .25 with the boundary and .31 with perceptual input, DMC -.11 and -.11). -->
+
+::: {.notes}
+**30:25–32:05 (100 s).** Cap 210 words. Clicks: the other parameters, the direction.
+
+**Say.** This clear separation holds for the first model. Here is the same analysis for the shrinking spotlight model, with the same axes. The spotlight width changes the RT difference from 7 to 122 milliseconds, similar to the amplitude in the first model. ▸ However, the band of the other parameters is twice as wide. Perceptual input changes the RT difference from 32 to 76 milliseconds and the boundary from 42 to 76. With thirty percent less or more noise it changes from 86 to 41. This is why the RT difference was less selective in this model, with correlations of .26 with perceptual input and .22 with the boundary. ▸ In addition, the direction differs between the models. In the first model a higher boundary and a higher drift rate reduce the RT difference, and in the spotlight model a higher boundary and a stronger perceptual input increase it. In the first model the automatic activation is added to the controlled process. In the spotlight model the perceptual input determines the contribution of the flankers as well as that of the target. Which parameters change the RT difference, and in which direction, thus depends on the model.
+
+If asked for the numbers of the spotlight model: one parameter raised by 10 % changes the RT difference by +16.4 % (spotlight width), −12.9 % (noise), +7.4 % (boundary) and +5.0 % (perceptual input). Across 5,000 simulated people without trial noise it correlates .87 with the spotlight width, .31 with perceptual input and .25 with the boundary.
+:::
+
+## In experiments, under DMC, amplitude and time to peak change RT difference and little else
+
+::: {.r-stack .build style="--w: 1040px"}
+```{r}
+#| label: fig-equal-frame
+#| fig-cap: "Frame: five changes of one DMC parameter that each shrink the RT difference by 5 ms."
+#| fig-width: 12
+#| fig-height: 5.2
+#| fig-alt: "Empty chart. Rows: weaker distractor activation (amplitude minus 7 percent), faster time to peak (minus 10 percent), more caution (boundary plus 12 percent), more noise (plus 17 percent), faster controlled processing (drift rate plus 41 percent). Columns: accuracy difference, mean RT, mean accuracy."
+equal_effect_plot(character(0))
+```
+
+::: {.fragment fragment-index=1}
+```{r}
+#| label: fig-equal-conflict
+#| fig-cap: "DMC: a weaker amplitude or an earlier peak that shrinks the RT difference by 5 ms, and what else changes."
+#| fig-width: 12
+#| fig-height: 5.2
+#| fig-alt: "First two rows filled. Amplitude minus 7 percent: accuracy difference minus 0.6 points, mean RT plus 1.4 ms, mean accuracy plus 0.2 points. Time to peak minus 10 percent: accuracy difference minus 0.4 points, mean RT minus 0.3 ms, mean accuracy plus 0.1 points."
+equal_effect_plot(c("A", "tau"))
+```
+:::
+
+::: {.fragment fragment-index=2}
+```{r}
+#| label: fig-equal-all
+#| fig-cap: "DMC: five changes of one parameter that each shrink the RT difference by 5 ms, and what else changes."
+#| fig-width: 12
+#| fig-height: 5.2
+#| fig-alt: "All rows filled. Boundary plus 12 percent: accuracy difference minus 2.5 points, mean RT plus 30.0 ms, mean accuracy plus 1.8 points. Noise plus 17 percent: accuracy difference plus 4.6 points, mean RT minus 18.7 ms, mean accuracy minus 5.2 points. Drift rate plus 41 percent: accuracy difference minus 3.2 points, mean RT minus 46.1 ms, mean accuracy plus 3.2 points."
+equal_effect_plot()
+```
+:::
+:::
+
+::: {.punch .fragment fragment-index=3 style="text-align:center;"}
+the RT difference alone cannot show which process changed
+:::
+
+::: {.src}
+DMC predictions: each row changes one parameter until the RT difference is 5 ms smaller (from 74 to 69 ms), the others at the midpoint
+:::
+
+<!-- src: data/sens_equal_effect.csv (sensitivity_sweep.log, root search for -5 ms: A -6.8 %: accuracy difference -0.63 points, mean RT +1.37 ms, mean accuracy +0.25; tau -9.9 %: -0.40, -0.35, +0.09; b +11.9 %: -2.52, +30.04, +1.77; sigma +17.0 %: +4.59, -18.70, -5.18; muc +40.8 %: -3.16, -46.13, +3.25). Accuracy difference at the midpoint: 6.37 points, so -0.63 points is a change of 10 %. New analysis for this talk. -->
+
+::: {.notes}
+**32:05–33:55 (110 s).** Cap 231 words. Clicks: amplitude and time to peak, the other parameters, the conclusion.
+
+**Say.** Suppose a manipulation in an experiment reduces the RT difference by five milliseconds. In the first model, five different changes produce this reduction, and the figure shows what each of them does to the other three performance measures. ▸ The first is a weaker automatic activation, with an amplitude reduced by 7 percent, and the second an earlier peak, by 10 percent. The accuracy difference decreases by 0.6 and 0.4 percentage points, and mean RT and mean accuracy hardly change. A change in these two parameters thus affects the RT difference and little else. ▸ The other three parameters change several measures at once. With a boundary increased by 12 percent, mean RT increases by 30 milliseconds and accuracy improves. With 17 percent more noise, mean RT decreases by 19 milliseconds and mean accuracy by five percentage points. For faster controlled processing, the drift rate would have to increase by 41 percent, and mean RT would decrease by 46 milliseconds. ▸ The same five milliseconds are thus accompanied by different patterns in the other measures. An analysis of the RT difference alone cannot show which process has changed, and a change in caution or in noise can appear as a change in the conflict process.
+
+If asked whether the amplitude changes nothing else: it does, to a small degree. The accuracy difference changes by 0.6 of its 6.4 percentage points, and mean RT changes by 1.4 milliseconds in the opposite direction, about a quarter of the change in the RT difference. In the spotlight model the spotlight width changes mean RT by half of the change in the RT difference (2.5 of 5 milliseconds). All values hold with the other parameters at the midpoint of their ranges.
+:::
+
+## Changes in other parameters change multiple measures at the same time
+
+::: {.bk-fig style="--w: 1040px"}
+```{r}
+#| label: fig-equal-ssp
+#| fig-cap: "SSP: four changes of one parameter that each shrink the RT difference by 5 ms, and what else changes."
+#| fig-width: 12
+#| fig-height: 4.4
+#| fig-alt: "Bar chart with four rows and the columns accuracy difference, mean RT and mean accuracy. Narrower spotlight, spotlight width minus 5 percent: accuracy difference minus 1.1 points, mean RT minus 2.5 ms, mean accuracy plus 0.5 points. Less caution, boundary minus 10 percent: plus 2.4 points, minus 29.4 ms, minus 2.7 points. More noise, plus 6 percent: plus 1.3 points, minus 11.0 ms, minus 2.4 points. Weaker perceptual input, minus 13 percent: minus 0.1 points, plus 18.9 ms, minus 2.2 points."
+equal_effect_plot(model = "SSP")
+```
+:::
+
+::: {.conclusions .fragment fragment-index=1}
+<div>the conflict parameter:<br>the mean measures hardly change, in both models</div>
+<div>more caution:<br>RT difference smaller in the DMC, larger in the SSP</div>
+:::
+
+::: {.src}
+SSP predictions: one parameter changed until the RT difference is 5 ms smaller (from 62 to 57 ms) · bars scaled as on the previous slide
+:::
+
+<!-- src: data/sens_equal_effect.csv (sensitivity_sweep.log, root search for -5 ms from 62.38 ms: sd_0 -4.8 %: accuracy difference -1.08 points, mean RT -2.50 ms, mean accuracy +0.54; b -9.5 %: +2.39, -29.37, -2.66; sigma +6.1 %: +1.33, -10.97, -2.44; p -13.4 %: -0.06, +18.93, -2.16). More caution in the SSP: boundary +10 % changes the RT difference by +7.4 % (data/sens_onestep.csv). New analysis for this talk. -->
+
+::: {.notes}
+**33:55–35:35 (100 s).** Cap 210 words. Click: where the models agree and where they differ.
+
+**Say.** This is the same analysis for the spotlight model, in which four changes reduce the RT difference by five milliseconds. A spotlight that is 5 percent narrower reduces the accuracy difference by one percentage point and hardly changes the mean measures, similar to the amplitude in the first model. As in the first model, a change in any other parameter changes several measures at the same time, but the direction differs. Here the RT difference decreases with less caution, a boundary lowered by 10 percent, and responses become 29 milliseconds faster and less accurate. It also decreases with a perceptual input that is 13 percent weaker, and responses become 19 milliseconds slower and less accurate. ▸ The two models thus agree on the conflict parameter, and they disagree on the consequences of caution and of the speed of target processing. Suppose a manipulation reduces the RT difference and at the same time makes responses slower and more accurate. Under the first model this pattern indicates more caution. Under the spotlight model, more caution increases the RT difference. The interpretation of such a pattern therefore depends on the processes we assume, and this is one more reason to state the theory of the task explicitly.
+:::
+
+## Conclusions are model-dependent → models need to be tested
+
+::: {.cards .compare}
+<div class="old fragment" data-fragment-index="1">
+<span class="verb">the measure alone</span>
+<strong>The assumption remains implicit</strong>
+<p>"this measure reflects that process"</p>
+<p>no statement of which other processes affect it</p>
+<p>no possibility to test it</p>
+</div>
+<div class="fragment" data-fragment-index="2">
+<span class="verb">a model of the task</span>
+<strong>What a model has to demonstrate</strong>
+<p>1 · reproduces the known effects of the task</p>
+<p>2 · fits the RT distributions better than rival models</p>
+<p>3 · manipulations selectively change the intended parameter</p>
+<p>4 · captures individual differences</p>
+<p class="test">evidence independent of the measures · several models: run the analysis under each</p>
+</div>
+:::
+
+::: {.src}
+Record for conflict tasks: Servant et al., 2014, *Cognitive Psychology*; Evans & Servant, 2020, *Psychological Review*; Kelber et al., 2026, *Cognitive Psychology*
+:::
+
+<!-- src: manuscript sections "What Model Adequacy Requires" (four kinds of evidence; "The record for conflict tasks is mixed") and "Model-Relativity and Generalizability" ("The first half of this objection holds"). Citations as in the SIDIC 2026 deck (slide 12). -->
+
+::: {.notes}
+**35:35–36:40 (65 s).** Cap 136 words. Clicks: the measure alone, then what a model has to demonstrate.
+
+**Say.** An obvious objection is that the conclusions now depend on the assumed model. This is correct, as the last slides showed. Every result is conditional on a model, in both parts of the talk. With a model, this dependence is explicit and can be tested. ▸ When we interpret the measure alone, the assumption that it reflects one process remains implicit and cannot be tested. ▸ A model has to be supported by evidence that is independent of these measures: it reproduces the known effects, it fits the RT distributions better than rival models, experimental manipulations selectively change the intended parameter, and it captures individual differences. Neither of our two conflict models meets all of these criteria. Therefore, we used two models and report where they agree and where they differ.
+:::
+
+## Both examples follow the same logic
+
+<div class="flow">
+<div class="step fragment" data-fragment-index="1" style="grid-column:2; grid-row:1;">theory of the task</div>
+<div class="arrow fragment" data-fragment-index="2" style="grid-column:3; grid-row:1;">→</div>
+<div class="step fragment" data-fragment-index="2" style="grid-column:4; grid-row:1;">processes that can affect the measure</div>
+<div class="arrow fragment" data-fragment-index="3" style="grid-column:5; grid-row:1;">→</div>
+<div class="step fragment" data-fragment-index="3" style="grid-column:6; grid-row:1;">design or simulation that separates them</div>
+
+<div class="row-label fragment" data-fragment-index="1" style="grid-column:1; grid-row:2;">antisaccade accuracy</div>
+<div class="cell fragment" data-fragment-index="1" style="grid-column:2; grid-row:2;">a verbal theory</div>
+<div class="cell fragment" data-fragment-index="2" style="grid-column:4; grid-row:2;">perceptual speed, inhibition, translation, bottom-up guidance, saccade, goal activation</div>
+<div class="cell fragment" data-fragment-index="3" style="grid-column:6; grid-row:2;"><span>conditions that each remove one process</span><span>an analysis model with one term per process</span></div>
+
+<div class="row-label fragment" data-fragment-index="1" style="grid-column:1; grid-row:3;">RT difference in conflict tasks</div>
+<div class="cell fragment" data-fragment-index="1" style="grid-column:2; grid-row:3;">a formal model: DMC or SSP</div>
+<div class="cell fragment" data-fragment-index="2" style="grid-column:4; grid-row:3;">the parameters of the model: conflict parameters, speed of target processing, response caution, noise</div>
+<div class="cell fragment" data-fragment-index="3" style="grid-column:6; grid-row:3;"><span>simulated people: which parameters each measure reflects</span><span>parameter ranges: how strongly each parameter can change it</span></div>
+</div>
+
+<!-- src: summary of both parts; no new numbers. The six processes of the antisaccade row are the six terms of slide 10; the parameters of the conflict row are named as on slides 20 to 26. v3.2 (Gidon: stronger emphasis on the flow, boxes with arrows that appear one by one): the three steps were one line under two cards; they are now the three boxes, and each example fills one row. -->
+
+::: {.notes}
+**36:40–37:45 (65 s).** Cap 136 words. Clicks: one per step of the flow, each with both examples.
+
+**Say.** Let me compare the two examples step by step. ▸ Both start from a theory of how the task is solved. For the antisaccade task this theory was verbal, and for conflict tasks it was a formal model. ▸ From the theory we derive which processes can affect the measure. For antisaccade accuracy these were the six terms of the analysis model, and for the RT difference the parameters of the model. ▸ Then we choose a design or a simulation that separates these processes, together with the corresponding analysis. For the antisaccade task we added conditions that each remove one process and fitted a model with one term per process. For conflict tasks we simulated people and determined which parameters each measure reflects and how strongly each parameter can change it.
+:::
+
+## Take-home {.anchor .takehome-slide background-color="#0028a5"}
+
+::: {.takehome}
+::: {.incremental}
+1. A performance measure reflects several processes. A theory of the task specifies which.
+2. The processes that can change a measure need not explain the differences in it.
+3. The theory should determine the design and the analysis before the measure is interpreted.
+:::
+:::
+
+<!-- src: summary of both parts; no new numbers. v3.2 had merged the slide "Three questions for any performance measure" into the take-home; v3.4 (Gidon) drops the title part and the three questions from the slide and from the notes. No claim about any paradigm that was not analysed: the examples in the notes are the two of the talk (decision of 2026-12-03). -->
+
+::: {.notes}
+**37:45–39:00 (75 s).** Cap 158 words. Clicks: one per line.
+
+**Say.** Let me conclude with what I would like you to take from both examples. ▸ First, a performance measure reflects several processes, and a theory of the task specifies which. Antisaccade accuracy requires inhibition, translating the cue, a saccade and identifying the target. ▸ Second, the processes that can change a measure are not necessarily those that explain differences in it. Inhibition affects antisaccade accuracy but explains only a tenth of the individual differences. The drift rate can change the RT difference but has a validity close to zero. ▸ Third, the theory should determine the design and the analysis before we interpret the measure: by adding a condition, specifying the analysis model, or simulating from a formal model. I do not know your paradigms well enough to say what your performance measures reflect. I would be glad to hear in the discussion for which of them these three points are easy to apply and for which they are difficult.
+:::
+
+## Thank you for your attention and to my collaborators
+
+:::: {.thanks-layout}
+::: {.people}
+<div class="group-label">Collaborators</div>
+<div class="faces row">
+<div class="face"><img src="figures/collaborators/KlausOberauer.jpg" alt="Portrait of Klaus Oberauer">Klaus Oberauer</div>
+<div class="face"><img src="figures/collaborators/rebmann.jpeg" alt="Portrait of Ricardo Rebmann">Ricardo Rebmann</div>
+</div>
+<div class="group-label">Papers, code and simulation results</div>
+<div class="qr-row">
+<img src="figures/QRcode_preprint_pczua.png" alt="QR code linking to the preprint on PsyArXiv">
+<div>Frischkorn & Oberauer, 2025, <em>JEP: General</em><br><span class="muted">doi.org/10.1037/xge0001808 · github.com/GidonFrischkorn/AntiSaccade</span><br>Frischkorn, Rebmann & Oberauer, <em>Validity is a theoretical problem</em><br><span class="muted">preprint on PsyArXiv (QR code) · code and results: osf.io/6qnrv</span></div>
+</div>
+<div class="group-label">Funding</div>
+<div class="funding"><img src="figures/logos/snsf_pos_e.png" alt="Swiss National Science Foundation logo"><span>Swiss National Science Foundation, grant 208828</span></div>
+:::
+::: {.self-photo}
+<img src="figures/collaborators/Frischkorn_Gidon_600.jpg" alt="Portrait of Gidon Frischkorn">
+<div class="questions">I look forward to the discussion</div>
+<img class="uzh" src="figures/logos/uzh_black.png" alt="University of Zurich logo">
+:::
+::::
+
+<!-- src: DOI from the title page of Frischkorn & Oberauer (2025); GitHub address from the paper's footnotes 8 and 10 (p. 21); QR image, OSF address and SNSF grant number as in the SIDIC 2026 deck (QR not decoded in this build: scan it once before the talk). Open for Gidon: the grant number is the one of the validity manuscript's author note; whether it also covers the antisaccade paper was not checked. -->
+
+::: {.notes}
+**39:00–39:15 (15 s).** Static.
+
+**Say.** Thank you. This was joint work with Klaus Oberauer and Ricardo Rebmann. Both papers and all code are linked on this slide. I look forward to the discussion.
+:::
+
+# Backup {#bk-index .section-divider background-color="#0028a5"}
+
+:::: {.backup-index}
+::: {}
+<p class="verb">part 1 · antisaccade</p>
+
+- [Experiment 1 showed the same pattern](#bk-exp1)
+- [All conditions: which processes accuracy in each condition reflects](#bk-asvalid)
+- [What the key-press version can and cannot show](#bk-keypress)
+- [A simulation without a task-specific relation produces the same asymmetry](#bk-levels)
+- [The simulation of partial correlations in all cells](#bk-parcor)
+- [A smaller design is sufficient to start](#bk-recommend)
+:::
+
+::: {}
+<p class="verb">part 2 · conflict tasks</p>
+
+- [Simulation design and parameter ranges](#bk-design)
+- [All four performance measures under the DMC](#bk-dmc)
+- [All four performance measures under the SSP](#bk-ssp)
+- [Validity is approximately sensitivity times variability](#bk-product)
+- [Validity is a property of a performance measure in a population](#bk-population)
+- [Individual differences in noise affect the accuracy measures](#bk-noise)
+- [Reliability does not guarantee validity](#bk-rel)
+- [Correlations between tasks reflect only the parameters a measure is valid for](#bk-transfer)
+- [Within one condition, the conflict parameters explain little variance](#bk-within)
+- [Neither model fits every conflict task](#bk-adequacy)
+- [A simpler measurement model does not improve validity for the amplitude](#bk-ez)
+:::
+::::
+
+::: {.notes}
+Pressing → after the thank-you slide lands here. Click a line; every backup links back with "↩ index". Backups are static: no builds.
+:::
+
+## Experiment 1 showed the same pattern {#bk-exp1 .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+| process | population mean [95 % CrI] | SD between people [95 % CrI] | BF for the SD |
+|---|---|---|---|
+| perceptual speed | 3.25 [3.02, 3.48] | 1.22 [1.04, 1.42] | 5.0 × 10⁷³ |
+| bottom-up guidance | 0.61 [0.47, 0.75] | 0.65 [0.53, 0.79] | 2.1 × 10¹⁶ |
+| saccade | −0.76 [−0.94, −0.58] | 0.75 [0.59, 0.91] | 6.5 × 10⁸ |
+| inhibition (proactive) | 0.89 [0.70, 1.10] | 0.69 [0.54, 0.84] | 3.9 |
+| inhibition (reactive) | 2.34 [1.14, 4.71] | 1.83 [1.22, 2.63] | 1.7 × 10⁸ |
+| translating the cue (binding) | 1.84 [1.52, 2.17] | 1.53 [1.23, 1.86] | 2.5 × 10¹⁴ |
+| goal activation | 0.20 [0.15, 0.25] | 0.09 [0.01, 0.17] | 1.4 × 10⁻¹² |
+
+::: {.table-note}
+Experiment 1: 181 people analysed, five conditions (no colour cue), cue–target intervals of 50, 200 and 400 ms. Inhibition accounted for less than 4 % of the variance in antisaccade accuracy. Bayes factor: full model against a model without individual differences in that parameter.
+:::
+
+::: {.src}
+Frischkorn & Oberauer, 2025, Table 3
+:::
+
+<!-- src: Frischkorn & Oberauer (2025), Table 3 and text, p. 11 (page image read 2026-12-03): "The contribution of inhibition to antisaccade performance was rather small, accounting for less than 4% of its variance." The lower bound of proactive inhibition is printed as "070" in the published table and entered here as 0.70. N: p. 5 (193 recruited, 181 analysed). -->
+
+::: {.notes}
+**Say.** In the first experiment we used five conditions and three intervals. People differed credibly in five of the seven parameters, and four of these contributed to the individual differences in antisaccade accuracy. Inhibition accounted for less than 4 % of the variance in antisaccade accuracy. Therefore, the 10 % of the second experiment is the more favourable estimate.
+:::
+
+## All conditions: which processes accuracy in each condition reflects {#bk-asvalid .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.bk-fig style="--w: 1000px"}
+```{r}
+#| label: fig-validity-conditions
+#| fig-cap: "Correlation of each person-level process estimate with observed accuracy in each condition at both cue-target intervals, Experiment 2."
+#| fig-width: 11
+#| fig-height: 5.6
+#| fig-alt: "Six panels, one per process, each with the correlation between the process estimate and observed accuracy in the six conditions at 50 ms (orange) and 400 ms (blue). Conditions for which a process is not in the model are faded. Perceptual speed correlates with accuracy in every condition. Binding strength correlates most with antisaccade and prosaccade accuracy and more at 400 ms. Reactive inhibition correlates about .3 with antisaccade accuracy at both intervals."
+as_validity_all()
+```
+:::
+
+::: {.src}
+Experiment 2, N = 165 · mean and 95 % interval over 1,000 posterior draws · faded: the process is not part of the model for that condition
+:::
+
+<!-- src: data/as_e2_validity.csv (R/extract_antisaccade_data.R; paper Figure 10). Antisaccade at 400 ms: binding .716, delta B .650, perceptual speed .460, inhibition .308, saccade .053 (extract_antisaccade.log). -->
+
+::: {.notes}
+**Say.** These are the same correlations for every condition and both intervals. In the antisaccade condition at 400 milliseconds, translating the cue correlates .72 with accuracy and inhibition .31. Perceptual speed contributes to accuracy in every condition, which is one reason why accuracy correlates across all conditions.
+:::
+
+## What the key-press version can and cannot show {#bk-keypress .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.cards}
+<div>
+<span class="verb">it can show</span>
+<strong>Which conditions reduce accuracy, and when</strong>
+<p>the cost of a cue at the wrong location, and how it decreases with the interval</p>
+<p>person-level estimates of each process</p>
+</div>
+<div>
+<span class="verb">it cannot show</span>
+<strong>What the eyes did on a trial</strong>
+<p>no saccade latencies, no direction errors, no corrective saccades</p>
+<p>the saccade and inhibition terms are inferred from accuracy</p>
+</div>
+<div>
+<span class="verb">what it would require</span>
+<strong>The same conditions with eye tracking</strong>
+<p>test the inferred processes against the first saccade of each trial</p>
+<p class="test">not done in this study</p>
+</div>
+:::
+
+<!-- src: design of Frischkorn & Oberauer (2025): accuracy of a masked-letter report, collected online, no eye tracking (pp. 5 and 11). The third card is a suggestion made for this talk, not a claim of the paper. -->
+
+::: {.notes}
+**Say.** The model separates the processes through the conditions and the interval, and all of this is based on accuracy. It cannot show what the eyes did on a given trial. Running the same six conditions with an eye tracker would test the inferred processes directly against the first saccade. We have not done this, and I would be glad to hear how you would implement it.
+:::
+
+## A simulation without a task-specific relation produces the same asymmetry on proportion correct {#bk-levels .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+:::: {.columns .vcenter}
+::: {.column width="58%"}
+::: {.bk-fig style="--w: 660px"}
+```{r}
+#| label: fig-levels-reported
+#| fig-cap: "Partial correlations with working memory capacity at three levels of the simulated data, next to the values reported by Unsworth et al. (2023, Exp. 2)."
+#| fig-width: 8.6
+#| fig-height: 5.6
+#| fig-alt: "Partial correlation of each task with working memory capacity, controlling for the other task. Simulated abilities: .22 for both tasks. True proportions: .24 for antisaccade and .20 for prosaccade. Observed proportions with 42 trials: .24 and .17. Open diamonds on the right show the values reported by Unsworth et al. (2023): .22 for antisaccade and .09 for prosaccade."
+parcor_levels_plot(4)
+```
+:::
+:::
+
+::: {.column width="42%"}
+::: {.labels style="font-size:0.86em;"}
+- simulated: one ability related to working memory capacity, with equal weight in both tasks
+
+- abilities: .22 in both directions, because each task also has variance of its own
+
+- proportion correct: .24 and .17, significant in 89 % and 62 % of studies
+
+- binomial model, same data: BF₀₁ ≈ 4 against a difference between the tasks
+:::
+:::
+::::
+
+::: {.src}
+N = 169, accuracy .60 and .95, 42 trials, 5,000 simulated studies · generating model: Frischkorn & Oberauer, 2025, supplement · levels: new for this talk
+:::
+
+<!-- src: data/as_parcor_levels.csv (R/parcor_levels.R, parcor_levels.log, seed 20261203, 5,000 studies per cell; generating model copied from AntiSaccade/docs/SimulationPartialCorrelations.qmd: b1 = .7 on both tasks, b2 = .5 on WMC, N = 169). The rerun reproduces the stored results of the supplement at the observed level (largest deviation .007 in the mean partial correlation, .028 in the share of significant studies). Cell on the slide, prosaccade .95 and 42 trials: abilities .220 / .218 (expected from the loadings: .219), true proportions .241 / .196, observed proportions .241 / .174; significant partial correlation in 88.6 % (antisaccade) and 61.9 % (prosaccade) of studies; antisaccade significant and prosaccade not in 35.6 %, the reverse in 8.9 %. Binomial model: stored results of the supplement, geometric mean BF01 against the interaction 3.8 to 4.7 over the nine cells, 4.3 in this cell (data/as_parcor.csv). Reported values: Unsworth et al. (2023, p. 168). Note for Gidon: at the level of the abilities the partial correlation is .22 and significant in 82 % of studies, so most of the 85 to 94 % of significant antisaccade partial correlations that the paper (p. 21) attributes to trial noise arises from the task-specific variance of the simulated tasks; the proportion scale and the trial noise produce the asymmetry between the two directions. -->
+
+::: {.notes}
+**Say.** This simulation tests whether the explanation is sufficient. We simulated 169 people, as in the study by Unsworth and colleagues. Working memory capacity is related to only one ability that contributes equally to both tasks, and each task also has variance of its own that is unrelated to working memory capacity. Thus, there is no relation that is specific to the antisaccade task. For the simulated abilities, before any measurement, the partial correlation is already .22 in both directions. Because each task has variance of its own, performance in one task cannot fully control for the ability that both tasks share. Transforming the abilities into proportions, with prosaccade accuracy at .95, separates the two partial correlations, and the trial noise of 42 trials separates them further, to .24 and .17. The partial correlation was significant in 89 percent of the simulated studies for the antisaccade task and in 62 percent for the prosaccade task. This is the direction of the reported asymmetry of .22 and .09. The binomial model applied to the same simulated data favoured no difference between the tasks, with Bayes factors of about 4.
+:::
+
+## The simulation of partial correlations in all cells {#bk-parcor .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.dense-table}
+```{r}
+#| label: tbl-parcor
+#| tbl-cap: "Simulation without a task-specific relation with working memory capacity (WMC): partial correlations on observed proportion correct and Bayes factor of the binomial model."
+pl <- read.csv("data/as_parcor_levels.csv")
+pl <- pl[pl$level == "observed", ]
+stopifnot(nrow(pl) == 10)
+st <- read.csv("data/as_parcor.csv")
+pl$bf <- vapply(seq_len(nrow(pl)), function(k) {
+  x <- st$bf01_interaction_geomean[abs(st$pro - pl$pro[k]) < 1e-6 & st$n_trials == pl$n_trials[k]]
+  if (pl$cell[k] == "supplement" && length(x) == 1) sprintf("%.1f", x) else "–"
+}, "")
+pl <- pl[order(pl$cell, pl$pro, pl$n_trials), ]
+pct <- function(x) sprintf("%.0f %%", 100 * x)
+knitr::kable(
+  data.frame(
+    `prosaccade` = ifelse(pl$cell == "supplement", fmt_r(pl$pro), paste0(fmt_r(pl$pro), "*")),
+    `trials` = pl$n_trials,
+    `anti | pro: r` = fmt_r(pl$par_anti), `significant` = pct(pl$sig_anti),
+    `pro | anti: r` = fmt_r(pl$par_pro), `significant ` = pct(pl$sig_pro),
+    `only anti | pro` = pct(pl$pattern), `only pro | anti` = pct(pl$reverse),
+    `BF₀₁` = pl$bf,
+    check.names = FALSE
+  ),
+  align = "rrrrrrrrr", row.names = FALSE
+)
+```
+:::
+
+::: {.table-note}
+Partial correlations with working memory capacity on proportion correct, share of significant ones, and share of studies in which only one is significant. N = 169, antisaccade accuracy .60, 5,000 studies per row. BF₀₁ against task × working memory capacity in the binomial model (supplement). *Means and SDs estimated from Unsworth et al. (2023).
+:::
+
+<!-- src: data/as_parcor_levels.csv (R/parcor_levels.R, parcor_levels.log; observed level, checked against the stored results of the supplement) and data/as_parcor.csv (R/extract_parcor_sim.R: Bayes factors of the binomial model from AntiSaccade/docs/SimulationPartialCorrelations.qmd; Frischkorn & Oberauer, 2025, p. 21 and footnote 8). The last row and the columns for the prosaccade direction and for the pattern are new for this talk. -->
+
+::: {.notes}
+**Say.** These are all cells of the simulation. On proportion correct, the partial correlation of antisaccade accuracy with working memory capacity is significant in 83 to 94 percent of the simulated studies, and that of prosaccade accuracy in 41 to 77 percent. The closer prosaccade accuracy is to ceiling and the fewer trials there are, the larger this asymmetry. The last row uses the means and standard deviations estimated in the reanalysis of the data of Unsworth and colleagues. The binomial model favours no interaction in every cell of the supplement.
+:::
+
+## A smaller design is sufficient to start {#bk-recommend .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.cards}
+<div>
+<span class="verb">a good start</span>
+<strong>Antisaccade against prosaccade</strong>
+<p>both conditions for every person</p>
+<p>a hierarchical binomial regression on single trials</p>
+</div>
+<div>
+<span class="verb">to isolate inhibition</span>
+<strong>Add a third condition</strong>
+<p>a random-saccade condition: a cue to avoid, nothing to translate</p>
+</div>
+<div>
+<span class="verb">in the analysis</span>
+<strong>Model the trial counts</strong>
+<p>a proportion close to ceiling is a weak control variable</p>
+<p class="test">Frischkorn & Oberauer, 2025, pp. 21–22</p>
+</div>
+:::
+
+<!-- src: Frischkorn & Oberauer (2025), pp. 21-22 (read 2026-12-03): "The design does not have to involve five or six conditions as in our experiments. A good start would be to contrast performance in the antisaccade condition ..." with the prosaccade condition in a hierarchical binomial regression; a third condition (random saccade) to isolate inhibition fully. -->
+
+::: {.notes}
+**Say.** Six conditions are not necessary to improve on the single measure. Contrasting antisaccade with prosaccade trials in a hierarchical binomial regression is a good start, and a random-saccade condition isolates inhibition.
+:::
+
+## Simulation design and parameter ranges {#bk-design .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+| | DMC | SSP |
+|---|---|---|
+| drift rate / perceptual input | 1.5 – 4.0 | 1.0 – 4.0 |
+| boundary | .4 – .8 | .4 – .8 |
+| non-decision time (s) | .15 – .50 | .15 – .50 |
+| time to peak (s) | .02 – .12 | |
+| **amplitude** / **spotlight width** | **.015 – .400** | **.5 – 2.0** |
+
+::: {.table-note}
+Uniform, independent draws per person · 25, 50 or 100 people × 50, 100 or 200 trials per condition × 250 replications · noise fixed at 1 (the scaling constant) · shape of the automatic activation (DMC) and shrink rate (SSP) fixed · fitted range of the amplitude in White et al. (2018, Table 2): .119 – .316
+:::
+
+::: {.src}
+Ranges follow White, Servant & Logan, 2018, *Psychonomic Bulletin & Review*, in the units of the dRiftDM package
+:::
+
+<!-- src: manuscript Appendix "Parameter Ranges" and section "Simulation Design"; ranges re-read from scripts/Simulation_DMC_Recovery.R and scripts/Simulation_SSP_Recovery.R by R/sensitivity_sweep.R. Slide taken from the SIDIC 2026 deck. -->
+
+::: {.notes}
+**Say.** Parameters were drawn independently from uniform distributions. The ranges follow the recovery study of White and colleagues, with one important difference: our range for the amplitude is wider than theirs on both sides, so that people differ more in the amplitude than in fitted data. The noise was fixed at one for all simulated people.
+:::
+
+## All four performance measures under the DMC {#bk-dmc .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.bk-fig style="--w: 900px"}
+```{r}
+#| label: fig-dmc-all
+#| fig-cap: "Simulated with the DMC: N = 100, 100 trials per condition, 250 replications (median, 95 % range)."
+#| fig-width: 9.5
+#| fig-height: !expr heatmap_height(4) - 0.8
+#| fig-alt: "Heatmap of validities for four performance measures against the five parameters of the diffusion model for conflict tasks, with the 95 % range across replications in each cell. RT difference: .77 with amplitude, .34 with time to peak. Accuracy difference: .57 with amplitude, minus .55 with boundary. Mean RT: .83 with non-decision time, .44 with boundary. Mean accuracy: .61 with boundary, .58 with drift rate."
+scores_heatmap(dmc, "DMC", show_range = TRUE, highlight = "rtdiff")
+```
+:::
+
+::: {.src}
+Simulated with the DMC: N = 100, 100 trials per condition, 250 replications (median, 2.5 % to 97.5 % of replications)
+:::
+
+::: {.notes}
+**Say.** This is the full matrix for the first model, with the range across replications in each cell. The RT difference is the only measure with a single strong correlation, namely the one with the amplitude.
+:::
+
+## All four performance measures under the SSP {#bk-ssp .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.bk-fig style="--w: 900px"}
+```{r}
+#| label: fig-ssp-all
+#| fig-cap: "Simulated with the SSP: N = 100, 100 trials per condition, 250 replications (median, 95 % range)."
+#| fig-width: 9.5
+#| fig-height: !expr heatmap_height(4) - 0.8
+#| fig-alt: "Heatmap of validities for four performance measures against the four parameters of the shrinking spotlight model, with the 95 % range across replications in each cell. RT difference: .71 with spotlight width, .26 with perceptual input, .22 with boundary. Accuracy difference: .72 with spotlight width, minus .39 with boundary. Mean RT: .77 with non-decision time, .49 with boundary. Mean accuracy: .59 with perceptual input, .56 with boundary, minus .43 with spotlight width."
+scores_heatmap(ssp, "SSP", show_range = TRUE, highlight = "rtdiff")
+```
+:::
+
+::: {.src}
+Simulated with the SSP: N = 100, 100 trials per condition, 250 replications (median, 2.5 % to 97.5 % of replications)
+:::
+
+::: {.notes}
+**Say.** This is the same matrix for the spotlight model. Both difference measures reflect the spotlight width, with .71 and .72. The accuracy difference again reflects the boundary, with minus .39. The mean measures reflect non-decision time, boundary and perceptual input.
+:::
+
+## Validity is approximately sensitivity times variability {#bk-product .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.formula-pair .tight}
+::: {.formula-box}
+<span class="tag">one experiment · which processes can change the measure</span>
+
+$$\Delta\,\text{measure} \;\approx\; \text{sensitivity} \times \Delta\,\text{process}$$
+:::
+
+::: {.formula-box}
+<span class="tag">across people · which processes explain differences in it</span>
+
+$$\text{validity} \;\approx\; \text{sensitivity} \times \frac{\text{variability of the process}}{\text{variability of the measure}}$$
+:::
+:::
+
+::: {.two-panels}
+<div>
+<p class="fig-head">the product predicts the simulated validity</p>
+
+```{r}
+#| label: fig-firstorder
+#| fig-cap: "Validity of the RT difference for each DMC parameter: sensitivity times variability (open) against the correlation across 5,000 simulated people (filled)."
+#| fig-width: 7.5
+#| fig-height: 4.3
+#| fig-alt: "Dot plot, one column per parameter. Amplitude: open and filled circle both at .86. Time to peak: open .48, filled .37. Boundary: open minus .14, filled minus .11. Drift rate: open minus .09, filled minus .11. Non-decision time: both at zero."
+firstorder_plot()
+```
+</div>
+
+<div>
+<p class="fig-head">the sensitivity depends on the other parameters</p>
+
+```{r}
+#| label: fig-muc-tau
+#| fig-cap: "Predicted RT difference along the drift rate at three times to peak."
+#| fig-width: 7.5
+#| fig-height: 4.3
+#| fig-alt: "Three lines of the predicted RT difference against the drift rate from 1.5 to 4. Time to peak 30 ms: flat at about 35 ms. Time to peak 70 ms: falls from 83 to 68 ms. Time to peak 110 ms: falls from 107 to 79 ms."
+muc_tau_plot()
+```
+</div>
+:::
+
+::: {.src}
+Left: open = SD of the measure along one parameter's range ÷ SD over all parameters; filled = 5,000 simulated people, no trial noise · DMC predictions
+:::
+
+<!-- src: data/sens_firstorder.csv (first-order: sign x SD of the predicted score along the sweep of one parameter / square root of the summed squared SDs; simulated: correlation across 5000 parameter sets drawn from the paper's ranges, seed 20261203; sensitivity_sweep.log: A .863 vs .861, tau .479 vs .369, b -.135 vs -.111, muc -.087 vs -.107, non_dec 0 vs .011). Anchor: the manuscript's reliability-corrected validity of the RT difference for A is about .87. data/sens_muc_by_tau.csv: tau .03: 35.4 to 34.1 ms; .07: 82.7 to 68.2; .11: 106.7 to 79.2. New analysis for this talk. -->
+
+::: {.notes}
+**Say.** The two questions are connected by one equation. For one person or one experiment, the change in the measure is approximately its sensitivity to a process times the change in that process. Across people, how well the measure reflects a process depends on the sensitivity times how much people differ in that process, relative to the total variability of the measure. On the left, the open circles show this product, computed from the curves of the range slide, and the filled circles show correlations across 5,000 simulated people. The two agree: .86 for the amplitude and about minus .1 for drift rate and boundary. For the time to peak the product overestimates the validity, .48 compared to .37, because this curve is far from linear. On the right, the sensitivity depends on the other parameters: with an early peak the drift rate has almost no effect on the RT difference, and with a late peak the effect is 27 milliseconds.
+
+If asked why .86 and not .77: these measures are model predictions without trial noise. With 100 trials per condition the RT difference has a reliability of .78, and .77 is the observed value.
+:::
+
+## Validity is a property of a performance measure in a population {#bk-population .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.two-panels}
+<div>
+<p class="fig-head">people differ less in the amplitude</p>
+
+```{r}
+#| label: fig-pop-range
+#| fig-cap: "Validity of the RT difference for the amplitude and the time to peak under three ranges of the amplitude (DMC, N = 100, 100 trials per condition)."
+#| fig-width: 6.2
+#| fig-height: 4.6
+#| fig-alt: "Line plot of the validity of the RT difference over three ranges of the amplitude across people. Amplitude: .77 for the range .015 to .400 of the paper, .69 for .05 to .35, .57 for .10 to .32, close to fitted data. Time to peak: .35, .40, .49."
+population_plot("range")
+```
+</div>
+
+<div>
+<p class="fig-head">people also differ in the noise</p>
+
+```{r}
+#| label: fig-pop-noise
+#| fig-cap: "Validity of the RT difference when the noise differs between people (DMC, 5,000 simulated people, measures without trial noise)."
+#| fig-width: 6.2
+#| fig-height: 4.6
+#| fig-alt: "Line plot of the validity of the RT difference over four ranges of the noise across people: fixed as in the paper, plus or minus 10, 20 and 30 percent. Amplitude: .86, .86, .85, .84. Time to peak: flat at .37. Noise: minus .05, minus .09, minus .13."
+population_plot("noise")
+```
+</div>
+:::
+
+::: {.conclusions}
+<div>less variability in the amplitude:<br>validity decreases from .77 to .57</div>
+<div>noise differs between people:<br>validity remains, .86 to .84</div>
+:::
+
+::: {.src}
+Left: observed measures, N = 100, 100 trials · right: 5,000 simulated people, no trial noise, variability of the noise assumed · fitted range: White et al., 2018
+:::
+
+<!-- src: left, data/amplitude_ranges.csv = output/amplitude_ranges_key.csv (sensitivity runs of 2026-10-20, not in the manuscript: validity of the RT difference for A .771 / .686 / .568 and for tau .352 / .404 / .488 under A in [.015, .400] / [.05, .35] / [.10, .32]; fitted range in White, Servant & Logan, 2018, Table 2: .119 to .316, as cited in the manuscript appendix). Right, data/sens_mc_validity.csv (sensitivity_sweep.log: A .861 / .858 / .851 / .839; tau .369 / .369 / .368 / .366; sigma -.055 / -.094 / -.129; mean accuracy x sigma -.219 / -.417 / -.564). Gidon decided on 2026-12-03 that the narrow-A runs are reported nowhere in the manuscript; they appear here as a talk analysis. -->
+
+::: {.notes}
+**Say.** Validity changes when the population changes. On the left we reduce the range of the amplitude across people, from the wide range of the paper to a range close to fitted data. The validity of the RT difference for the amplitude decreases from .77 to .57, and the validity for the time to peak increases, although the task, the measure and the model are the same. On the right the noise differs between people by up to thirty percent, and the validity for the amplitude changes only from .86 to .84. The values on the right are higher because these measures contain no trial noise. The statement that the RT difference is valid for the amplitude thus holds for a population in which people differ strongly in the amplitude and little in the other processes that affect the measure.
+:::
+
+## Individual differences in noise affect the accuracy measures {#bk-noise .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+```{r}
+#| label: tbl-noise
+#| tbl-cap: "Correlation of each performance measure with a person's noise when the noise differs between people (DMC, 5,000 simulated people, measures without trial noise)."
+mc <- read.csv("data/sens_mc_validity.csv")
+mc <- mc[mc$model == "DMC", ]
+sc <- c(rt_diff = "RT difference", acc_diff = "accuracy difference", rt_mean = "mean RT", acc_mean = "mean accuracy")
+cell <- function(score, par, h) {
+  x <- mc$r[mc$score == score & mc$par == par & abs(mc$sigma_half - h) < 1e-8]
+  stopifnot(length(x) == 1)
+  fmt_r(x)
+}
+tab <- data.frame(score = unname(sc))
+for (h in c(.1, .2, .3)) tab[[sprintf("noise ± %.0f %%", 100 * h)]] <- vapply(names(sc), cell, "", par = "sigma", h = h)
+tab[["validity for the amplitude, noise fixed"]] <- vapply(names(sc), cell, "", par = "A", h = 0)
+tab[["… noise ± 30 %"]] <- vapply(names(sc), cell, "", par = "A", h = .3)
+names(tab)[1] <- ""
+knitr::kable(tab, align = "lrrrrr", row.names = FALSE)
+```
+
+::: {.table-note}
+Noise drawn per person from a uniform distribution around 1; all other parameters from the ranges of the paper. The variability of the noise is an assumption: the paper fixes it at 1.
+:::
+
+<!-- src: data/sens_mc_validity.csv (R/sensitivity_sweep.R, seed 20261203). New analysis for this talk. -->
+
+::: {.notes}
+**Say.** When people differ in noise, the RT measures are hardly affected. The accuracy measures are affected: with a variability of thirty percent, mean accuracy correlates minus .56 with the noise. Thus, individual differences in noise are a problem for the accuracy measures before they become one for the RT difference.
+:::
+
+## Reliability does not guarantee validity {#bk-rel .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.bk-fig style="--w: 760px"}
+```{r}
+#| label: fig-rel-dmc
+#| fig-cap: "Validity for the amplitude by split-half reliability; RT measures, DMC, N = 100."
+#| fig-width: 8.6
+#| fig-height: 5.6
+#| fig-alt: "Scatter plot, one point per simulated study. Mean RT points (grey) at reliability near 1 and validity for the amplitude scattered around zero. RT difference points (blue) in three clouds for 50, 100 and 200 trials per condition at reliability about .65, .78 and .89 and validity about .70, .77 and .81. A dashed curve, the square root of reliability, runs just above the RT difference points."
+reliability_plot()
+```
+:::
+
+::: {.src}
+Simulated with the DMC: N = 100 per study, 50, 100 or 200 trials per condition, 250 studies each · reliability: odd–even split-half, Spearman–Brown corrected
+:::
+
+<!-- src: data/reliability_validity.csv and data/reliability_summary.csv (median reliability RT difference .65 / .78 / .89, mean RT .99; median validity of the RT difference for A .70 / .77 / .81 at 50 / 100 / 200 trials). Manuscript section "Reliability-Validity Dissociations": the bound sqrt(true reliability) is respected (Lord & Novick, p. 72). Slide taken from the SIDIC 2026 deck (slide 10). -->
+
+::: {.notes}
+**Say.** Each point is one simulated study with 100 people. Mean RT has a reliability of .99 and a median validity for the amplitude of minus .08. The RT difference has a reliability of .65, .78 and .89 with 50, 100 and 200 trials, and a validity between .70 and .81. The dashed curve is the square root of reliability, the upper bound of validity. The RT difference is close to this bound.
+:::
+
+## Correlations between tasks reflect only the parameters a measure is valid for {#bk-transfer .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.two-panels}
+<div>
+<p class="fig-head">two tasks share the conflict parameter</p>
+
+```{r}
+#| label: fig-transfer-A
+#| fig-cap: "Simulated with the DMC: the amplitude is correlated across two tasks, all other parameters independent."
+#| fig-width: 6.6
+#| fig-height: 4.9
+#| fig-alt: "Scatter plot with fitted lines. x-axis: correlation of the amplitude across two tasks, 0 to .9. y-axis: correlation of a measure across the two tasks. The RT difference (blue) rises with the parameter correlation and stays below the dashed line of full transfer; mean RT (grey) and mean accuracy (dark) stay near zero."
+transfer_plot("A")
+```
+</div>
+
+<div>
+<p class="fig-head">two tasks share only the drift rate</p>
+
+```{r}
+#| label: fig-transfer-muc
+#| fig-cap: "Simulated with the DMC: the drift rate is correlated across two tasks, all other parameters independent."
+#| fig-width: 6.6
+#| fig-height: 4.9
+#| fig-alt: "Scatter plot with fitted lines. x-axis: correlation of the drift rate across two tasks. y-axis: correlation of a measure across the two tasks. Mean accuracy (dark) rises to about .3; mean RT (grey) stays below .1; the RT difference (blue) stays at zero."
+transfer_plot("muc")
+```
+</div>
+:::
+
+::: {.src}
+Simulated with the DMC: N = 200, 100 trials per condition, 250 replications per panel; correlations corrected for reliability · closest earlier work: Hedge et al., 2022, *JEP:LMC*
+:::
+
+<!-- src: data/transfer.csv (at a realised parameter correlation of .6 to .8, median .69, the RT difference correlates .52 across tasks after correction for reliability and .41 uncorrected; mean RT .04; with the drift rate shared, mean accuracy .26 corrected, RT difference .01). Manuscript section "Parameter Overlap and Cross-Task Validity". Slide taken from the SIDIC 2026 deck (slide 11). -->
+
+::: {.notes}
+**Say.** We simulated two tasks and let one parameter correlate across them. When people share the amplitude, the RT difference reflects this: with a parameter correlation around .7 it correlates about .5 across the tasks after correction for reliability. When people share only the drift rate, mean accuracy correlates across the tasks and the RT difference remains at zero. Thus, a weak correlation between two tasks does not show that the tasks share no process.
+:::
+
+## Within one condition, the conflict parameters explain little variance {#bk-within .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.bk-fig style="--w: 630px"}
+![](figures/DMC_SSP_WithinCondition.png){fig-alt="Violin plots of validity over replications for the conflict parameter and the other parameters of both models, separately for congruent trials, incongruent trials and their difference, for RT and accuracy. Within each condition the conflict parameters explain little variance compared to non-decision time, drift and boundary, and their effects have opposite signs in the two conditions; the difference between the conditions isolates them."}
+:::
+
+::: {.src}
+Manuscript, Appendix "Validity Within Conditions" · N = 100, 100 trials per condition, 250 replications
+:::
+
+<!-- src: figures/manuscript/DMC_SSP_WithinCondition.png (scripts/Generate_WithinCondition_Plots.R), copied from the SIDIC 2026 deck. -->
+
+::: {.notes}
+**Say.** This shows that the result is not a necessary consequence of the model. Under the DMC, the amplitude correlates minus .22 with congruent RT and .06 with incongruent RT. Within the congruent or the incongruent condition alone, the conflict parameter explains little variance compared to non-decision time, drift rate and boundary, and its effects have opposite signs in the two conditions. The difference removes what the conditions share and retains what differs between them, at the cost of reliability.
+:::
+
+## Neither model fits every conflict task {#bk-adequacy .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.cards}
+<div>
+<span class="verb">flanker</span>
+<strong>DMC behind SSP and DSTP</strong>
+<p class="test">Evans & Servant, 2020</p>
+</div>
+<div>
+<span class="verb">Simon</span>
+<strong>No model fit the data</strong>
+<p>SSP numerically below the DSTP in flanker data</p>
+<p class="test">Servant et al., 2014</p>
+</div>
+<div>
+<span class="verb">selective influence</span>
+<strong>Amplitude: yes. Spotlight width: open</strong>
+<p>distractor strength changes the amplitude, target strength does not</p>
+<p class="test">Kelber et al., 2026</p>
+</div>
+:::
+
+::: {.table-note}
+The results of the talk hold for the assumptions that the two models share and may not hold for the specifics of either model.
+:::
+
+<!-- src: manuscript section "What Model Adequacy Requires", second and third kind of evidence. Slide taken from the SIDIC 2026 deck. -->
+
+::: {.notes}
+**Say.** The evidence is mixed. On flanker data the DMC fit worse than the spotlight model and the dual-stage model, and no model fit Simon data. In addition, the standard DMC assumes that facilitation and interference are symmetric, which the available data reject. For the amplitude there is evidence for selective influence, and for the spotlight width there is none yet. For this reason I report the results on which the two models agree.
+:::
+
+## A simpler measurement model does not improve validity for the amplitude {#bk-ez .backup}
+<p class="track"><a class="back" href="#/bk-index">↩ index</a></p>
+
+::: {.bk-fig style="--w: 920px"}
+![](figures/DMC_Intermediate_Modeling.png){fig-alt="Bar chart comparing the validity of behavioural performance measures and EZ-diffusion estimates for the parameters of the diffusion model for conflict tasks. EZ boundary, non-decision time and drift track their counterparts; for the amplitude the RT difference has higher validity than any EZ parameter or EZ parameter difference."}
+:::
+
+::: {.src}
+Manuscript, section "Parameter Estimation with Cognitive Measurement Models" · EZ-diffusion: Wagenmakers et al., 2007
+:::
+
+<!-- src: figures/manuscript/DMC_Intermediate_Modeling.png (scripts/Generate_DMC_Plots.R), copied from the SIDIC 2026 deck. Manuscript: "The RT difference has stronger validity for A than any EZ parameter and than the EZ parameter differences between conditions." -->
+
+::: {.notes}
+**Say.** We also fitted the EZ-diffusion model to the simulated data. Its boundary, non-decision time and drift rate correspond to their counterparts in the full model. For the amplitude, the RT difference has a higher validity than any EZ parameter and than the differences between EZ parameters. A measurement model improves measurement for the processes it represents, and the simple diffusion model does not include a conflict process.
+:::

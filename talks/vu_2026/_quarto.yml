@@ -1,0 +1,37 @@
+# Own project file for the VU Amsterdam 2026 colloquium deck (copied from the
+# SIDIC 2026 deck in talks/sidic_2026). Render from this folder:
+#   cd talks/vu_2026 && quarto render
+project:
+  type: default
+  output-dir: _output
+  render:
+    - VU2026_Frischkorn_PerformanceMeasures.qmd
+
+engine: knitr
+
+# Native browser MathML: no MathJax CDN, the deck works without network.
+html-math-method: mathml
+
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    css: fonts.css
+    # One self-contained HTML file (fonts, figures, reveal.js inlined), so the
+    # deck runs from a USB stick on the seminar-room laptop.
+    embed-resources: true
+    slide-number: c/t
+    transition: fade
+    fig-align: center
+    width: 1280
+    height: 720
+    navigation-mode: linear
+    controls: true
+    progress: true
+    title-slide-attributes:
+      data-background-color: "#0028a5"
+    fig-dpi: 150
+
+execute:
+  echo: false
+  warning: false
+  message: false

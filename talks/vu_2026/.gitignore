@@ -1,0 +1,16 @@
+/.quarto/
+/_output/
+**/*.quarto_ipynb
+*.log
+
+# Kept local, not tracked (decision 2026-11-27):
+# fonts: licence unverified; portraits and logos: people photos and institutional logos;
+# data/: CSV copies, regenerate with R/extract_validity_data.R; talk_plan.md: generated from the speaker notes.
+/fonts/
+/figures/collaborators/
+/figures/logos/
+/data/
+/talk_plan.md
+
+# harness state
+/.claude/

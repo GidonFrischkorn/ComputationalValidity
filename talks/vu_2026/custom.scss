@@ -1,0 +1,1986 @@
+/*
+  Theme for the Bern Probevortrag research talk (2026-10-29), deck v2.
+  v2 (2026-10-07): reduced layout. White content slides, no title rule, sources
+  in a quiet per-slide footer (.src), faces bottom-right, blue anchor slides
+  (.anchor) for the title, the folk claim, the AI thesis and the take-home.
+  UZH palette; fonts are self-hosted via fonts.css, so the deck renders offline.
+*/
+
+/*-- scss:defaults --*/
+
+$uzh-blue: #0028a5;
+$uzh-blue-light: #3353b7;
+$uzh-blue-lighter: #a8b8e0;
+$uzh-blue-bg: #eef1f8;
+$uzh-gray: #a3adb7;
+$uzh-gray-dark: #5a6472;
+$uzh-gray-light: #f3f4f7;
+$uzh-white: #ffffff;
+$uzh-accent-orange: #dc6800;
+$uzh-accent-red: #c53030;
+$ink: #1a2340;
+
+$font-family-sans-serif: "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+$font-family-monospace: "Fira Code", "Source Code Pro", "Consolas", monospace;
+$presentation-font-size-root: 34px;
+$presentation-h1-font-size: 1.6em;
+$presentation-h2-font-size: 1.2em;
+$presentation-h3-font-size: 1.0em;
+$presentation-heading-color: $ink;
+
+$body-bg: $uzh-white;
+$body-color: $ink;
+$link-color: $uzh-blue;
+$selection-bg: $uzh-blue-lighter;
+
+$code-color: $uzh-blue;
+$code-bg: $uzh-gray-light;
+$code-block-bg: $uzh-gray-light;
+$code-block-font-size: 0.7em;
+
+/*-- scss:rules --*/
+
+// Every slide spans the full canvas, so .src and .faces can sit at its bottom.
+.reveal .slides > section,
+.reveal .slides > section > section {
+  height: 100%;
+}
+
+// ---------------------------------------------------------------------------
+// Titles: short assertion, no rule; a short accent bar above instead
+// ---------------------------------------------------------------------------
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  color: $ink;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.015em;
+}
+
+.reveal h2 {
+  position: relative;
+  padding-top: 0.5em;
+  margin: 0 0 0.75em 0;
+  line-height: 1.15;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 52px;
+    height: 5px;
+    border-radius: 3px;
+    background: $uzh-blue;
+  }
+}
+
+// Backup slides: a small grey kicker replaces the accent bar
+.reveal .slides section.backup h2::before {
+  content: "Backup";
+  width: auto;
+  height: auto;
+  background: none;
+  top: -0.35em;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $uzh-gray-dark;
+}
+
+// Visually hidden title (anchor slides whose message is the body)
+.reveal .slides section.hide-title > h2 {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// ---------------------------------------------------------------------------
+// Title slide and blue anchor slides
+// ---------------------------------------------------------------------------
+#title-slide {
+  text-align: left;
+  color: $uzh-white;
+
+  h1.title {
+    color: $uzh-white;
+    font-size: 1.85em;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-top: 1.6em;
+    margin-bottom: 0.35em;
+  }
+
+  .subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85em;
+    font-weight: 400;
+    max-width: 30em;
+    line-height: 1.3;
+  }
+
+  .quarto-title-authors {
+    justify-content: flex-start;
+    margin-top: 1.4em;
+  }
+
+  .quarto-title-author {
+    padding-left: 0;
+  }
+
+  .quarto-title-author-name,
+  .quarto-title-affiliation,
+  .date,
+  .author,
+  .institute {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.68em;
+    text-align: left;
+  }
+}
+
+.reveal .slides section.anchor {
+  color: $uzh-white;
+
+  h2 {
+    color: $uzh-white;
+
+    &::before {
+      background: $uzh-accent-orange;
+    }
+  }
+
+  .src {
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+// Slide 2: the folk claim as the slide, large
+.reveal .slides section.anchor.claim-slide h2 {
+  font-size: 2.1em;
+  margin-top: 2.2em; // v6 (2026-10-20): was 3.3em; room for the hypothesis line
+  margin-bottom: 0.6em;
+}
+
+// Slide 2 (v6): the hypothesis line under the claim, plus its small sub-label
+.reveal .anchor.claim-slide .thesis {
+  margin: 0 0 0.15em 0;
+  max-width: 30em;
+}
+
+.reveal .anchor.claim-slide .thesis-sub {
+  font-size: 0.62em;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0 0 1.3em 0;
+}
+
+.reveal .slides section.anchor.takehome-slide h2 {
+  margin-top: 2.4em;
+}
+
+// Thesis sentence on an anchor slide (slide 10)
+.reveal .anchor .thesis {
+  font-size: 1.25em;
+  font-weight: 700;
+  line-height: 1.2;
+  color: $uzh-white;
+  margin: 0.7em 0 0 0;
+  max-width: 24em;
+}
+
+// Take-home: three large sentences
+.reveal .anchor .takehome {
+  margin-top: 0.4em;
+
+  ol {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+
+  li {
+    font-size: 1.2em;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 0.75em;
+    padding-left: 0.2em;
+  }
+
+  li::marker {
+    color: $uzh-accent-orange;
+    font-weight: 700;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Footer line (source, status) and collaborator faces
+// ---------------------------------------------------------------------------
+.reveal .slides section .src {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  max-width: 78%;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  color: $uzh-gray-dark;
+
+  em {
+    font-style: italic;
+  }
+}
+
+// Status label for unpublished work (verbatim labels only)
+.reveal .status {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1.3;
+  color: $uzh-accent-orange;
+  background: #fff4ea;
+  border-radius: 999px;
+  padding: 0.1em 0.75em;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+// Anything unsourced: impossible to miss in rehearsal
+.reveal .needed {
+  color: $uzh-accent-red;
+  font-weight: 700;
+  background-color: #fff0f0;
+  padding: 0 0.2em;
+}
+
+.reveal .slides section .faces {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  display: flex;
+  gap: 12px;
+}
+
+.reveal .face {
+  width: 74px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.15;
+  color: $uzh-gray-dark;
+
+  img {
+    display: block;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 4px auto;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+}
+
+// Thank-you slide: a static row of large faces
+.reveal .slides section .faces.row {
+  position: static;
+  justify-content: flex-start;
+  gap: 26px;
+  margin: 0.2em 0 0.8em 0;
+
+  .face {
+    width: 128px;
+    font-size: 17px;
+    color: $ink;
+  }
+
+  .face img {
+    width: 112px;
+    height: 112px;
+    margin-bottom: 8px;
+  }
+}
+
+// Thank-you slide with three labelled groups: smaller faces, one row each
+.reveal .slides section .people {
+  margin-top: -0.4em;
+
+  .group-label {
+    font-size: 17px;
+    font-weight: 700;
+    color: $uzh-blue;
+    margin: 0 0 4px 0;
+
+    em {
+      font-weight: 700;
+    }
+  }
+
+  .faces.row {
+    gap: 18px;
+    align-items: flex-start;
+    margin: 0 0 12px 0;
+  }
+
+  .face {
+    width: 136px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .face img {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 4px;
+    box-shadow: 0 0 0 1px $uzh-gray-light;
+  }
+
+  .more {
+    font-size: 17px;
+    color: $ink;
+    max-width: 460px;
+    padding: 34px 0 0 6px;
+  }
+}
+
+// Thank-you slide: collaborator rows on the left, speaker photo on the right
+.reveal .slides section .thanks-layout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+
+  .people {
+    flex: 1 1 auto;
+  }
+
+  .self-photo {
+    flex: 0 0 340px;
+    margin-top: 0.4em;
+
+    img {
+      display: block;
+      width: 280px;
+      height: 280px;
+      margin: 0 auto;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px $uzh-gray-light;
+    }
+
+    .questions {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: $uzh-blue;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Short text: labels, chips, stat tiles, cards
+// ---------------------------------------------------------------------------
+
+// Short phrases, no sentences; a small blue dot instead of a bullet
+.reveal .labels {
+  font-size: 0.82em;
+  line-height: 1.3;
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    position: relative;
+    padding-left: 0.9em;
+    margin-bottom: 0.55em;
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.52em;
+    width: 0.32em;
+    height: 0.32em;
+    border-radius: 50%;
+    background: $uzh-blue;
+  }
+
+  p {
+    margin: 0 0 0.5em 0;
+  }
+}
+
+// The one question or conclusion a slide builds to
+.reveal .punch {
+  font-size: 0.95em;
+  font-weight: 700;
+  color: $uzh-blue;
+  line-height: 1.2;
+  margin-top: 0.9em;
+}
+
+// v3, slide 10: the caption under the complex-span tree, one per build stage
+// (grey = the tree that filters on one branch, blue = on both; the plot's colours)
+.reveal p.tree-kind {
+  font-size: 0.72em;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0.5em 0 0 0;
+  max-width: 500px;
+}
+
+// v3.1, slide 15: the comic in two rows (the second on a click), stacked with
+// no gap so the two halves read as one image; widths match, heights follow
+.reveal .meme {
+  margin-top: 0.3em;
+}
+.reveal .meme img {
+  display: block;
+  width: 500px;
+  height: auto;
+  margin: 0 auto;
+  box-shadow: none;
+}
+
+// v3.3, slide 9: the M3's activation sources as pills, constraints on a line below
+.reveal .act-sources {
+  margin-top: 0.15em;
+  text-align: center;
+  .pills { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .pill {
+    font-size: 0.62em;
+    font-weight: 600;
+    padding: 0.2em 0.8em;
+    border-radius: 999px;
+    border: 2px solid;
+    i { font-weight: 700; margin-right: 0.25em; }
+  }
+  .p-b { color: #5a6472; border-color: #a3adb7; background: #f3f4f7; }
+  .p-a { color: #b55400; border-color: $uzh-accent-orange; background: #fdf0e4; }
+  .p-c { color: $uzh-blue; border-color: $uzh-blue; background: #eef1f8; }
+  .p-f { color: #007353; border-color: #009E73; background: #e0f3ed; }
+  .constraints { font-size: 0.58em; color: $uzh-gray-dark; margin-top: 0.45em; }
+}
+
+// v3.3, slide 10: what the orange area is
+.reveal p.region-tag {
+  font-size: 0.6em;
+  font-weight: 600;
+  color: #b55400;
+  margin: 0 0 0.2em 0;
+  text-align: center;
+  .swatch {
+    display: inline-block; width: 1.4em; height: 0.85em; vertical-align: -0.08em;
+    margin-right: 0.45em; border: 2px solid $uzh-accent-orange; border-radius: 3px;
+    background: rgba(220, 104, 0, 0.22);
+  }
+}
+
+// v3.3, slide 16: what each panel compares (grid icon + two lines)
+.reveal .cmp-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.6em;
+  line-height: 1.25;
+  color: $ink;
+  margin: 0 0 0.3em 0.6em;
+  b { color: $uzh-blue; }
+  span { color: $uzh-gray-dark; }
+  svg { flex: 0 0 auto; }
+}
+
+// v3.3, slide 18: SNSF logo for the funding line, UZH logo under the speaker
+.reveal .slides section .people .funding {
+  display: flex; align-items: center; gap: 14px; font-size: 17px; color: $ink;
+  img { height: 40px; margin: 0; box-shadow: none; }
+}
+.reveal .slides section .self-photo img.uzh {
+  width: 210px; height: auto; margin: 18px auto 0 auto; display: block;
+  border-radius: 0; box-shadow: none;
+}
+
+// Small rounded tags (parameters, model families)
+.reveal .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  margin: 0.15em 0 0.55em 0;
+
+  span {
+    font-size: 0.56em;
+    padding: 0.18em 0.75em;
+    border-radius: 999px;
+    background: $uzh-blue-bg;
+    color: $uzh-blue;
+    font-weight: 600;
+  }
+
+  span.muted {
+    background: $uzh-gray-light;
+    color: $uzh-gray-dark;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  // Parameter groups (slides 5 and 6, 2026-10-07). Grey = parameters any
+  // two-choice task has; blue = the two the conflict manipulation adds.
+  // The same pair colours the column labels of the slide 6 heatmap
+  // (dmc_param_colors in R/heatmap.R) -- change both together.
+  span.basic {
+    background: $uzh-gray-light;
+    color: $uzh-gray-dark;
+  }
+}
+
+// Hex logo beside a one-line statement (slide 8)
+.reveal .gen-line {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  margin: 0 0 0.45em 0;
+
+  img {
+    height: 150px;  // 2026-10-14: logo larger (was 112px)
+    margin: 0;
+    flex: none;
+    border: none;
+    box-shadow: none;
+    background: none;
+  }
+
+  div {
+    font-size: 0.8em;  // 2026-10-14: was 0.52em, too small
+    line-height: 1.25;
+    color: $ink;
+  }
+
+  b { color: $uzh-blue; }
+
+  code {
+    font-size: 0.92em;
+    color: $uzh-gray-dark;
+  }
+}
+
+// Caption over a chip row that names the group (slides 5 and 6)
+.reveal .chip-group {
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0.5em 0 0.1em 0;
+
+  &.basic { color: $uzh-gray-dark; }
+  &.control { color: $uzh-blue; }
+}
+
+.reveal .chip-label {
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $uzh-gray-dark;
+  margin: 0.4em 0 0 0;
+}
+
+// Light chips on a blue anchor slide (slide 2)
+.reveal .anchor .verbs {
+  display: flex;
+  gap: 1.1em;
+
+  > div {
+    flex: 1;
+    border-top: 3px solid rgba(255, 255, 255, 0.55);
+    padding-top: 0.4em;
+    font-size: 0.62em;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  strong {
+    display: block;
+    font-size: 1.6em;
+    color: $uzh-white;
+    margin-bottom: 0.1em;
+  }
+}
+
+// Big number + short label (slide 8)
+.reveal .stats {
+  display: flex;
+  gap: 1.6em;
+  margin-top: 0.7em;
+}
+
+.reveal .stat {
+  b {
+    display: block;
+    font-size: 1.45em;
+    line-height: 1;
+    color: $uzh-blue;
+    font-weight: 700;
+  }
+
+  span {
+    font-size: 0.52em;
+    color: $uzh-gray-dark;
+  }
+}
+
+// Three cards with an icon each (slides 13, 14)
+.reveal .cards {
+  display: flex;
+  gap: 1.4em;
+  margin-top: 1.1em;
+
+  > div {
+    flex: 1;
+    border-top: 4px solid $uzh-blue;
+    padding-top: 0.7em;
+    font-size: 0.74em;
+    line-height: 1.3;
+  }
+
+  svg {
+    display: block;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 0.5em;
+  }
+
+  strong {
+    display: block;
+    font-size: 1.32em;
+    line-height: 1.15;
+    color: $ink;
+    margin-bottom: 0.4em;
+  }
+
+  p {
+    margin: 0 0 0.35em 0;
+    color: $uzh-gray-dark;
+  }
+
+  .test {
+    color: $uzh-blue;
+    font-weight: 600;
+  }
+}
+
+// Slide 12: three numbered reasons above the estimator pipeline; a small
+// line drawing (signal, chains) instead of an icon
+.reveal .cards.why {
+  margin-top: 0.2em;
+
+  > div {
+    font-size: 0.7em;
+    padding-top: 0.5em;
+  }
+
+  .step {
+    display: inline-block;
+    width: 1.6em;
+    height: 1.6em;
+    line-height: 1.6em;
+    border-radius: 50%;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9em;
+    background: $uzh-blue-bg;
+    color: $uzh-blue;
+    margin-bottom: 0.35em;
+  }
+
+  strong {
+    font-size: 1.22em;
+    margin-bottom: 0.3em;
+  }
+
+  svg {
+    width: 100%;
+    max-width: 230px;
+    height: 46px;
+    margin: 0.15em 0 0.35em 0;
+  }
+
+  .eq {
+    color: $uzh-blue;
+    font-weight: 600;
+    font-size: 1.05em;
+    line-height: 1.25;
+  }
+}
+
+// Two-label legend for a figure (slide 9)
+.reveal .keyed {
+  font-size: 0.8em;
+  line-height: 1.25;
+
+  p {
+    margin: 0 0 0.8em 0;
+  }
+
+  b {
+    color: $uzh-blue;
+  }
+
+  .down {
+    color: $uzh-accent-orange;
+  }
+}
+
+// Slide 9: paradigm top left with the findings under it, results right
+.reveal .columns.paradigm-results {
+  align-items: flex-start;
+  margin-top: -0.3em;
+
+  img.paradigm {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0.2em 0 0.9em 0;
+  }
+
+  .keyed-row {
+    display: flex;
+    gap: 2.2em;
+
+    p { margin: 0 0 0.6em 0; }
+  }
+}
+
+// Short verbatim excerpt under a diagram (slide 4)
+.reveal .excerpt {
+  font-size: 0.78em;
+  font-style: italic;
+  color: $uzh-gray-dark;
+  text-align: center;
+  max-width: 26em;
+  margin: 0.6em auto 0 auto;
+  line-height: 1.3;
+}
+
+// ---------------------------------------------------------------------------
+// Figures, code, layout
+// ---------------------------------------------------------------------------
+
+// Captions stay in the source (labels + fig-cap) but not on the slide; the
+// essential part of each caption sits in the .src footer.
+.reveal figcaption,
+.reveal .quarto-float-caption,
+.reveal .figure-caption,
+.reveal p.caption {
+  display: none !important;
+}
+
+.reveal .quarto-figure {
+  margin: 0;
+}
+
+.columns {
+  display: flex;
+  gap: 2em;
+}
+
+.column {
+  flex: 1;
+}
+
+.reveal .columns.vcenter {
+  align-items: center;
+}
+
+.reveal pre {
+  border-radius: 10px;
+  box-shadow: none;
+  font-size: 0.66em;
+}
+
+.reveal pre code {
+  padding: 0.9em 1.1em;
+  line-height: 1.55;
+  background: $uzh-gray-light;
+}
+
+.reveal code.sourceCode.r {
+  font-family: $font-family-monospace;
+}
+
+.reveal div.sourceCode {
+  border: none;
+  background: transparent;
+}
+
+// Section divider (backup)
+.reveal .slide.section-divider {
+  h1 {
+    color: $uzh-white;
+  }
+}
+
+// Tables (backup)
+.reveal table {
+  border-collapse: collapse;
+  font-size: 0.66em;
+  margin: 0.5em auto;
+}
+
+.reveal table th {
+  color: $ink;
+  border-bottom: 2px solid $ink;
+  padding: 0.45em 0.8em;
+  font-weight: 700;
+}
+
+.reveal table td {
+  padding: 0.4em 0.8em;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.reveal .speaker-notes {
+  font-family: $font-family-sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.reveal .slide-number {
+  background: transparent;
+  color: $uzh-gray;
+  font-size: 13px;
+}
+
+.reveal .progress {
+  color: $uzh-blue;
+}
+
+// Vertical spacing helper for the backup text slides
+.reveal .lead {
+  font-size: 0.78em;
+}
+
+// Slide 8 (2026-10-14): the three bmm calls build one by one; keep the blocks
+// tight so the stack fits above the footer.
+.reveal .code-steps div.sourceCode,
+.reveal .code-steps pre {
+  margin-top: 0.12em !important;
+  margin-bottom: 0.12em !important;
+}
+
+// Slide 8 (2026-10-14): the three properties of the formula, as a muted
+// line under the logo text (was a chip row that overflowed the slide).
+.reveal .gen-line .sub {
+  display: block;
+  margin-top: 0.4em;
+  font-size: 0.62em;
+  font-style: italic;
+  color: $uzh-gray-dark;
+}
+
+// Slide 9 (2026-10-14): results panels side by side across the slide width;
+// faces move to the empty top right so the panels can use the full width.
+.reveal .columns.li-results {
+  margin-top: 0.1em;
+  gap: 0.6em;
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    margin: 0;
+  }
+}
+
+.reveal .slides section .faces.top {
+  top: 0;
+  bottom: auto;
+}
+
+
+// Slide 7 (2026-10-14): task illustration from the paper, top of the right
+// column, on screen from the start.
+.reveal img.task-illu {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 0.5em 0;
+}
+
+// Slide 12 (2026-10-14): schematic DDM left, the three reasons stacked right.
+.reveal .columns.ddm-why {
+  align-items: center;
+  margin-top: -0.2em;
+}
+
+.reveal .cards.why.stack {
+  flex-direction: column;
+  gap: 0.35em;
+  margin-top: 0;
+
+  > div {
+    padding-top: 0.35em;
+    font-size: 0.66em;
+  }
+
+  strong { margin-bottom: 0.15em; }
+
+  .step {
+    margin: 0 0.3em 0 0;
+    vertical-align: 0.1em;
+  }
+
+  .eq { color: $uzh-blue; font-weight: 600; }
+}
+
+// Slide 13 (2026-10-14): the three aims as bullets, one per click.
+.reveal .aims ul {
+  margin: 0.1em 0 0 0;
+  font-size: 0.72em;
+  line-height: 1.25;
+  color: $uzh-blue;
+  font-weight: 600;
+  // v6.1 (2026-10-20, Gidon): same marker and indent as .labels above, scaled
+  // from its 0.82em to this list's 0.72em (0.9 * 0.82 / 0.72 = 1.025)
+  list-style: none;
+  padding: 0;
+
+  li {
+    position: relative;
+    padding-left: 1.025em;
+    margin-bottom: 0.25em;
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 0.364em;
+    height: 0.364em;
+    border-radius: 50%;
+    background: $uzh-blue;
+  }
+}
+
+// Slide 3 (2026-10-19): sub-points under a label, one per click
+.reveal .labels ul.sub {
+  margin: 0.3em 0 0 0;
+  font-size: 0.9em;
+
+  li { margin-bottom: 0.3em; }
+
+  li::before {
+    background: transparent;
+    border: 2px solid $uzh-blue;
+    width: 0.28em;
+    height: 0.28em;
+  }
+}
+
+// Slide 7 (2026-10-19): conditions + matrix left, labels / bars / punch right
+.reveal .columns.antisacc {
+  .labels { font-size: 0.72em; }
+  .labels li { margin-bottom: 0.35em; }
+  .punch { font-size: 0.8em; margin-top: 0.4em; }
+
+  // reveal caps stacked images at 95% of a height the stack takes from them;
+  // the conditions figure sets its own size
+  .column:first-child .r-stack img { max-height: none; max-width: none; width: 720px; height: auto; }
+}
+
+// v4 (2026-10-19): slide 10 stacks the three-row ML heatmap under the two
+// training pipelines; reveal caps stacked images below out-width, so size them here.
+.reveal .pred-stack .r-stack img { max-height: none; max-width: none; width: 860px; height: auto; }
+.reveal .pred-stack .r-stack { margin-top: 0.2em; }
+.reveal .ddm-labels { margin: 0.2em auto 0 auto; width: 86%; }
+.reveal .anchor .ai-def { color: rgba(255,255,255,0.85); font-size: 0.6em; margin: 0.1em 0 0 0; }
+// v4 slide 8: the tutorial figure ignores the markdown width attribute (a stylesheet rule
+// sizes images); fix the display width here so the two labels clear the footer.
+.reveal .slides section .ddm-fig img { width: 600px !important; max-width: none !important; max-height: none !important; height: auto !important; margin: 0 auto; display: block; }
+.reveal .slides section .ddm-fig p { margin: 0; }
+// v4.1 backup "A prediction depends on the model": size the full grid so it clears the footer.
+.reveal .slides section .grid-fig img { width: 700px !important; max-width: none !important; max-height: none !important; height: auto !important; margin: 0 auto; display: block; }
+.reveal .slides section .grid-fig p { margin: 0; }
+
+// v5 (2026-10-20, D26): the question · develop · evaluate · apply track, top
+// left beside the accent bar on slides 3-13; the active word(s) in blue, the
+// rest grey. Same spot and type as the "Backup" kicker. Backups get no track.
+.reveal .slides section .track {
+  position: absolute;
+  top: -6px;
+  left: 66px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $uzh-gray;
+  line-height: 1;
+
+  span.on { color: $uzh-blue; }
+  span + span::before { content: " · "; color: $uzh-gray; font-weight: 400; }
+}
+
+.reveal .slides section.anchor .track {
+  color: rgba(255, 255, 255, 0.5);
+
+  span.on { color: $uzh-white; }
+  span + span::before { color: rgba(255, 255, 255, 0.5); }
+}
+
+// v5: verb kicker above a card title (slide 13: develop / apply)
+.reveal .cards .verb {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $uzh-blue;
+  margin-bottom: 0.3em;
+}
+
+// ---------------------------------------------------------------------------
+// v8 backups (2026-10-21)
+// ---------------------------------------------------------------------------
+// The track sits right of the grey "Backup" kicker; "↩ index" closes the line.
+.reveal .slides section.backup .track {
+  left: 100px;
+
+  a.back {
+    margin-left: 1.8em;
+    color: $uzh-gray-dark;
+    text-decoration: none;
+    letter-spacing: 0.06em;
+  }
+}
+
+// The Backup divider is the map: four groups, one link per slide.
+.reveal .slide.section-divider .backup-index {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6em 2.4em;
+  margin-top: 0.6em;
+  text-align: left;
+  font-size: 0.6em;
+  line-height: 1.3;
+
+  .verb {
+    margin: 0 0 0.3em 0;
+    font-size: 0.72em;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li { margin: 0 0 0.25em 0; }
+
+  a {
+    color: $uzh-white;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  }
+}
+
+// Numbered ladder in a .labels block (bk-checkmodel)
+.reveal .labels ol {
+  margin: 0 0 0.6em 1.1em;
+  padding: 0;
+
+  li { margin-bottom: 0.45em; }
+  li::before { content: none; }
+}
+
+// bk-m3mpt: two frameworks, one set of predictions
+.reveal .equiv {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35em;
+  padding-right: 1.4em;
+  font-size: 0.72em;
+  text-align: center;
+
+  .box {
+    width: 100%;
+    border: 2px solid $uzh-blue;
+    border-radius: 8px;
+    padding: 0.45em 0.6em;
+    line-height: 1.25;
+
+    b { color: $ink; }
+    span { color: $uzh-gray-dark; font-size: 0.85em; }
+  }
+
+  .eq {
+    font-size: 1.5em;
+    line-height: 1.1;
+    color: $uzh-accent-orange;
+
+    span {
+      display: block;
+      font-size: 0.5em;
+      color: $uzh-gray-dark;
+    }
+  }
+}
+
+// bk-tutorials: one row per model family
+.reveal .tutorials table {
+  font-size: 0.74em;
+  margin-top: 0.8em;
+  width: 100%;
+
+  td:first-child { color: $uzh-gray-dark; }
+  td:nth-child(2) { font-weight: 600; color: $uzh-blue; }
+}
+
+.reveal .lead.tutorial-line,
+.reveal .lead.pipeline-note {
+  font-size: 0.6em;
+  color: $uzh-gray-dark;
+  text-align: center;
+  margin-top: 0.8em;
+}
+
+// bk-mldesign: the simulation as a pipeline of five boxes
+.reveal .pipeline {
+  display: flex;
+  gap: 1.3em;
+  margin-top: 1.4em;
+  font-size: 0.66em;
+  line-height: 1.3;
+
+  > div {
+    flex: 1;
+    position: relative;
+    border-top: 4px solid $uzh-blue;
+    padding-top: 0.6em;
+  }
+
+  > div + div::before {
+    content: "→";
+    position: absolute;
+    left: -1.05em;
+    top: 0.55em;
+    color: $uzh-gray;
+  }
+
+  > div.hl { border-top-color: $uzh-accent-orange; }
+
+  b {
+    display: block;
+    font-size: 1.15em;
+    color: $ink;
+    margin-bottom: 0.3em;
+  }
+
+  span { color: $uzh-gray-dark; }
+}
+
+// bk-beyondrt: the status pill sits at the foot of its card
+.reveal .cards .status {
+  margin-top: 0.4em;
+}
+
+// bk-mldesign: the answer the construction lets us check
+.reveal .pipeline-result {
+  margin-top: 1.3em;
+  text-align: center;
+  font-size: 0.8em;
+  color: $ink;
+
+  b { color: $uzh-blue; }
+  b.o { color: $uzh-accent-orange; }
+}
+
+// bk-checkmodel: the circle against the generative model
+.reveal .cards.compare {
+  margin-top: 0.6em;
+
+  > div { font-size: 0.78em; }
+  > div.loop { border-top-color: $uzh-accent-red; }
+  > div.loop .verb { color: $uzh-accent-red; }
+}
+
+// Thank-you slide (2026-10-21): initials in a photo slot when no photo exists
+// (Luca Läubin). Same size and position as the round photos in the row.
+.reveal .face .initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 4px auto;
+  border-radius: 50%;
+  background: $uzh-blue-bg;
+  color: $uzh-blue;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+
+.reveal .slides section .faces.row .face .initials {
+  width: 112px;
+  height: 112px;
+  margin-bottom: 8px;
+  font-size: 38px;
+}
+
+// ===========================================================================
+// Psychonomics 2026 deck additions (2026-10-23). The rules above are the Bern
+// research talk's; the deck reuses .anchor, .claim-slide, .takehome, .labels,
+// .punch, .chips, .chip-label, .src, .status, .faces, .thanks-layout, .backup,
+// .backup-index and .columns.vcenter unchanged.
+// ===========================================================================
+
+// Slide 2: the two pictures of memory, side by side on the blue anchor
+.reveal .anchor .two-pictures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5em;
+  margin: 0.6em auto 0 auto;
+  width: 88%;
+  font-size: 0.62em;
+  color: rgba(255, 255, 255, 0.92);
+  text-align: center;
+
+  .pic { line-height: 1.25; }
+  .pic b { display: block; font-size: 1.15em; margin-bottom: 0.2em; color: $uzh-white; }
+  .pic span { color: rgba(255, 255, 255, 0.75); }
+  svg { display: block; margin: 0 auto 0.4em auto; }
+}
+
+// Slide 6: processing stages next to activation sources, row by row
+.reveal .parallel {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.3em 0.5em;
+  align-items: center;
+  text-align: center;
+  font-size: 0.66em;
+  line-height: 1.2;
+
+  .head { font-weight: 700; color: $uzh-blue; padding-bottom: 0.1em; }
+  .cell {
+    border: 2px solid $uzh-blue;
+    border-radius: 8px;
+    padding: 0.4em 0.5em;
+    color: $ink;
+    b { display: block; }
+    span { color: $uzh-gray-dark; font-size: 0.85em; }
+  }
+  .cell.d1 { background: #d7deef; }
+  .cell.d2 { background: #e9edf7; }
+  .cell.d3 { background: #f6f7fb; }
+  .mid { color: $uzh-accent-orange; font-weight: 600; font-size: 0.8em; line-height: 1.15; }
+}
+
+// Slide 7: the three choice rules, one chip each with a one-line gloss
+.reveal .rules {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1em;
+  margin: 0 auto 0.3em auto;
+  width: 92%;
+  font-size: 0.58em;
+  text-align: center;
+
+  .rule {
+    border-top: 4px solid $uzh-accent-orange;
+    padding-top: 0.35em;
+    line-height: 1.25;
+    b { display: block; color: $ink; font-size: 1.1em; }
+    span { color: $uzh-gray-dark; }
+  }
+  .rule.gauss { border-top-color: $uzh-accent-red; }
+}
+
+// Slide 12: the composition grid and the design facts
+.reveal .design-grid {
+  border-collapse: separate;
+  border-spacing: 0.3em;
+  font-size: 0.7em;
+  margin: 0 auto;
+
+  th { border: none; color: $uzh-gray-dark; font-weight: 600; padding: 0.15em 0.4em; }
+  th.axis { color: $ink; font-weight: 700; }
+  td {
+    border: none;
+    background: $uzh-blue-bg;
+    border-radius: 6px;
+    padding: 0.25em 0.55em;
+    text-align: center;
+    color: $uzh-blue;
+    font-weight: 600;
+    min-width: 2.4em;
+  }
+}
+
+.reveal .facts {
+  list-style: none;
+  margin: 0.4em 0 0 0;
+  padding: 0;
+  font-size: 0.7em;
+  line-height: 1.4;
+  li { margin: 0 0 0.3em 0; color: $ink; }
+  li b { color: $uzh-blue; }
+}
+
+// Slide 2 / 9: a one-line sub-claim on an anchor slide
+.reveal .anchor .sub-claim {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.7em;
+  margin-top: 0.4em;
+}
+
+// ===========================================================================
+// Deck v2 (2026-10-24): builds, the choice-rule slide, the bmm thank-you row
+// ===========================================================================
+
+// Stacked figure stages (.r-stack.build): every stage is drawn at the same
+// size, so the images swap in place; --w on the stack sets the shown width.
+.reveal .r-stack.build { width: 100%; }
+.reveal .r-stack.build > * { width: 100%; margin: 0; }
+.reveal .r-stack.build .quarto-figure,
+.reveal .r-stack.build figure,
+.reveal .r-stack.build p { margin: 0; }
+.reveal .r-stack.build img {
+  width: var(--w, 100%);
+  max-width: 100%;
+  max-height: none;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+// Coloured keywords in .labels (slides 5, 11 and 13), matching the figure series
+.reveal .labels b.c-blue { color: $uzh-blue; }
+.reveal .labels b.c-orange { color: $uzh-accent-orange; }
+.reveal .labels b.c-red { color: $uzh-accent-red; }
+.reveal .labels b.c-grey { color: $uzh-gray-dark; }
+
+// Slide 7: share rule (Luce) vs noisy winner (Thurstone)
+.reveal .columns.kinds { gap: 1.2em; margin-top: -0.3em; }
+.reveal .kind {
+  font-size: 0.64em;
+  line-height: 1.2;
+  margin: 0 0 0.1em 0;
+  text-align: center;
+
+  b { color: $uzh-accent-orange; font-size: 1.15em; }
+  .who { color: $uzh-gray-dark; font-size: 0.85em; margin-left: 0.35em; }
+  .gloss { color: $ink; font-size: 0.85em; }
+}
+.reveal .kind.noisy b { color: $uzh-accent-red; }
+.reveal .rules.rulemap { margin-top: 0.35em; font-size: 0.52em; }
+.reveal .rules.compact { font-size: 0.5em; margin-bottom: 0.1em; }
+
+// Slide 17: the conceptual collaborator's role, and the bmm row
+.reveal .slides section .people .faces.row .role {
+  font-size: 15px;
+  line-height: 1.3;
+  color: $uzh-gray-dark;
+  align-self: center;
+  margin-left: 4px;
+}
+
+.reveal .slides section .people .bmm-row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 0 0 10px 0;
+
+  img.hex {
+    width: 96px;
+    height: auto;
+    margin: 0;
+    flex: none;
+    border: none;
+    box-shadow: none;
+    background: none;
+  }
+
+  .faces.row { margin: 0; }
+
+  .calls {
+    flex: 1 1 auto;
+    font-size: 16px;
+    line-height: 1.45;
+    color: $ink;
+
+    .indent { padding-left: 1.2em; }
+
+    code {
+      font-size: 0.95em;
+      color: $uzh-blue;
+      background: $uzh-gray-light;
+      padding: 0 0.3em;
+      border-radius: 4px;
+    }
+
+    .muted { color: $uzh-gray-dark; font-size: 0.9em; margin-top: 2px; }
+  }
+}
+
+.reveal .slides section .people .more { padding-top: 4px; }
+
+// ===========================================================================
+// v3.4 (2026-11-01): the backups in the main deck's language. New selectors
+// only, so the main slides render as before.
+// ===========================================================================
+
+// A static backup figure at a set width (--w), sized like the main figures
+.reveal .bk-fig { width: 100%; }
+.reveal .bk-fig .quarto-figure,
+.reveal .bk-fig figure,
+.reveal .bk-fig p { margin: 0; }
+.reveal .bk-fig img {
+  width: var(--w, 100%);
+  max-width: 100%;
+  max-height: none;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+// bk-bijection: slide 9's tagged formula box, in HTML, two side by side
+.reveal .formula-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin: 1.1em 0 0.5em 0;
+}
+.reveal .formula-box {
+  position: relative;
+  border: 1.5px solid $uzh-blue;
+  border-radius: 10px;
+  background: #f6f7fb;
+  padding: 0.75em 0.6em 0.35em 0.6em;
+  text-align: center;
+  font-size: 0.92em;
+
+  .tag {
+    position: absolute;
+    top: -14px;
+    left: 18px;
+    background: $uzh-blue;
+    color: $uzh-white;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 24px;
+    border-radius: 13px;
+    padding: 1px 16px;
+  }
+  p { margin: 0; }
+}
+.reveal .act-sources {
+  .pills + .pills { margin-top: 0.4em; }
+  .p-n { color: $uzh-gray-dark; border-color: $uzh-gray; background: $uzh-white; }
+  .check { font-size: 0.58em; color: $uzh-blue; font-weight: 600; margin-top: 0.3em; }
+}
+
+// bk-vwm: three model boxes in a chain, the relation between neighbours
+.reveal .vwm-chain {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5em;
+  margin: 2em 0 1.2em 0;
+  font-size: 0.72em;
+  line-height: 1.2;
+  text-align: center;
+
+  .box {
+    border: 2px solid $uzh-blue;
+    border-radius: 8px;
+    background: $uzh-blue-bg;
+    padding: 0.85em 0.5em 0.55em 0.5em;
+    color: $ink;
+    position: relative;
+    b { display: block; font-size: 1.05em; }
+    span.sub { color: $uzh-gray-dark; font-size: 0.85em; }
+  }
+  .box.graded { border-color: $uzh-accent-orange; background: #fdf0e4; }
+  .kind {
+    position: absolute;
+    top: -0.8em;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 0.68em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: $uzh-white;
+    background: $uzh-blue;
+    border-radius: 999px;
+    padding: 0.08em 0.9em;
+  }
+  .box.graded .kind { background: $uzh-accent-orange; }
+  .rel { font-weight: 700; font-size: 0.82em; line-height: 1.15; color: $uzh-blue; }
+  .rel.no { color: $uzh-accent-red; }
+}
+
+// ===========================================================================
+// v4 (2026-11-02, after the practice talk): slide 6's translation diagram, the
+// task slide's 3 x 4 response matrix, the grid-cell highlights of slide 12.
+// New selectors only.
+// ===========================================================================
+
+// Slide 6: both graded sources feed both tree numbers (words, no symbols)
+.reveal .translate {
+  display: grid;
+  grid-template-columns: auto 64px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 6px;
+  row-gap: 0.45em;
+  align-items: center;
+  margin-top: 0.55em;
+  font-size: 0.6em;
+  line-height: 1.2;
+  text-align: left;
+
+  // "source", not "src": .src is the retired footer class (absolutely positioned)
+  .source {
+    border: 2px solid;
+    border-radius: 8px;
+    padding: 0.3em 0.6em;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    color: $ink;
+    font-size: 1em;
+  }
+  .source.a { border-color: $uzh-accent-orange; background: #fdf0e4; color: #b55400; }
+  .source.c { border-color: $uzh-blue; background: #eef1f8; color: $uzh-blue; }
+  .arrows { grid-row: 1 / span 2; grid-column: 2; }
+  .num {
+    border-left: 4px solid $uzh-blue;
+    padding-left: 0.6em;
+    color: $ink;
+    b { color: $uzh-blue; }
+  }
+  .num.pm { border-left-color: $uzh-accent-orange; b { color: #b55400; } }
+}
+.reveal p.translate-line {
+  font-size: 0.72em;
+  font-weight: 700;
+  color: $uzh-blue;
+  line-height: 1.2;
+  margin: 0.55em 0 0 0;
+}
+.reveal .parallel .head.mid-head { color: $uzh-accent-orange; font-size: 0.85em; }
+
+// v4.1, slide 6: four word equations in place of the arrow diagram. Tree
+// numbers are chips in the tree's light blue (as .parallel .cell.d1), the
+// activations coloured text in their slide-5 colours, so each line shows
+// both colours on its right-hand side.
+.reveal .compose {
+  margin-top: 0.5em;
+  font-size: 0.58em;
+  line-height: 1.3;
+  text-align: left;
+  color: $ink;
+  .chead {
+    font-weight: 700;
+    color: $uzh-gray-dark;
+    font-size: 0.85em;
+    margin: 0.45em 0 0.15em 0;
+  }
+  .chead:first-child { margin-top: 0; }
+  .line {
+    padding-left: 0.55em;
+    border-left: 4px solid #dde1e6;
+    margin-bottom: 0.22em;
+  }
+  .t { background: #d7deef; border: 1.5px solid $uzh-blue; border-radius: 5px; padding: 0 0.3em; color: $ink; font-weight: 700; white-space: nowrap; }
+  .a { color: #b55400; font-weight: 700; white-space: nowrap; }
+  .c { color: $uzh-blue; font-weight: 700; white-space: nowrap; }
+  .gloss { color: $uzh-gray-dark; font-weight: 400; font-size: 0.9em; }
+}
+
+// v4.1, slides 14 and bk-errors: a dot/bar key under the cells figure in
+// place of the label list
+.reveal .viz-legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.2em;
+  font-size: 0.6em;
+  color: $ink;
+  margin-top: 0.15em;
+  .key { display: inline-flex; align-items: center; gap: 0.45em; }
+  svg { flex: 0 0 auto; }
+}
+
+// Slide 12: grid cells that light up with a click (reveal custom fragments
+// are not hidden before their click, so the grid is always complete)
+.reveal .design-grid td.fragment.custom {
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+}
+.reveal .design-grid td.fragment.custom.visible {
+  background: $uzh-blue;
+  color: $uzh-white;
+  box-shadow: 0 0 0 2px $uzh-blue;
+}
+// Slide 11: the two example cells of the grid, outlined
+.reveal .design-grid td.ex {
+  box-shadow: inset 0 0 0 3px $uzh-accent-orange;
+  color: #b55400;
+  background: #fdf0e4;
+}
+.reveal .design-grid.small { font-size: 0.56em; border-spacing: 0.25em; }
+.reveal .columns.design-pred { gap: 0.6em; }
+.reveal .grid-caption {
+  font-size: 0.58em;
+  color: $uzh-gray-dark;
+  text-align: center;
+  margin: 0.3em 0 0 0;
+  line-height: 1.25;
+  b { color: $uzh-blue; }
+}
+.reveal .grid-caption.inv { color: $uzh-blue; font-weight: 700; margin-top: 0.5em; }
+
+// ===========================================================================
+// SIDIC 2026 deck (2026-11-14). New selectors only; everything above is the
+// Psychonomics 2026 theme unchanged.
+// ===========================================================================
+
+// Slide 7: one model per column, a caption above each schematic
+.reveal .model-pair {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 1.6em;
+  align-items: start;
+  margin-top: 0.2em;
+
+  .chip-label { margin: 0 0 0.3em 0; }
+  img { display: block; margin: 0 auto; max-height: none; }
+  .ssp img { margin-top: 46px; }
+}
+.reveal .evidence-row {
+  display: flex;
+  gap: 0.6em;
+  justify-content: center;
+  margin-top: 0.5em;
+}
+
+// Slides 9 and 11: a small caption line above each stacked figure
+.reveal .fig-head {
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $uzh-gray-dark;
+  margin: 0.2em 0 0 0;
+  text-align: center;
+}
+.reveal .rows-2 img { display: block; margin: 0 auto; max-height: none; }
+
+// Slide 9: the within-condition line under the two rows
+.reveal .within-line {
+  font-size: 0.62em;
+  color: $ink;
+  text-align: center;
+  margin: 0.5em 0 0 0;
+
+  b { color: $uzh-blue; }
+  span { color: $uzh-gray-dark; }
+}
+
+// Slide 11: two panels side by side, two conclusions below
+.reveal .two-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2em;
+
+  img { display: block; margin: 0 auto; max-height: none; }
+}
+.reveal .conclusions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2em;
+  font-size: 0.64em;
+  font-weight: 700;
+  color: $uzh-blue;
+  text-align: center;
+  line-height: 1.2;
+  margin-top: 0.2em;
+}
+
+// Slide 12: the left card is the logic the talk leaves behind, in grey
+.reveal .cards.compare > div.old { border-top-color: $uzh-gray; }
+.reveal .cards.compare > div.old .verb { color: $uzh-gray-dark; }
+
+// Thank-you slide: QR code with the preprint and code links
+.reveal .slides section .people .qr-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 14px 0;
+
+  img { width: 132px; height: 132px; margin: 0; box-shadow: none; border-radius: 0; }
+  div { font-size: 17px; line-height: 1.45; color: $ink; }
+  .muted { color: $uzh-gray-dark; }
+}
+
+// Backups: two cards of plain text, and a compact table note
+.reveal .backup .cards > div { font-size: 0.7em; }
+.reveal .table-note {
+  font-size: 0.56em;
+  color: $uzh-gray-dark;
+  max-width: 44em;
+  margin: 0.4em auto 0 auto;
+  text-align: center;
+  line-height: 1.35;
+}
+
+// Title slide with three authors: one row, no wrapping inside a name or an
+// affiliation; the venue (the YAML `date`) on its own line below.
+#title-slide .quarto-title-authors { flex-wrap: nowrap; gap: 2.4em; }
+#title-slide .quarto-title-author { flex: 0 0 auto; white-space: nowrap; }
+#title-slide .date { margin-top: 1.1em; color: rgba(255, 255, 255, 0.7); }
+
+// Chips never break inside a label
+.reveal .chips span { white-space: nowrap; }
+
+// Backup "Mutual information": three equal stat tiles with readable labels
+.reveal .backup .stats { margin-top: 1.2em; }
+.reveal .backup .stats .stat { flex: 1; }
+.reveal .backup .stats .stat span { display: block; font-size: 0.6em; line-height: 1.3; margin-top: 0.4em; }
+
+// ===========================================================================
+// VU Amsterdam 2026 deck (2026-12-03). New selectors only; everything above is
+// the SIDIC 2026 theme unchanged.
+// ===========================================================================
+
+// Part dividers: a blue claim slide with the collaborators and the source
+.reveal .anchor.claim-slide .part-label {
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0 0 0.6em 0;
+}
+
+// The analysis model built term by term: one row per process, in the colour
+// of that process (--c), with the conditions that switch the term on.
+.reveal .eq-build {
+  width: 1060px;
+  margin: 0.5em auto 0 auto;
+  font-size: 0.74em;
+  line-height: 1.2;
+
+  .eq-head,
+  .eq-row {
+    display: grid;
+    grid-template-columns: 44px 1fr 400px;
+    align-items: center;
+    column-gap: 14px;
+  }
+  .eq-head {
+    font-size: 0.72em;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $uzh-gray-dark;
+    margin-bottom: 0.35em;
+    span:first-child { grid-column: 1 / 3; }
+  }
+  .eq-row {
+    padding: 0.26em 0;
+    border-top: 1px solid #e2e8f0;
+  }
+  .op {
+    font-weight: 700;
+    font-size: 1.15em;
+    text-align: center;
+    color: var(--c, #{$ink});
+  }
+  .term {
+    font-weight: 700;
+    color: var(--c, #{$ink});
+    sup { font-size: 0.62em; font-weight: 600; }
+    small { font-weight: 400; font-size: 0.74em; color: $uzh-gray-dark; margin-left: 0.5em; }
+  }
+  .on {
+    font-size: 0.8em;
+    color: $ink;
+    border-left: 6px solid var(--c, #{$ink});
+    padding-left: 12px;
+  }
+}
+.reveal .eq-levels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2em;
+  width: 1060px;
+  margin: 0.55em auto 0 auto;
+  font-size: 0.62em;
+  text-align: center;
+  line-height: 1.25;
+
+  div { background: $uzh-blue-bg; border-radius: 10px; padding: 0.45em 0.6em; }
+  b { color: $uzh-blue; display: block; }
+}
+
+// "One score, two questions": two question cards and the roadmap line below
+.reveal .cards.questions-pair > div strong { font-size: 1.12em; }
+.reveal .roadmap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2em;
+  margin-top: 0.9em;
+  font-size: 0.6em;
+  text-align: center;
+  line-height: 1.3;
+  color: $ink;
+
+  b { color: $uzh-blue; display: block; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.82em; }
+}
+
+// Formula boxes with MathML (slide "validity = sensitivity x spread")
+.reveal .formula-pair.tight { margin: 0.9em 0 0.3em 0; }
+.reveal .formula-pair.tight .formula-box { font-size: 0.74em; padding: 0.8em 0.5em 0.5em 0.5em; }
+
+// Three questions for any score: a numbered ladder with room to breathe
+.reveal .three-questions {
+  width: 900px;
+  margin: 1.2em auto 0 auto;
+  font-size: 0.92em;
+  line-height: 1.3;
+
+  div { border-left: 8px solid $uzh-blue; padding: 0.3em 0 0.3em 0.8em; margin-bottom: 0.9em; }
+  b { color: $uzh-blue; }
+  span { display: block; font-size: 0.66em; color: $uzh-gray-dark; }
+}
+
+// v2 (2026-12-03): on the part dividers the part label sits above the title,
+// and the collaborators are portraits bottom right (as in the Bern talk),
+// with white labels on the blue background.
+.reveal .slides section.anchor.claim-slide .part-label {
+  position: absolute;
+  top: 128px;
+  left: 0;
+  margin: 0;
+  font-size: 0.56em;
+}
+
+.reveal .slides section.anchor .faces {
+  bottom: 30px;
+  gap: 22px;
+}
+
+.reveal .slides section.anchor .face {
+  width: 104px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.92);
+
+  img {
+    width: 78px;
+    height: 78px;
+    margin-bottom: 7px;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+  }
+}
+
+// Backup tables with ten rows: tighter rows so the table and its note fit.
+.reveal .dense-table table { font-size: 0.58em; margin: 0.2em auto; }
+.reveal .dense-table table th { padding: 0.3em 0.8em; }
+.reveal .dense-table table td { padding: 0.22em 0.8em; }
+
+// ---------------------------------------------------------------------------
+// v3.2 (2026-12-10)
+// ---------------------------------------------------------------------------
+// Slide 10: the binomial model above the term-by-term equation (as on slide 15)
+.reveal .formula-box.eq-model {
+  width: 1060px;
+  margin: 0.85em auto 0.6em auto;
+  font-size: 0.66em;
+  padding: 1em 0.6em 0.45em 0.6em;
+}
+.reveal .eq-build .eq-head .sym { text-transform: none; letter-spacing: 0; font-size: 1.15em; }
+
+// Slide 28: the common logic as a flow of three boxes with arrows; each
+// example fills one row below the boxes. Cells are placed explicitly on the grid.
+.reveal .flow {
+  display: grid;
+  grid-template-columns: 150px 1fr 46px 1fr 46px 1fr;
+  column-gap: 12px;
+  row-gap: 20px;
+  align-items: stretch;
+  margin-top: 1.5em;
+  line-height: 1.25;
+
+  .step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 96px;
+    padding: 0.4em 0.7em;
+    border-radius: 12px;
+    background: $uzh-blue;
+    color: $uzh-white;
+    font-size: 0.74em;
+    font-weight: 700;
+  }
+  .arrow {
+    align-self: center;
+    text-align: center;
+    font-size: 1.5em;
+    font-weight: 700;
+    color: $uzh-blue;
+  }
+  .cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: 118px;
+    background: $uzh-blue-bg;
+    border-radius: 10px;
+    padding: 0.6em 0.8em;
+    font-size: 0.62em;
+    color: $ink;
+    span { display: block; }
+  }
+  .row-label {
+    align-self: center;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $uzh-blue;
+  }
+}
+
+// Slide 29: take-home with the question that belongs to each line
+.reveal .slides section.anchor.takehome-slide:has(.with-questions) h2 { margin-top: 1.1em; }
+.reveal .anchor .takehome.with-questions {
+  li { font-size: 1.08em; margin-bottom: 0.7em; text-wrap: balance; }
+  .ask {
+    display: block;
+    margin-top: 0.3em;
+    font-size: 0.66em;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.82);
+  }
+}
+
+// v3.3 (2026-12-10): titles that run to two lines break into lines of similar
+// length, so no single word is left on the second line.
+.reveal .slides section > h2 { text-wrap: balance; }
